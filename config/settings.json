@@ -1,0 +1,18 @@
+{
+  "_comment": "Research settings. Changing any of these after seeing results must be logged in PROGRESS.md.",
+  "data_start": "2010-01-01",
+  "training_start": "2010-01-01",
+  "training_end": "2020-12-31",
+  "holdout_start": "2021-01-01",
+  "min_years_flag": 8,
+  "horizons": [1, 5, 10],
+  "max_hold_days": 10,
+  "target_multiple": 2.0,
+  "stop_buffer": 0.001,
+  "cost_per_side": {"etf": 0.0005, "stock": 0.0010},
+  "n_random": 1000,
+  "random_seed": 20261128,
+  "fdr_q": 0.10,
+  "min_signals": 100,
+  "report_url": "https://robertnimmons.github.io/pattern-scanner/"
+}

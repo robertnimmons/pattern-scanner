@@ -1,0 +1,80 @@
+# PROGRESS
+
+Decision log and frozen definitions. Newest log entries at the bottom.
+
+## Frozen pattern definitions (committed 2026-11-28, before any test was run)
+
+Notation: day t is the day the pattern finishes; t-1 is the day before. body = |close - open|,
+range = high - low, upper wick = high - max(open, close), lower wick = min(open, close) - low.
+"Long" candle = body >= 60% of range. Green = close > open, red = close < open.
+
+**Context rules** (each pattern uses exactly one, fixed now):
+
+- **Reversal context**: a bullish signal only counts if the lowest low of the pattern's candles
+  is within 0.5 x ATR14 of the 20-day low; a bearish signal only if the highest high of the
+  pattern's candles is within 0.5 x ATR14 of the 20-day high.
+- **Trend context**: a bullish signal only counts if close > 50-day SMA and the SMA is rising
+  (SMA50[t] > SMA50[t-5]); a bearish signal only if close < 50-day SMA and it is falling.
+
+**Stop** (for the trade rule): just beyond the pattern: lowest low of the pattern's candles
+minus 0.1% (bullish), or highest high plus 0.1% (bearish). Target = 2x the stop distance from
+the entry. Exit after 10 trading days if neither is hit.
+
+| # | Pattern | Direction | Candles | Context | Exact definition |
+|---|---|---|---|---|---|
+| 1 | Bullish engulfing | bull | 2 | reversal (near 20-day low) | t-1 red; t green; open[t] <= close[t-1]; close[t] >= open[t-1]; body[t] > body[t-1] |
+| 2 | Bearish engulfing | bear | 2 | reversal (near 20-day high) | mirror of #1 |
+| 3 | Hammer | bull | 1 | reversal (near 20-day low) | range > 0; lower wick >= 2x body; lower wick >= 60% of range; upper wick <= 10% of range |
+| 4 | Shooting star | bear | 1 | reversal (near 20-day high) | mirror of #3 (long upper wick) |
+| 5 | Doji after 5+ day move | bull after a down run, bear after an up run | 1 | reversal | body <= 10% of range, after 5 straight closes in one direction (close[t-1] > close[t-2] > ... > close[t-6], or mirror) |
+| 6 | Morning star | bull | 3 | reversal (near 20-day low) | t-2 long red; t-1 body <= 30% of t-2 body and min(open,close)[t-1] < close[t-2]; t green and close[t] > midpoint of t-2 body |
+| 7 | Evening star | bear | 3 | reversal (near 20-day high) | mirror of #6 |
+| 8 | Bullish harami | bull | 2 | reversal (near 20-day low) | t-1 long red; t green; t body inside t-1 body (open[t] >= close[t-1], close[t] <= open[t-1]); body[t] <= 50% of body[t-1] |
+| 9 | Bearish harami | bear | 2 | reversal (near 20-day high) | mirror of #8 |
+| 10 | Piercing line | bull | 2 | reversal (near 20-day low) | t-1 long red; t green; open[t] < close[t-1]; close[t] > midpoint of t-1 body; close[t] < open[t-1] |
+| 11 | Dark cloud cover | bear | 2 | reversal (near 20-day high) | mirror of #10 |
+| 12 | Three white soldiers / black crows | both | 3 | trend | 3 green candles, each body >= 50% of range, each close > previous close, each open within the previous body (open between prior open and prior close). Crows = mirror |
+| 13 | Inside bar breakout | direction of the break | 2 | trend | high[t-1] < high[t-2] and low[t-1] > low[t-2]; close[t] > high[t-1] (bull) or close[t] < low[t-1] (bear) |
+| 14 | 20-day high breakout on volume | bull | 1 | trend (uptrend) | close[t] > highest high of t-20..t-1; volume[t] >= 1.5 x average volume of t-20..t-1 |
+| 15 | Pullback to rising 8-day EMA | bull | 1 | trend (uptrend) | EMA8[t] > EMA8[t-3]; close[t-1] > EMA8[t-1]; low[t] <= EMA8[t]; close[t] > EMA8[t] |
+
+## Decision log
+
+### 2026-11-28 — project set-up
+- **Repo**: robertnimmons/pattern-scanner (robbie: "just use the existing pattern-scanner repo").
+  It was empty, so the first branch pushed becomes the default branch.
+- **Data runs in GitHub Actions**, not on Claude's cloud machine, because Yahoo Finance is blocked
+  from there. Actions runners can reach Yahoo, and the daily scanner has to live there anyway.
+- **Tickers** (robbie): SPY, QQQ, IWM, NVDA, TSLA, AMZN, META, AAPL, MSFT, GOOGL, AMD, NFLX, AVGO,
+  MU, COIN, HOOD, INTC. IWM is an ETF, so it gets the ETF cost of 0.05% per side (the spec named
+  SPY/QQQ; IWM is just as liquid). COIN (2021) and HOOD (2021) have no training-period data, so they
+  can only appear in the holdout, and are flagged as < 8 years.
+- **Context choice per pattern**: the single-day and two/three-day reversal shapes (1-11) use the
+  reversal context, because they are meant to mark turning points. Patterns 12-15 are momentum /
+  continuation ideas, so they use the trend context.
+- **"Near" the 20-day low/high = within half an ATR14**, not a fixed %, so the rule means the same
+  thing on a calm ETF and a volatile stock.
+- **Doji direction**: a doji is a reversal signal, so after 5 up closes it is bearish, after 5 down
+  closes bullish. "5+ day move" = 5 consecutive closes in one direction.
+- **Stop buffer** = 0.1% beyond the pattern's low/high ("just beyond").
+- **PASS also requires a positive average return after costs.** Reason: random entries pay the same
+  costs, so "beats random" alone is unaffected by costs; without this, a pattern that loses money
+  but loses less than random could pass. This makes the double-cost check meaningful.
+- **Which test counts**: the 45 tests are pattern x horizon (1, 5, 10 days) on forward returns.
+  A pattern passes if at least one horizon passes in both periods (the same horizon). The 2x-stop
+  trade rule is reported next to it and compared with random too, but is not one of the 45.
+- **Random baseline**: for every real signal, draw a random day from the same ticker and the same
+  calendar year, take the same direction, and apply the same exits (same horizons; for the trade
+  rule, the same stop distance as a % of entry). Repeat 1,000 times. p-value =
+  (1 + draws whose mean >= the pattern's mean) / 1,001. Random days do NOT have to satisfy the
+  context rule, so a pattern that "passes" may be riding its context (e.g. uptrend) rather than its
+  candle shape; the report also shows a context-only baseline to check this.
+- **Period edges**: a training signal only counts if its 10-day exit is also inside 2010-2020
+  (no leaking into 2021). Same for the holdout ending today.
+- **Gaps through the stop**: if the next day's open is already beyond the stop, the trade-rule
+  trade is skipped (you would not enter a trade that is already stopped out). It still counts in
+  the forward-return tests. If stop and target are both touched on the same day, assume the stop
+  hit first (conservative).
+- **Bad bars**: bars with high < low, non-positive prices, or missing values are dropped and
+  reported. Zero-volume bars are kept but reported (they only matter for pattern 14). Missing
+  trading days are checked against the NYSE calendar and reported.

@@ -1,0 +1,6 @@
+{
+  "_comment": "Watchlist from robbie, 2026-11-28. 'etf' tickers pay 0.05% per side, 'stock' tickers 0.10% per side.",
+  "etf": ["SPY", "QQQ", "IWM"],
+  "stock": ["NVDA", "TSLA", "AMZN", "META", "AAPL", "MSFT", "GOOGL", "AMD",
+            "NFLX", "AVGO", "MU", "COIN", "HOOD", "INTC"]
+}
