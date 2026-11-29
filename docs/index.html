@@ -1,0 +1,237 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Candlestick Pattern Research</title><style>
+:root{--bg:#fbfbfa;--fg:#1d1f23;--muted:#666b73;--line:#e3e4e6;--card:#fff;--pass:#1f7a53;--fail:#a83246;--warn:#a5671a}
+@media (prefers-color-scheme: dark){:root{--bg:#141518;--fg:#e8e9eb;--muted:#9aa0a8;--line:#2c2f35;--card:#1b1d21;--pass:#5cc493;--fail:#ec7b8c;--warn:#e3a95b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 64px}h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:36px 0 8px}h3{font-size:16px;margin:24px 0 6px}
+.muted{color:var(--muted)}.banner{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:14px 16px;margin:16px 0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{position:sticky;top:0;background:var(--card);font-weight:600}
+td.l,th.l{text-align:left}.PASS{color:var(--pass);font-weight:700}.FAIL{color:var(--fail)}.TRAIN-OK,.flag{color:var(--warn)}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+code{font-size:13px}details{margin:6px 0}
+</style></head><body><main>
+<h1>Do candlestick patterns beat random entries?</h1>
+<p class=muted>Research only, not trading advice. Data through 2026-11-27 · 17 tickers · code f3a8be2 · generated 2026-11-29T00:07:02+00:00</p>
+<div class=banner><b>Holdout not run yet.</b> These are training-period results (2010-2020) only. 3 of 45 tests pass the training bar. With 45 tests at p&lt;0.10, about 4.5 would look good by luck alone, so nothing here is a finding until the 2021-today holdout (run once) confirms it.</div>
+<h2>Verdict per pattern</h2><div class=tbl><table><tr><th class=l>#</th><th class=l>Pattern</th><th class=l>Context</th><th class=l>Verdict</th><th class=l>Training passes</th><th class=l>Holdout passes</th></tr>
+<tr><td class=l>1</td><td class=l>Bullish engulfing</td><td class=l>reversal</td><td class='l TRAIN-OK'>TRAIN-OK</td><td class=l>10d</td><td class=l>locked</td></tr>
+<tr><td class=l>2</td><td class=l>Bearish engulfing</td><td class=l>reversal</td><td class='l FAIL'>FAIL</td><td class=l>none</td><td class=l>locked</td></tr>
+<tr><td class=l>3</td><td class=l>Hammer</td><td class=l>reversal</td><td class='l FAIL'>FAIL</td><td class=l>none</td><td class=l>locked</td></tr>
+<tr><td class=l>4</td><td class=l>Shooting star</td><td class=l>reversal</td><td class='l FAIL'>FAIL</td><td class=l>none</td><td class=l>locked</td></tr>
+<tr><td class=l>5</td><td class=l>Doji after 5+ day move</td><td class=l>reversal</td><td class='l FAIL'>FAIL</td><td class=l>none</td><td class=l>locked</td></tr>
+<tr><td class=l>6</td><td class=l>Morning star</td><td class=l>reversal</td><td class='l FAIL'>FAIL</td><td class=l>none</td><td class=l>locked</td></tr>
+<tr><td class=l>7</td><td class=l>Evening star</td><td class=l>reversal</td><td class='l FAIL'>FAIL</td><td class=l>none</td><td class=l>locked</td></tr>
+<tr><td class=l>8</td><td class=l>Bullish harami</td><td class=l>reversal</td><td class='l TRAIN-OK'>TRAIN-OK</td><td class=l>5d, 10d</td><td class=l>locked</td></tr>
+<tr><td class=l>9</td><td class=l>Bearish harami</td><td class=l>reversal</td><td class='l FAIL'>FAIL</td><td class=l>none</td><td class=l>locked</td></tr>
+<tr><td class=l>10</td><td class=l>Piercing line</td><td class=l>reversal</td><td class='l FAIL'>FAIL</td><td class=l>none</td><td class=l>locked</td></tr>
+<tr><td class=l>11</td><td class=l>Dark cloud cover</td><td class=l>reversal</td><td class='l FAIL'>FAIL</td><td class=l>none</td><td class=l>locked</td></tr>
+<tr><td class=l>12</td><td class=l>Three white soldiers / black crows</td><td class=l>trend</td><td class='l FAIL'>FAIL</td><td class=l>none</td><td class=l>locked</td></tr>
+<tr><td class=l>13</td><td class=l>Inside bar breakout</td><td class=l>trend</td><td class='l FAIL'>FAIL</td><td class=l>none</td><td class=l>locked</td></tr>
+<tr><td class=l>14</td><td class=l>20-day high breakout on 1.5x volume</td><td class=l>trend</td><td class='l FAIL'>FAIL</td><td class=l>none</td><td class=l>locked</td></tr>
+<tr><td class=l>15</td><td class=l>Pullback to rising 8-day EMA</td><td class=l>trend</td><td class='l FAIL'>FAIL</td><td class=l>none</td><td class=l>locked</td></tr>
+</table></div>
+<h2>Results table</h2><p class=muted>Average return is per trade, after costs, in the pattern's direction. Percentile = share of the 1,000 random runs the pattern beat. Adj p = Benjamini-Hochberg across the 45 tests. Ctx pct = percentile vs random days that meet the same context rule. Flags: <b>T</b> works on 2 or fewer tickers, <b>Y</b> turns negative without its best year, <b>C</b> turns negative without crash periods, <b>2x</b> negative at double costs.</p>
+<div class=tbl><table><tr><th class=l>Pattern</th><th>Horizon</th><th>Train n</th><th>Train win</th><th>Train avg</th><th>Train pct</th><th>Train adj p</th><th>Train ctx pct</th><th class=l>Train flags</th></tr>
+<tr><td class=l>1. Bullish engulfing</td><td>1d</td><td class=''>255</td><td>46%</td><td>-0.26%</td><td>20</td><td class=''>1.000</td><td>19</td><td class='l flag'></td></tr>
+<tr><td class=l>1. Bullish engulfing</td><td>5d</td><td class=''>255</td><td>53%</td><td>+0.41%</td><td>77</td><td class=''>1.000</td><td>19</td><td class='l flag'>T</td></tr>
+<tr><td class=l>1. Bullish engulfing</td><td>10d</td><td class=''>255</td><td>62%</td><td>+1.77%</td><td>100</td><td class=' PASS'>0.075</td><td>81</td><td class='l flag'></td></tr>
+<tr><td class=l>1. Bullish engulfing</td><td>trade rule</td><td class=''>254</td><td>49%</td><td>+0.75%</td><td>96</td><td class=''></td><td>80</td><td class='l flag'></td></tr>
+<tr><td class=l>2. Bearish engulfing</td><td>1d</td><td class=''>697</td><td>41%</td><td>-0.25%</td><td>28</td><td class=''>1.000</td><td>21</td><td class='l flag'></td></tr>
+<tr><td class=l>2. Bearish engulfing</td><td>5d</td><td class=''>697</td><td>40%</td><td>-0.71%</td><td>68</td><td class=''>1.000</td><td>17</td><td class='l flag'></td></tr>
+<tr><td class=l>2. Bearish engulfing</td><td>10d</td><td class=''>697</td><td>40%</td><td>-1.21%</td><td>88</td><td class=''>0.929</td><td>50</td><td class='l flag'></td></tr>
+<tr><td class=l>2. Bearish engulfing</td><td>trade rule</td><td class=''>685</td><td>34%</td><td>-0.54%</td><td>79</td><td class=''></td><td>49</td><td class='l flag'></td></tr>
+<tr><td class=l>3. Hammer</td><td>1d</td><td class=''>258</td><td>44%</td><td>-0.40%</td><td>2</td><td class=''>1.000</td><td>2</td><td class='l flag'></td></tr>
+<tr><td class=l>3. Hammer</td><td>5d</td><td class=''>258</td><td>57%</td><td>+0.08%</td><td>36</td><td class=''>1.000</td><td>3</td><td class='l flag'>T Y 2x</td></tr>
+<tr><td class=l>3. Hammer</td><td>10d</td><td class=''>258</td><td>54%</td><td>+0.75%</td><td>56</td><td class=''>1.000</td><td>5</td><td class='l flag'>T</td></tr>
+<tr><td class=l>3. Hammer</td><td>trade rule</td><td class=''>241</td><td>37%</td><td>-0.21%</td><td>16</td><td class=''></td><td>3</td><td class='l flag'></td></tr>
+<tr><td class=l>4. Shooting star</td><td>1d</td><td class=''>297</td><td>41%</td><td>-0.22%</td><td>55</td><td class=''>1.000</td><td>43</td><td class='l flag'></td></tr>
+<tr><td class=l>4. Shooting star</td><td>5d</td><td class=''>297</td><td>42%</td><td>-0.58%</td><td>74</td><td class=''>1.000</td><td>42</td><td class='l flag'></td></tr>
+<tr><td class=l>4. Shooting star</td><td>10d</td><td class=''>297</td><td>41%</td><td>-1.11%</td><td>79</td><td class=''>1.000</td><td>40</td><td class='l flag'></td></tr>
+<tr><td class=l>4. Shooting star</td><td>trade rule</td><td class=''>289</td><td>37%</td><td>-0.21%</td><td>90</td><td class=''></td><td>81</td><td class='l flag'></td></tr>
+<tr><td class=l>5. Doji after 5+ day move</td><td>1d</td><td class=''>158</td><td>40%</td><td>-0.23%</td><td>48</td><td class=''>1.000</td><td>44</td><td class='l flag'></td></tr>
+<tr><td class=l>5. Doji after 5+ day move</td><td>5d</td><td class=''>158</td><td>34%</td><td>-0.86%</td><td>32</td><td class=''>1.000</td><td>6</td><td class='l flag'></td></tr>
+<tr><td class=l>5. Doji after 5+ day move</td><td>10d</td><td class=''>158</td><td>37%</td><td>-1.54%</td><td>28</td><td class=''>1.000</td><td>4</td><td class='l flag'></td></tr>
+<tr><td class=l>5. Doji after 5+ day move</td><td>trade rule</td><td class=''>147</td><td>30%</td><td>-0.32%</td><td>58</td><td class=''></td><td>51</td><td class='l flag'></td></tr>
+<tr><td class=l>6. Morning star</td><td>1d</td><td class=' flag'>94</td><td>44%</td><td>-0.30%</td><td>24</td><td class=''>1.000</td><td>27</td><td class='l flag'></td></tr>
+<tr><td class=l>6. Morning star</td><td>5d</td><td class=' flag'>94</td><td>52%</td><td>+0.02%</td><td>40</td><td class=''>1.000</td><td>19</td><td class='l flag'>T Y 2x</td></tr>
+<tr><td class=l>6. Morning star</td><td>10d</td><td class=' flag'>94</td><td>59%</td><td>+1.67%</td><td>95</td><td class=''>0.441</td><td>82</td><td class='l flag'></td></tr>
+<tr><td class=l>6. Morning star</td><td>trade rule</td><td class=' flag'>93</td><td>54%</td><td>+1.66%</td><td>99</td><td class=''></td><td>98</td><td class='l flag'></td></tr>
+<tr><td class=l>7. Evening star</td><td>1d</td><td class=''>129</td><td>48%</td><td>-0.09%</td><td>80</td><td class=''>1.000</td><td>72</td><td class='l flag'></td></tr>
+<tr><td class=l>7. Evening star</td><td>5d</td><td class=''>129</td><td>43%</td><td>-0.89%</td><td>31</td><td class=''>1.000</td><td>13</td><td class='l flag'></td></tr>
+<tr><td class=l>7. Evening star</td><td>10d</td><td class=''>129</td><td>39%</td><td>-1.35%</td><td>45</td><td class=''>1.000</td><td>34</td><td class='l flag'></td></tr>
+<tr><td class=l>7. Evening star</td><td>trade rule</td><td class=''>127</td><td>28%</td><td>-0.95%</td><td>26</td><td class=''></td><td>20</td><td class='l flag'></td></tr>
+<tr><td class=l>8. Bullish harami</td><td>1d</td><td class=''>302</td><td>48%</td><td>-0.12%</td><td>70</td><td class=''>1.000</td><td>61</td><td class='l flag'></td></tr>
+<tr><td class=l>8. Bullish harami</td><td>5d</td><td class=''>302</td><td>60%</td><td>+0.96%</td><td>100</td><td class=' PASS'>0.075</td><td>85</td><td class='l flag'></td></tr>
+<tr><td class=l>8. Bullish harami</td><td>10d</td><td class=''>302</td><td>62%</td><td>+1.77%</td><td>100</td><td class=' PASS'>0.075</td><td>86</td><td class='l flag'></td></tr>
+<tr><td class=l>8. Bullish harami</td><td>trade rule</td><td class=''>284</td><td>40%</td><td>+0.49%</td><td>98</td><td class=''></td><td>88</td><td class='l flag'></td></tr>
+<tr><td class=l>9. Bearish harami</td><td>1d</td><td class=''>388</td><td>38%</td><td>-0.34%</td><td>11</td><td class=''>1.000</td><td>7</td><td class='l flag'></td></tr>
+<tr><td class=l>9. Bearish harami</td><td>5d</td><td class=''>388</td><td>40%</td><td>-0.82%</td><td>41</td><td class=''>1.000</td><td>12</td><td class='l flag'></td></tr>
+<tr><td class=l>9. Bearish harami</td><td>10d</td><td class=''>388</td><td>40%</td><td>-1.27%</td><td>68</td><td class=''>1.000</td><td>27</td><td class='l flag'></td></tr>
+<tr><td class=l>9. Bearish harami</td><td>trade rule</td><td class=''>371</td><td>30%</td><td>-0.23%</td><td>86</td><td class=''></td><td>74</td><td class='l flag'></td></tr>
+<tr><td class=l>10. Piercing line</td><td>1d</td><td class=' flag'>85</td><td>41%</td><td>-0.29%</td><td>28</td><td class=''>1.000</td><td>27</td><td class='l flag'></td></tr>
+<tr><td class=l>10. Piercing line</td><td>5d</td><td class=' flag'>85</td><td>61%</td><td>+0.62%</td><td>82</td><td class=''>1.000</td><td>42</td><td class='l flag'>T</td></tr>
+<tr><td class=l>10. Piercing line</td><td>10d</td><td class=' flag'>85</td><td>65%</td><td>+1.89%</td><td>96</td><td class=''>0.405</td><td>74</td><td class='l flag'>T</td></tr>
+<tr><td class=l>10. Piercing line</td><td>trade rule</td><td class=' flag'>85</td><td>46%</td><td>+0.36%</td><td>64</td><td class=''></td><td>41</td><td class='l flag'></td></tr>
+<tr><td class=l>11. Dark cloud cover</td><td>1d</td><td class=''>186</td><td>42%</td><td>-0.19%</td><td>56</td><td class=''>1.000</td><td>53</td><td class='l flag'></td></tr>
+<tr><td class=l>11. Dark cloud cover</td><td>5d</td><td class=''>186</td><td>45%</td><td>-0.73%</td><td>62</td><td class=''>1.000</td><td>51</td><td class='l flag'></td></tr>
+<tr><td class=l>11. Dark cloud cover</td><td>10d</td><td class=''>186</td><td>38%</td><td>-1.91%</td><td>32</td><td class=''>1.000</td><td>30</td><td class='l flag'></td></tr>
+<tr><td class=l>11. Dark cloud cover</td><td>trade rule</td><td class=''>182</td><td>36%</td><td>-0.16%</td><td>98</td><td class=''></td><td>96</td><td class='l flag'></td></tr>
+<tr><td class=l>12. Three white soldiers / black crows</td><td>1d</td><td class=' flag'>97</td><td>44%</td><td>-0.37%</td><td>10</td><td class=''>1.000</td><td>9</td><td class='l flag'></td></tr>
+<tr><td class=l>12. Three white soldiers / black crows</td><td>5d</td><td class=' flag'>97</td><td>51%</td><td>+0.12%</td><td>40</td><td class=''>1.000</td><td>57</td><td class='l flag'>T Y 2x</td></tr>
+<tr><td class=l>12. Three white soldiers / black crows</td><td>10d</td><td class=' flag'>97</td><td>57%</td><td>+0.86%</td><td>57</td><td class=''>1.000</td><td>77</td><td class='l flag'>T</td></tr>
+<tr><td class=l>12. Three white soldiers / black crows</td><td>trade rule</td><td class=' flag'>97</td><td>52%</td><td>+0.65%</td><td>62</td><td class=''></td><td>78</td><td class='l flag'></td></tr>
+<tr><td class=l>13. Inside bar breakout</td><td>1d</td><td class=''>1432</td><td>45%</td><td>-0.19%</td><td>18</td><td class=''>1.000</td><td>33</td><td class='l flag'></td></tr>
+<tr><td class=l>13. Inside bar breakout</td><td>5d</td><td class=''>1432</td><td>49%</td><td>-0.39%</td><td>0</td><td class=''>1.000</td><td>0</td><td class='l flag'></td></tr>
+<tr><td class=l>13. Inside bar breakout</td><td>10d</td><td class=''>1432</td><td>50%</td><td>-0.20%</td><td>0</td><td class=''>1.000</td><td>0</td><td class='l flag'></td></tr>
+<tr><td class=l>13. Inside bar breakout</td><td>trade rule</td><td class=''>1422</td><td>40%</td><td>-0.13%</td><td>0</td><td class=''></td><td>1</td><td class='l flag'></td></tr>
+<tr><td class=l>14. 20-day high breakout on 1.5x volume</td><td>1d</td><td class=''>839</td><td>44%</td><td>-0.19%</td><td>21</td><td class=''>1.000</td><td>32</td><td class='l flag'></td></tr>
+<tr><td class=l>14. 20-day high breakout on 1.5x volume</td><td>5d</td><td class=''>839</td><td>50%</td><td>+0.40%</td><td>13</td><td class=''>1.000</td><td>40</td><td class='l flag'>T</td></tr>
+<tr><td class=l>14. 20-day high breakout on 1.5x volume</td><td>10d</td><td class=''>839</td><td>52%</td><td>+0.89%</td><td>3</td><td class=''>1.000</td><td>15</td><td class='l flag'>T</td></tr>
+<tr><td class=l>14. 20-day high breakout on 1.5x volume</td><td>trade rule</td><td class=''>800</td><td>40%</td><td>+0.15%</td><td>2</td><td class=''></td><td>7</td><td class='l flag'>2x</td></tr>
+<tr><td class=l>15. Pullback to rising 8-day EMA</td><td>1d</td><td class=''>3531</td><td>43%</td><td>-0.20%</td><td>1</td><td class=''>1.000</td><td>8</td><td class='l flag'></td></tr>
+<tr><td class=l>15. Pullback to rising 8-day EMA</td><td>5d</td><td class=''>3531</td><td>53%</td><td>+0.23%</td><td>1</td><td class=''>1.000</td><td>58</td><td class='l flag'>T</td></tr>
+<tr><td class=l>15. Pullback to rising 8-day EMA</td><td>10d</td><td class=''>3531</td><td>56%</td><td>+0.86%</td><td>2</td><td class=''>1.000</td><td>84</td><td class='l flag'>T</td></tr>
+<tr><td class=l>15. Pullback to rising 8-day EMA</td><td>trade rule</td><td class=''>3286</td><td>39%</td><td>+0.11%</td><td>38</td><td class=''></td><td>81</td><td class='l flag'>2x</td></tr>
+</table></div><p class=muted>Orange n = fewer than 100 signals (too small to trust). The trade rule is shown for learning but is not one of the 45 tests.</p>
+<h2>Each pattern</h2>
+<h3>1. Bullish engulfing</h3><p class=muted>#1 Yesterday a red candle; today a green candle whose BODY covers yesterday&#x27;s
+    body (open &lt;= yesterday&#x27;s close, close &gt;= yesterday&#x27;s open) and is bigger.<br>Context: reversal.</p>
+<img src='img/dist_bullish_engulfing.png' alt='Bullish engulfing vs random distribution' loading=lazy>
+<div class=ex>
+<img src='img/ex_bullish_engulfing_0.png' alt='example 1' loading=lazy>
+<img src='img/ex_bullish_engulfing_1.png' alt='example 2' loading=lazy>
+<img src='img/ex_bullish_engulfing_2.png' alt='example 3' loading=lazy>
+</div><p class=muted>Shaded = the pattern's candles. Dotted = entry (next open), red dashed = stop, green dashed = 2x target. Examples come from the training period.</p>
+<h3>2. Bearish engulfing</h3><p class=muted>#2 Mirror of #1: yesterday green, today a bigger red body covering it.<br>Context: reversal.</p>
+<img src='img/dist_bearish_engulfing.png' alt='Bearish engulfing vs random distribution' loading=lazy>
+<div class=ex>
+<img src='img/ex_bearish_engulfing_0.png' alt='example 1' loading=lazy>
+<img src='img/ex_bearish_engulfing_1.png' alt='example 2' loading=lazy>
+<img src='img/ex_bearish_engulfing_2.png' alt='example 3' loading=lazy>
+</div><p class=muted>Shaded = the pattern's candles. Dotted = entry (next open), red dashed = stop, green dashed = 2x target. Examples come from the training period.</p>
+<h3>3. Hammer</h3><p class=muted>#3 Long lower wick (&gt;= 2x body and &gt;= 60% of range), tiny upper wick
+    (&lt;= 10% of range). Colour does not matter.<br>Context: reversal.</p>
+<img src='img/dist_hammer.png' alt='Hammer vs random distribution' loading=lazy>
+<div class=ex>
+<img src='img/ex_hammer_0.png' alt='example 1' loading=lazy>
+<img src='img/ex_hammer_1.png' alt='example 2' loading=lazy>
+<img src='img/ex_hammer_2.png' alt='example 3' loading=lazy>
+</div><p class=muted>Shaded = the pattern's candles. Dotted = entry (next open), red dashed = stop, green dashed = 2x target. Examples come from the training period.</p>
+<h3>4. Shooting star</h3><p class=muted>#4 Mirror of #3: long upper wick, tiny lower wick.<br>Context: reversal.</p>
+<img src='img/dist_shooting_star.png' alt='Shooting star vs random distribution' loading=lazy>
+<div class=ex>
+<img src='img/ex_shooting_star_0.png' alt='example 1' loading=lazy>
+<img src='img/ex_shooting_star_1.png' alt='example 2' loading=lazy>
+<img src='img/ex_shooting_star_2.png' alt='example 3' loading=lazy>
+</div><p class=muted>Shaded = the pattern's candles. Dotted = entry (next open), red dashed = stop, green dashed = 2x target. Examples come from the training period.</p>
+<h3>5. Doji after 5+ day move</h3><p class=muted>#5 Doji (body &lt;= 10% of range) right after 5+ closes in a row in one direction
+    (close[t-1] &gt; close[t-2] &gt; ... &gt; close[t-6], or the mirror).
+    After a run UP it is bearish (-1); after a run DOWN it is bullish (+1).<br>Context: reversal.</p>
+<img src='img/dist_doji_after_move.png' alt='Doji after 5+ day move vs random distribution' loading=lazy>
+<div class=ex>
+<img src='img/ex_doji_after_move_0.png' alt='example 1' loading=lazy>
+<img src='img/ex_doji_after_move_1.png' alt='example 2' loading=lazy>
+<img src='img/ex_doji_after_move_2.png' alt='example 3' loading=lazy>
+</div><p class=muted>Shaded = the pattern's candles. Dotted = entry (next open), red dashed = stop, green dashed = 2x target. Examples come from the training period.</p>
+<h3>6. Morning star</h3><p class=muted>#6 Day t-2 long red candle; day t-1 small body (&lt;= 30% of day t-2&#x27;s body) whose
+    body dips below day t-2&#x27;s close; day t green and closes above the midpoint of
+    day t-2&#x27;s body.<br>Context: reversal.</p>
+<img src='img/dist_morning_star.png' alt='Morning star vs random distribution' loading=lazy>
+<div class=ex>
+<img src='img/ex_morning_star_0.png' alt='example 1' loading=lazy>
+<img src='img/ex_morning_star_1.png' alt='example 2' loading=lazy>
+<img src='img/ex_morning_star_2.png' alt='example 3' loading=lazy>
+</div><p class=muted>Shaded = the pattern's candles. Dotted = entry (next open), red dashed = stop, green dashed = 2x target. Examples come from the training period.</p>
+<h3>7. Evening star</h3><p class=muted>#7 Mirror of #6: long green, small body poking above its close, then a red
+    candle closing below the first candle&#x27;s body midpoint.<br>Context: reversal.</p>
+<img src='img/dist_evening_star.png' alt='Evening star vs random distribution' loading=lazy>
+<div class=ex>
+<img src='img/ex_evening_star_0.png' alt='example 1' loading=lazy>
+<img src='img/ex_evening_star_1.png' alt='example 2' loading=lazy>
+<img src='img/ex_evening_star_2.png' alt='example 3' loading=lazy>
+</div><p class=muted>Shaded = the pattern's candles. Dotted = entry (next open), red dashed = stop, green dashed = 2x target. Examples come from the training period.</p>
+<h3>8. Bullish harami</h3><p class=muted>#8 Day t-1 long red candle; day t green with its body inside day t-1&#x27;s body
+    and at most half its size.<br>Context: reversal.</p>
+<img src='img/dist_bullish_harami.png' alt='Bullish harami vs random distribution' loading=lazy>
+<div class=ex>
+<img src='img/ex_bullish_harami_0.png' alt='example 1' loading=lazy>
+<img src='img/ex_bullish_harami_1.png' alt='example 2' loading=lazy>
+<img src='img/ex_bullish_harami_2.png' alt='example 3' loading=lazy>
+</div><p class=muted>Shaded = the pattern's candles. Dotted = entry (next open), red dashed = stop, green dashed = 2x target. Examples come from the training period.</p>
+<h3>9. Bearish harami</h3><p class=muted>#9 Mirror of #8: long green, then a small red body inside it.<br>Context: reversal.</p>
+<img src='img/dist_bearish_harami.png' alt='Bearish harami vs random distribution' loading=lazy>
+<div class=ex>
+<img src='img/ex_bearish_harami_0.png' alt='example 1' loading=lazy>
+<img src='img/ex_bearish_harami_1.png' alt='example 2' loading=lazy>
+<img src='img/ex_bearish_harami_2.png' alt='example 3' loading=lazy>
+</div><p class=muted>Shaded = the pattern's candles. Dotted = entry (next open), red dashed = stop, green dashed = 2x target. Examples come from the training period.</p>
+<h3>10. Piercing line</h3><p class=muted>#10 Day t-1 long red; day t opens below day t-1&#x27;s close, closes green above the
+    midpoint of day t-1&#x27;s body but below day t-1&#x27;s open (so not an engulfing).<br>Context: reversal.</p>
+<img src='img/dist_piercing_line.png' alt='Piercing line vs random distribution' loading=lazy>
+<div class=ex>
+<img src='img/ex_piercing_line_0.png' alt='example 1' loading=lazy>
+<img src='img/ex_piercing_line_1.png' alt='example 2' loading=lazy>
+<img src='img/ex_piercing_line_2.png' alt='example 3' loading=lazy>
+</div><p class=muted>Shaded = the pattern's candles. Dotted = entry (next open), red dashed = stop, green dashed = 2x target. Examples come from the training period.</p>
+<h3>11. Dark cloud cover</h3><p class=muted>#11 Mirror of #10: long green, then opens above its close and closes red
+    below its body midpoint but above its open.<br>Context: reversal.</p>
+<img src='img/dist_dark_cloud_cover.png' alt='Dark cloud cover vs random distribution' loading=lazy>
+<div class=ex>
+<img src='img/ex_dark_cloud_cover_0.png' alt='example 1' loading=lazy>
+<img src='img/ex_dark_cloud_cover_1.png' alt='example 2' loading=lazy>
+<img src='img/ex_dark_cloud_cover_2.png' alt='example 3' loading=lazy>
+</div><p class=muted>Shaded = the pattern's candles. Dotted = entry (next open), red dashed = stop, green dashed = 2x target. Examples come from the training period.</p>
+<h3>12. Three white soldiers / black crows</h3><p class=muted>#12 Three white soldiers (+1): three green candles in a row, each body &gt;= 50%
+    of its range, each close above the previous close, each open inside the
+    previous body. Three black crows (-1): the mirror.<br>Context: trend.</p>
+<img src='img/dist_three_soldiers_crows.png' alt='Three white soldiers / black crows vs random distribution' loading=lazy>
+<div class=ex>
+<img src='img/ex_three_soldiers_crows_0.png' alt='example 1' loading=lazy>
+<img src='img/ex_three_soldiers_crows_1.png' alt='example 2' loading=lazy>
+<img src='img/ex_three_soldiers_crows_2.png' alt='example 3' loading=lazy>
+</div><p class=muted>Shaded = the pattern's candles. Dotted = entry (next open), red dashed = stop, green dashed = 2x target. Examples come from the training period.</p>
+<h3>13. Inside bar breakout</h3><p class=muted>#13 Day t-1 is an inside bar (high below and low above day t-2&#x27;s). Day t CLOSES
+    above the inside bar&#x27;s high (+1) or below its low (-1).<br>Context: trend.</p>
+<img src='img/dist_inside_bar_breakout.png' alt='Inside bar breakout vs random distribution' loading=lazy>
+<div class=ex>
+<img src='img/ex_inside_bar_breakout_0.png' alt='example 1' loading=lazy>
+<img src='img/ex_inside_bar_breakout_1.png' alt='example 2' loading=lazy>
+<img src='img/ex_inside_bar_breakout_2.png' alt='example 3' loading=lazy>
+</div><p class=muted>Shaded = the pattern's candles. Dotted = entry (next open), red dashed = stop, green dashed = 2x target. Examples come from the training period.</p>
+<h3>14. 20-day high breakout on 1.5x volume</h3><p class=muted>#14 Close above the highest high of the previous 20 days, on volume &gt;= 1.5x the
+    previous 20 days&#x27; average volume. Bullish only.<br>Context: trend.</p>
+<img src='img/dist_breakout_20d_volume.png' alt='20-day high breakout on 1.5x volume vs random distribution' loading=lazy>
+<div class=ex>
+<img src='img/ex_breakout_20d_volume_0.png' alt='example 1' loading=lazy>
+<img src='img/ex_breakout_20d_volume_1.png' alt='example 2' loading=lazy>
+<img src='img/ex_breakout_20d_volume_2.png' alt='example 3' loading=lazy>
+</div><p class=muted>Shaded = the pattern's candles. Dotted = entry (next open), red dashed = stop, green dashed = 2x target. Examples come from the training period.</p>
+<h3>15. Pullback to rising 8-day EMA</h3><p class=muted>#15 robbie&#x27;s filter. The 8-day EMA is rising (EMA8[t] &gt; EMA8[t-3]); yesterday
+    closed above it; today&#x27;s low touches or dips below it but today closes back
+    above it. Bullish only.<br>Context: trend.</p>
+<img src='img/dist_ema8_pullback.png' alt='Pullback to rising 8-day EMA vs random distribution' loading=lazy>
+<div class=ex>
+<img src='img/ex_ema8_pullback_0.png' alt='example 1' loading=lazy>
+<img src='img/ex_ema8_pullback_1.png' alt='example 2' loading=lazy>
+<img src='img/ex_ema8_pullback_2.png' alt='example 3' loading=lazy>
+</div><p class=muted>Shaded = the pattern's candles. Dotted = entry (next open), red dashed = stop, green dashed = 2x target. Examples come from the training period.</p>
+<h2>Data quality</h2><div class=tbl><table><tr><th class=l>Ticker</th><th class=l>From</th><th class=l>To</th><th>Years</th><th>Bars</th><th>Dropped bad bars</th><th>Zero volume</th><th>Missing days</th></tr>
+<tr><td class=l>SPY</td><td class=l>2010-01-04</td><td class=l>2026-11-27</td><td class=''>16.9</td><td>4252</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class=l>QQQ</td><td class=l>2010-01-04</td><td class=l>2026-11-27</td><td class=''>16.9</td><td>4252</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class=l>IWM</td><td class=l>2010-01-04</td><td class=l>2026-11-27</td><td class=''>16.9</td><td>4252</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class=l>NVDA</td><td class=l>2010-01-04</td><td class=l>2026-11-27</td><td class=''>16.9</td><td>4252</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class=l>TSLA</td><td class=l>2010-06-29</td><td class=l>2026-11-27</td><td class=''>16.4</td><td>4130</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class=l>AMZN</td><td class=l>2010-01-04</td><td class=l>2026-11-27</td><td class=''>16.9</td><td>4252</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class=l>META</td><td class=l>2012-05-18</td><td class=l>2026-11-27</td><td class=''>14.5</td><td>3653</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class=l>AAPL</td><td class=l>2010-01-04</td><td class=l>2026-11-27</td><td class=''>16.9</td><td>4252</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class=l>MSFT</td><td class=l>2010-01-04</td><td class=l>2026-11-27</td><td class=''>16.9</td><td>4252</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class=l>GOOGL</td><td class=l>2010-01-04</td><td class=l>2026-11-27</td><td class=''>16.9</td><td>4252</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class=l>AMD</td><td class=l>2010-01-04</td><td class=l>2026-11-27</td><td class=''>16.9</td><td>4252</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td class=l>NFLX</td><td class=l>2010-01-04</td><td class=l>2026-11-27</td><td class=''>16.9</td><td>4252</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class=l>AVGO</td><td class=l>2010-01-04</td><td class=l>2026-11-27</td><td class=''>16.9</td><td>4252</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class=l>MU</td><td class=l>2010-01-04</td><td class=l>2026-11-27</td><td class=''>16.9</td><td>4252</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class=l>COIN</td><td class=l>2021-04-14</td><td class=l>2026-11-27</td><td class=' flag'>5.6</td><td>1414</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class=l>HOOD</td><td class=l>2021-07-29</td><td class=l>2026-11-27</td><td class=' flag'>5.3</td><td>1340</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class=l>INTC</td><td class=l>2010-01-04</td><td class=l>2026-11-27</td><td class=''>16.9</td><td>4252</td><td>0</td><td>0</td><td>0</td></tr>
+</table></div><p class=muted>Orange years = under 8 years of data.</p>
+<h2>Method</h2><p>Signal at the close of day t, entry at the open of day t+1. Costs per side: 0.05% ETFs, 0.10% stocks. Random baseline: for every signal, a random day from the same ticker and year, same direction, same exits, repeated 1,000 times. Training 2010-2020; holdout 2021-today, run once. Full definitions and every decision: <code>PROGRESS.md</code> in the repo.</p></main></body></html>

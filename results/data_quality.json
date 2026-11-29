@@ -1,0 +1,191 @@
+[
+ {
+  "ticker": "SPY",
+  "first_date": "2010-01-04",
+  "last_date": "2026-11-27",
+  "years": 16.895277207392198,
+  "short_history": false,
+  "n_bars": 4252,
+  "dropped_bad_bars": [],
+  "zero_volume_days": [],
+  "missing_days": []
+ },
+ {
+  "ticker": "QQQ",
+  "first_date": "2010-01-04",
+  "last_date": "2026-11-27",
+  "years": 16.895277207392198,
+  "short_history": false,
+  "n_bars": 4252,
+  "dropped_bad_bars": [],
+  "zero_volume_days": [],
+  "missing_days": []
+ },
+ {
+  "ticker": "IWM",
+  "first_date": "2010-01-04",
+  "last_date": "2026-11-27",
+  "years": 16.895277207392198,
+  "short_history": false,
+  "n_bars": 4252,
+  "dropped_bad_bars": [],
+  "zero_volume_days": [],
+  "missing_days": []
+ },
+ {
+  "ticker": "NVDA",
+  "first_date": "2010-01-04",
+  "last_date": "2026-11-27",
+  "years": 16.895277207392198,
+  "short_history": false,
+  "n_bars": 4252,
+  "dropped_bad_bars": [],
+  "zero_volume_days": [],
+  "missing_days": []
+ },
+ {
+  "ticker": "TSLA",
+  "first_date": "2010-06-29",
+  "last_date": "2026-11-27",
+  "years": 16.413415468856947,
+  "short_history": false,
+  "n_bars": 4130,
+  "dropped_bad_bars": [],
+  "zero_volume_days": [],
+  "missing_days": []
+ },
+ {
+  "ticker": "AMZN",
+  "first_date": "2010-01-04",
+  "last_date": "2026-11-27",
+  "years": 16.895277207392198,
+  "short_history": false,
+  "n_bars": 4252,
+  "dropped_bad_bars": [],
+  "zero_volume_days": [],
+  "missing_days": []
+ },
+ {
+  "ticker": "META",
+  "first_date": "2012-05-18",
+  "last_date": "2026-11-27",
+  "years": 14.52703627652293,
+  "short_history": false,
+  "n_bars": 3653,
+  "dropped_bad_bars": [],
+  "zero_volume_days": [],
+  "missing_days": []
+ },
+ {
+  "ticker": "AAPL",
+  "first_date": "2010-01-04",
+  "last_date": "2026-11-27",
+  "years": 16.895277207392198,
+  "short_history": false,
+  "n_bars": 4252,
+  "dropped_bad_bars": [],
+  "zero_volume_days": [],
+  "missing_days": []
+ },
+ {
+  "ticker": "MSFT",
+  "first_date": "2010-01-04",
+  "last_date": "2026-11-27",
+  "years": 16.895277207392198,
+  "short_history": false,
+  "n_bars": 4252,
+  "dropped_bad_bars": [],
+  "zero_volume_days": [],
+  "missing_days": []
+ },
+ {
+  "ticker": "GOOGL",
+  "first_date": "2010-01-04",
+  "last_date": "2026-11-27",
+  "years": 16.895277207392198,
+  "short_history": false,
+  "n_bars": 4252,
+  "dropped_bad_bars": [],
+  "zero_volume_days": [],
+  "missing_days": []
+ },
+ {
+  "ticker": "AMD",
+  "first_date": "2010-01-04",
+  "last_date": "2026-11-27",
+  "years": 16.895277207392198,
+  "short_history": false,
+  "n_bars": 4252,
+  "dropped_bad_bars": [],
+  "zero_volume_days": [
+   "2015-01-02"
+  ],
+  "missing_days": []
+ },
+ {
+  "ticker": "NFLX",
+  "first_date": "2010-01-04",
+  "last_date": "2026-11-27",
+  "years": 16.895277207392198,
+  "short_history": false,
+  "n_bars": 4252,
+  "dropped_bad_bars": [],
+  "zero_volume_days": [],
+  "missing_days": []
+ },
+ {
+  "ticker": "AVGO",
+  "first_date": "2010-01-04",
+  "last_date": "2026-11-27",
+  "years": 16.895277207392198,
+  "short_history": false,
+  "n_bars": 4252,
+  "dropped_bad_bars": [],
+  "zero_volume_days": [],
+  "missing_days": []
+ },
+ {
+  "ticker": "MU",
+  "first_date": "2010-01-04",
+  "last_date": "2026-11-27",
+  "years": 16.895277207392198,
+  "short_history": false,
+  "n_bars": 4252,
+  "dropped_bad_bars": [],
+  "zero_volume_days": [],
+  "missing_days": []
+ },
+ {
+  "ticker": "COIN",
+  "first_date": "2021-04-14",
+  "last_date": "2026-11-27",
+  "years": 5.620807665982204,
+  "short_history": true,
+  "n_bars": 1414,
+  "dropped_bad_bars": [],
+  "zero_volume_days": [],
+  "missing_days": []
+ },
+ {
+  "ticker": "HOOD",
+  "first_date": "2021-07-29",
+  "last_date": "2026-11-27",
+  "years": 5.330595482546201,
+  "short_history": true,
+  "n_bars": 1340,
+  "dropped_bad_bars": [],
+  "zero_volume_days": [],
+  "missing_days": []
+ },
+ {
+  "ticker": "INTC",
+  "first_date": "2010-01-04",
+  "last_date": "2026-11-27",
+  "years": 16.895277207392198,
+  "short_history": false,
+  "n_bars": 4252,
+  "dropped_bad_bars": [],
+  "zero_volume_days": [],
+  "missing_days": []
+ }
+]

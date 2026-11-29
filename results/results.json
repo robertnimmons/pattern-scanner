@@ -1,0 +1,7660 @@
+{
+ "meta": {
+  "generated_utc": "2026-11-29T00:07:02+00:00",
+  "git_sha": "f3a8be2c918f22fe8e309fe3b6700594eb67996a",
+  "synthetic": false,
+  "data_through": "2026-11-27",
+  "tickers": {
+   "SPY": "etf",
+   "QQQ": "etf",
+   "IWM": "etf",
+   "NVDA": "stock",
+   "TSLA": "stock",
+   "AMZN": "stock",
+   "META": "stock",
+   "AAPL": "stock",
+   "MSFT": "stock",
+   "GOOGL": "stock",
+   "AMD": "stock",
+   "NFLX": "stock",
+   "AVGO": "stock",
+   "MU": "stock",
+   "COIN": "stock",
+   "HOOD": "stock",
+   "INTC": "stock"
+  },
+  "settings": {
+   "_comment": "Research settings. Changing any of these after seeing results must be logged in PROGRESS.md.",
+   "data_start": "2010-01-01",
+   "training_start": "2010-01-01",
+   "training_end": "2020-12-31",
+   "holdout_start": "2021-01-01",
+   "min_years_flag": 8,
+   "horizons": [
+    1,
+    5,
+    10
+   ],
+   "max_hold_days": 10,
+   "target_multiple": 2.0,
+   "stop_buffer": 0.001,
+   "cost_per_side": {
+    "etf": 0.0005,
+    "stock": 0.001
+   },
+   "n_random": 1000,
+   "random_seed": 20261128,
+   "fdr_q": 0.1,
+   "min_signals": 100,
+   "report_url": "https://robertnimmons.github.io/pattern-scanner/"
+  },
+  "holdout_run": false,
+  "n_tests": 45,
+  "expected_false_raw": 4.5
+ },
+ "verdict": [
+  {
+   "pattern": "bullish_engulfing",
+   "number": 1,
+   "name": "Bullish engulfing",
+   "verdict": "TRAIN-OK",
+   "pass_horizons": [],
+   "train_pass_horizons": [
+    10
+   ],
+   "holdout_pass_horizons": null
+  },
+  {
+   "pattern": "bearish_engulfing",
+   "number": 2,
+   "name": "Bearish engulfing",
+   "verdict": "FAIL",
+   "pass_horizons": [],
+   "train_pass_horizons": [],
+   "holdout_pass_horizons": null
+  },
+  {
+   "pattern": "hammer",
+   "number": 3,
+   "name": "Hammer",
+   "verdict": "FAIL",
+   "pass_horizons": [],
+   "train_pass_horizons": [],
+   "holdout_pass_horizons": null
+  },
+  {
+   "pattern": "shooting_star",
+   "number": 4,
+   "name": "Shooting star",
+   "verdict": "FAIL",
+   "pass_horizons": [],
+   "train_pass_horizons": [],
+   "holdout_pass_horizons": null
+  },
+  {
+   "pattern": "doji_after_move",
+   "number": 5,
+   "name": "Doji after 5+ day move",
+   "verdict": "FAIL",
+   "pass_horizons": [],
+   "train_pass_horizons": [],
+   "holdout_pass_horizons": null
+  },
+  {
+   "pattern": "morning_star",
+   "number": 6,
+   "name": "Morning star",
+   "verdict": "FAIL",
+   "pass_horizons": [],
+   "train_pass_horizons": [],
+   "holdout_pass_horizons": null
+  },
+  {
+   "pattern": "evening_star",
+   "number": 7,
+   "name": "Evening star",
+   "verdict": "FAIL",
+   "pass_horizons": [],
+   "train_pass_horizons": [],
+   "holdout_pass_horizons": null
+  },
+  {
+   "pattern": "bullish_harami",
+   "number": 8,
+   "name": "Bullish harami",
+   "verdict": "TRAIN-OK",
+   "pass_horizons": [],
+   "train_pass_horizons": [
+    5,
+    10
+   ],
+   "holdout_pass_horizons": null
+  },
+  {
+   "pattern": "bearish_harami",
+   "number": 9,
+   "name": "Bearish harami",
+   "verdict": "FAIL",
+   "pass_horizons": [],
+   "train_pass_horizons": [],
+   "holdout_pass_horizons": null
+  },
+  {
+   "pattern": "piercing_line",
+   "number": 10,
+   "name": "Piercing line",
+   "verdict": "FAIL",
+   "pass_horizons": [],
+   "train_pass_horizons": [],
+   "holdout_pass_horizons": null
+  },
+  {
+   "pattern": "dark_cloud_cover",
+   "number": 11,
+   "name": "Dark cloud cover",
+   "verdict": "FAIL",
+   "pass_horizons": [],
+   "train_pass_horizons": [],
+   "holdout_pass_horizons": null
+  },
+  {
+   "pattern": "three_soldiers_crows",
+   "number": 12,
+   "name": "Three white soldiers / black crows",
+   "verdict": "FAIL",
+   "pass_horizons": [],
+   "train_pass_horizons": [],
+   "holdout_pass_horizons": null
+  },
+  {
+   "pattern": "inside_bar_breakout",
+   "number": 13,
+   "name": "Inside bar breakout",
+   "verdict": "FAIL",
+   "pass_horizons": [],
+   "train_pass_horizons": [],
+   "holdout_pass_horizons": null
+  },
+  {
+   "pattern": "breakout_20d_volume",
+   "number": 14,
+   "name": "20-day high breakout on 1.5x volume",
+   "verdict": "FAIL",
+   "pass_horizons": [],
+   "train_pass_horizons": [],
+   "holdout_pass_horizons": null
+  },
+  {
+   "pattern": "ema8_pullback",
+   "number": 15,
+   "name": "Pullback to rising 8-day EMA",
+   "verdict": "FAIL",
+   "pass_horizons": [],
+   "train_pass_horizons": [],
+   "holdout_pass_horizons": null
+  }
+ ],
+ "training": [
+  {
+   "period": "training",
+   "pattern": "bullish_engulfing",
+   "number": 1,
+   "name": "Bullish engulfing",
+   "n_bull": 255,
+   "n_bear": 0,
+   "horizon": 1,
+   "n": 255,
+   "win_rate": 0.462745098,
+   "mean": -0.0025501581,
+   "median": -0.0021328844,
+   "random_mean": -0.0015854487,
+   "percentile": 20.5,
+   "p": 0.7952047952,
+   "ctx_percentile": 18.7,
+   "ctx_p": 0.8131868132,
+   "mean_2x_cost": -0.0043932954,
+   "by_ticker": {
+    "AAPL": {
+     "n": 13,
+     "mean": -0.0093444753,
+     "percentile": 3.1
+    },
+    "AMD": {
+     "n": 26,
+     "mean": -0.0118172664,
+     "percentile": 4.6
+    },
+    "AMZN": {
+     "n": 20,
+     "mean": -0.0049590196,
+     "percentile": 15.2
+    },
+    "AVGO": {
+     "n": 21,
+     "mean": -0.001442623,
+     "percentile": 48.8
+    },
+    "GOOGL": {
+     "n": 15,
+     "mean": -0.0070717973,
+     "percentile": 6.3
+    },
+    "INTC": {
+     "n": 20,
+     "mean": -0.0026401845,
+     "percentile": 29.4
+    },
+    "IWM": {
+     "n": 19,
+     "mean": -0.0019394302,
+     "percentile": 32.9
+    },
+    "META": {
+     "n": 5,
+     "mean": 0.0161982606,
+     "percentile": 98.2
+    },
+    "MSFT": {
+     "n": 16,
+     "mean": -0.0042880428,
+     "percentile": 19.6
+    },
+    "MU": {
+     "n": 15,
+     "mean": 0.0125754249,
+     "percentile": 98.3
+    },
+    "NFLX": {
+     "n": 19,
+     "mean": -0.0129700785,
+     "percentile": 1.9
+    },
+    "NVDA": {
+     "n": 22,
+     "mean": -0.0010552,
+     "percentile": 57.4
+    },
+    "QQQ": {
+     "n": 10,
+     "mean": 0.000958325,
+     "percentile": 74.7
+    },
+    "SPY": {
+     "n": 11,
+     "mean": 0.0051196677,
+     "percentile": 99.7
+    },
+    "TSLA": {
+     "n": 23,
+     "mean": 0.0046249732,
+     "percentile": 86.7
+    }
+   },
+   "tickers_working": [
+    "META",
+    "MU",
+    "SPY"
+   ],
+   "mean_ex_best_ticker": -0.0034955071,
+   "best_year": 2011,
+   "mean_ex_best_year": -0.0048555071,
+   "n_in_crashes": 19,
+   "mean_ex_crashes": -0.0019757073,
+   "by_year": {
+    "2010": -0.0128587807,
+    "2011": 0.0141078477,
+    "2012": -0.0041188798,
+    "2013": 0.0008833207,
+    "2014": -0.0017768622,
+    "2015": 0.0018204014,
+    "2016": -0.0097500566,
+    "2017": -0.0015605041,
+    "2018": -0.0120722588,
+    "2019": 9.96627e-05,
+    "2020": -0.00847988
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "bullish_engulfing",
+   "number": 1,
+   "name": "Bullish engulfing",
+   "n_bull": 255,
+   "n_bear": 0,
+   "horizon": 5,
+   "n": 255,
+   "win_rate": 0.5333333333,
+   "mean": 0.0041301605,
+   "median": 0.0031054776,
+   "random_mean": 0.0018504428,
+   "percentile": 76.6,
+   "p": 0.2347652348,
+   "ctx_percentile": 19.1,
+   "ctx_p": 0.8091908092,
+   "mean_2x_cost": 0.0022870233,
+   "by_ticker": {
+    "AAPL": {
+     "n": 13,
+     "mean": 0.0172705323,
+     "percentile": 92.3
+    },
+    "AMD": {
+     "n": 26,
+     "mean": 0.0051547305,
+     "percentile": 64.7
+    },
+    "AMZN": {
+     "n": 20,
+     "mean": -0.0068227757,
+     "percentile": 13.2
+    },
+    "AVGO": {
+     "n": 21,
+     "mean": 0.0145670121,
+     "percentile": 85.9
+    },
+    "GOOGL": {
+     "n": 15,
+     "mean": -0.0104294256,
+     "percentile": 13.4
+    },
+    "INTC": {
+     "n": 20,
+     "mean": -0.0082177174,
+     "percentile": 9.8
+    },
+    "IWM": {
+     "n": 19,
+     "mean": 0.0073682493,
+     "percentile": 87.7
+    },
+    "META": {
+     "n": 5,
+     "mean": 0.0167296853,
+     "percentile": 68.5
+    },
+    "MSFT": {
+     "n": 16,
+     "mean": 0.0087300315,
+     "percentile": 82.3
+    },
+    "MU": {
+     "n": 15,
+     "mean": 0.0163258904,
+     "percentile": 89.0
+    },
+    "NFLX": {
+     "n": 19,
+     "mean": -0.0100730897,
+     "percentile": 16.1
+    },
+    "NVDA": {
+     "n": 22,
+     "mean": 0.0113770632,
+     "percentile": 78.9
+    },
+    "QQQ": {
+     "n": 10,
+     "mean": 0.0118791947,
+     "percentile": 89.7
+    },
+    "SPY": {
+     "n": 11,
+     "mean": 0.0085355908,
+     "percentile": 91.1
+    },
+    "TSLA": {
+     "n": 23,
+     "mean": -0.001469963,
+     "percentile": 35.1
+    }
+   },
+   "tickers_working": [
+    "AAPL",
+    "SPY"
+   ],
+   "mean_ex_best_ticker": 0.00319352,
+   "best_year": 2011,
+   "mean_ex_best_year": 0.0006372969,
+   "n_in_crashes": 19,
+   "mean_ex_crashes": 0.0022547759,
+   "by_year": {
+    "2010": 0.0029978358,
+    "2011": 0.0293689169,
+    "2012": -0.0140649789,
+    "2013": 0.0090039436,
+    "2014": -0.0112554416,
+    "2015": 0.0017465285,
+    "2016": 0.0123046069,
+    "2017": -0.0037632144,
+    "2018": 0.0133808159,
+    "2019": -0.0109337375,
+    "2020": 0.0275968226
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "bullish_engulfing",
+   "number": 1,
+   "name": "Bullish engulfing",
+   "n_bull": 255,
+   "n_bear": 0,
+   "horizon": 10,
+   "n": 255,
+   "win_rate": 0.6156862745,
+   "mean": 0.017733693,
+   "median": 0.0131908808,
+   "random_mean": 0.0059277444,
+   "percentile": 99.6,
+   "p": 0.004995005,
+   "ctx_percentile": 81.1,
+   "ctx_p": 0.1898101898,
+   "mean_2x_cost": 0.0158905558,
+   "by_ticker": {
+    "AAPL": {
+     "n": 13,
+     "mean": 0.0402032808,
+     "percentile": 98.2
+    },
+    "AMD": {
+     "n": 26,
+     "mean": 0.0148304875,
+     "percentile": 76.5
+    },
+    "AMZN": {
+     "n": 20,
+     "mean": 0.0177486818,
+     "percentile": 67.6
+    },
+    "AVGO": {
+     "n": 21,
+     "mean": 0.0410953623,
+     "percentile": 98.3
+    },
+    "GOOGL": {
+     "n": 15,
+     "mean": -0.003297828,
+     "percentile": 34.9
+    },
+    "INTC": {
+     "n": 20,
+     "mean": -0.0026801051,
+     "percentile": 22.7
+    },
+    "IWM": {
+     "n": 19,
+     "mean": 0.0113770889,
+     "percentile": 85.1
+    },
+    "META": {
+     "n": 5,
+     "mean": 0.0403341729,
+     "percentile": 75.5
+    },
+    "MSFT": {
+     "n": 16,
+     "mean": -0.0001050114,
+     "percentile": 35.1
+    },
+    "MU": {
+     "n": 15,
+     "mean": 0.0132738804,
+     "percentile": 80.4
+    },
+    "NFLX": {
+     "n": 19,
+     "mean": 0.0108435534,
+     "percentile": 45.8
+    },
+    "NVDA": {
+     "n": 22,
+     "mean": 0.0210518989,
+     "percentile": 80.3
+    },
+    "QQQ": {
+     "n": 10,
+     "mean": 0.0288955075,
+     "percentile": 98.7
+    },
+    "SPY": {
+     "n": 11,
+     "mean": 0.0151028616,
+     "percentile": 95.4
+    },
+    "TSLA": {
+     "n": 23,
+     "mean": 0.0330187067,
+     "percentile": 88.1
+    }
+   },
+   "tickers_working": [
+    "AAPL",
+    "AVGO",
+    "QQQ",
+    "SPY"
+   ],
+   "mean_ex_best_ticker": 0.015637133,
+   "best_year": 2018,
+   "mean_ex_best_year": 0.0149061385,
+   "n_in_crashes": 19,
+   "mean_ex_crashes": 0.0180690738,
+   "by_year": {
+    "2010": 0.0141479094,
+    "2011": 0.0367259458,
+    "2012": -0.0029406639,
+    "2013": 0.0505606102,
+    "2014": 0.0106174275,
+    "2015": 0.0113126536,
+    "2016": 0.026388818,
+    "2017": 0.0162928797,
+    "2018": 0.0397691181,
+    "2019": -0.0084942171,
+    "2020": 0.009296143
+   },
+   "adj_p": 0.0749250749,
+   "period_pass": true,
+   "survives_2x_cost": true
+  },
+  {
+   "period": "training",
+   "pattern": "bullish_engulfing",
+   "number": 1,
+   "name": "Bullish engulfing",
+   "n_bull": 255,
+   "n_bear": 0,
+   "horizon": "trade",
+   "n": 254,
+   "win_rate": 0.4921259843,
+   "mean": 0.0075038771,
+   "median": -0.0038784569,
+   "random_mean": 0.0016556248,
+   "percentile": 96.4,
+   "p": 0.036963037,
+   "ctx_percentile": 79.8,
+   "ctx_p": 0.2027972028,
+   "mean_2x_cost": 0.0056613574,
+   "by_ticker": {
+    "AAPL": {
+     "n": 13,
+     "mean": 0.0095955337,
+     "percentile": null
+    },
+    "AMD": {
+     "n": 26,
+     "mean": 0.0036109794,
+     "percentile": null
+    },
+    "AMZN": {
+     "n": 20,
+     "mean": 0.0041602518,
+     "percentile": null
+    },
+    "AVGO": {
+     "n": 21,
+     "mean": 0.0298599252,
+     "percentile": null
+    },
+    "GOOGL": {
+     "n": 15,
+     "mean": -0.0069622687,
+     "percentile": null
+    },
+    "INTC": {
+     "n": 20,
+     "mean": -0.004843167,
+     "percentile": null
+    },
+    "IWM": {
+     "n": 19,
+     "mean": 0.0114120126,
+     "percentile": null
+    },
+    "META": {
+     "n": 5,
+     "mean": -0.0038535178,
+     "percentile": null
+    },
+    "MSFT": {
+     "n": 16,
+     "mean": -0.0001248199,
+     "percentile": null
+    },
+    "MU": {
+     "n": 15,
+     "mean": 0.0012463823,
+     "percentile": null
+    },
+    "NFLX": {
+     "n": 19,
+     "mean": 0.019883844,
+     "percentile": null
+    },
+    "NVDA": {
+     "n": 21,
+     "mean": 0.0120573966,
+     "percentile": null
+    },
+    "QQQ": {
+     "n": 10,
+     "mean": 0.0139244513,
+     "percentile": null
+    },
+    "SPY": {
+     "n": 11,
+     "mean": 0.0027573378,
+     "percentile": null
+    },
+    "TSLA": {
+     "n": 23,
+     "mean": 0.0071112363,
+     "percentile": null
+    }
+   },
+   "tickers_working": [
+    "AAPL",
+    "AMD",
+    "AMZN",
+    "AVGO",
+    "IWM",
+    "MU",
+    "NFLX",
+    "NVDA",
+    "QQQ",
+    "SPY",
+    "TSLA"
+   ],
+   "mean_ex_best_ticker": 0.0054889543,
+   "best_year": 2011,
+   "mean_ex_best_year": 0.004447961,
+   "n_in_crashes": 19,
+   "mean_ex_crashes": 0.0069643756,
+   "by_year": {
+    "2010": -0.0087600085,
+    "2011": 0.0294867577,
+    "2012": 0.0058514584,
+    "2013": 0.0260240225,
+    "2014": -0.0095386024,
+    "2015": 0.0160675579,
+    "2016": 0.0021086917,
+    "2017": 0.0088773081,
+    "2018": 0.0079465004,
+    "2019": -0.0021664488,
+    "2020": 0.0035727487
+   },
+   "adj_p": null,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "bearish_engulfing",
+   "number": 2,
+   "name": "Bearish engulfing",
+   "n_bull": 0,
+   "n_bear": 697,
+   "horizon": 1,
+   "n": 697,
+   "win_rate": 0.4146341463,
+   "mean": -0.002501946,
+   "median": -0.0027868593,
+   "random_mean": -0.0021221083,
+   "percentile": 27.8,
+   "p": 0.7222777223,
+   "ctx_percentile": 20.9,
+   "ctx_p": 0.7912087912,
+   "mean_2x_cost": -0.0042752602,
+   "by_ticker": {
+    "AAPL": {
+     "n": 52,
+     "mean": -0.0043408908,
+     "percentile": 14.9
+    },
+    "AMD": {
+     "n": 44,
+     "mean": -0.0052860804,
+     "percentile": 23.0
+    },
+    "AMZN": {
+     "n": 46,
+     "mean": 0.0001519811,
+     "percentile": 87.6
+    },
+    "AVGO": {
+     "n": 64,
+     "mean": -0.0018419212,
+     "percentile": 58.9
+    },
+    "GOOGL": {
+     "n": 37,
+     "mean": -0.002814165,
+     "percentile": 37.3
+    },
+    "INTC": {
+     "n": 40,
+     "mean": 0.0013284128,
+     "percentile": 96.9
+    },
+    "IWM": {
+     "n": 49,
+     "mean": -0.0017328874,
+     "percentile": 30.3
+    },
+    "META": {
+     "n": 44,
+     "mean": -0.0007300764,
+     "percentile": 68.3
+    },
+    "MSFT": {
+     "n": 49,
+     "mean": -0.0012082493,
+     "percentile": 75.1
+    },
+    "MU": {
+     "n": 36,
+     "mean": -0.0022058071,
+     "percentile": 48.9
+    },
+    "NFLX": {
+     "n": 49,
+     "mean": -0.0075412066,
+     "percentile": 9.4
+    },
+    "NVDA": {
+     "n": 45,
+     "mean": -0.0053471357,
+     "percentile": 20.9
+    },
+    "QQQ": {
+     "n": 56,
+     "mean": -0.0017846808,
+     "percentile": 36.9
+    },
+    "SPY": {
+     "n": 53,
+     "mean": -0.0024773208,
+     "percentile": 14.8
+    },
+    "TSLA": {
+     "n": 33,
+     "mean": -0.0008071095,
+     "percentile": 65.1
+    }
+   },
+   "tickers_working": [
+    "INTC"
+   ],
+   "mean_ex_best_ticker": -0.002735149,
+   "best_year": 2018,
+   "mean_ex_best_year": -0.0027958279,
+   "n_in_crashes": 20,
+   "mean_ex_crashes": -0.0027272621,
+   "by_year": {
+    "2010": 0.0002156797,
+    "2011": -0.0019989377,
+    "2012": -0.0078187501,
+    "2013": -0.0019501175,
+    "2014": -0.0018532534,
+    "2015": -0.0033239355,
+    "2016": -0.003339225,
+    "2017": -0.0009996251,
+    "2018": 0.0005621337,
+    "2019": -0.0043076585,
+    "2020": -0.0029133527
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "bearish_engulfing",
+   "number": 2,
+   "name": "Bearish engulfing",
+   "n_bull": 0,
+   "n_bear": 697,
+   "horizon": 5,
+   "n": 697,
+   "win_rate": 0.3959827834,
+   "mean": -0.0070701924,
+   "median": -0.0065152128,
+   "random_mean": -0.0078812353,
+   "percentile": 67.6,
+   "p": 0.3246753247,
+   "ctx_percentile": 16.8,
+   "ctx_p": 0.8321678322,
+   "mean_2x_cost": -0.0088435066,
+   "by_ticker": {
+    "AAPL": {
+     "n": 52,
+     "mean": -0.0084360892,
+     "percentile": 48.9
+    },
+    "AMD": {
+     "n": 44,
+     "mean": -0.0003126745,
+     "percentile": 72.1
+    },
+    "AMZN": {
+     "n": 46,
+     "mean": -0.0005641593,
+     "percentile": 94.1
+    },
+    "AVGO": {
+     "n": 64,
+     "mean": -0.0109091455,
+     "percentile": 32.3
+    },
+    "GOOGL": {
+     "n": 37,
+     "mean": -0.0021108778,
+     "percentile": 73.1
+    },
+    "INTC": {
+     "n": 40,
+     "mean": 0.0048273351,
+     "percentile": 97.3
+    },
+    "IWM": {
+     "n": 49,
+     "mean": -0.0059776134,
+     "percentile": 19.1
+    },
+    "META": {
+     "n": 44,
+     "mean": -0.017877563,
+     "percentile": 9.8
+    },
+    "MSFT": {
+     "n": 49,
+     "mean": -0.0073503197,
+     "percentile": 39.1
+    },
+    "MU": {
+     "n": 36,
+     "mean": -0.0116527319,
+     "percentile": 44.4
+    },
+    "NFLX": {
+     "n": 49,
+     "mean": -0.0046911384,
+     "percentile": 78.6
+    },
+    "NVDA": {
+     "n": 45,
+     "mean": -0.0049529747,
+     "percentile": 80.5
+    },
+    "QQQ": {
+     "n": 56,
+     "mean": -0.0046641825,
+     "percentile": 49.0
+    },
+    "SPY": {
+     "n": 53,
+     "mean": -0.0081185436,
+     "percentile": 7.8
+    },
+    "TSLA": {
+     "n": 33,
+     "mean": -0.0261496234,
+     "percentile": 21.3
+    }
+   },
+   "tickers_working": [
+    "INTC"
+   ],
+   "mean_ex_best_ticker": -0.0077945472,
+   "best_year": 2010,
+   "mean_ex_best_year": -0.0078144312,
+   "n_in_crashes": 20,
+   "mean_ex_crashes": -0.0075574084,
+   "by_year": {
+    "2010": 0.0029925357,
+    "2011": -0.0017221563,
+    "2012": -0.0073150942,
+    "2013": -0.0124800387,
+    "2014": -0.0043031985,
+    "2015": -0.0011469519,
+    "2016": -0.0016050591,
+    "2017": -0.0045963972,
+    "2018": -0.0042306799,
+    "2019": -0.0130088486,
+    "2020": -0.0201849281
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "bearish_engulfing",
+   "number": 2,
+   "name": "Bearish engulfing",
+   "n_bull": 0,
+   "n_bear": 697,
+   "horizon": 10,
+   "n": 697,
+   "win_rate": 0.4045911047,
+   "mean": -0.0121172202,
+   "median": -0.0114476826,
+   "random_mean": -0.0150142496,
+   "percentile": 87.7,
+   "p": 0.1238761239,
+   "ctx_percentile": 49.5,
+   "ctx_p": 0.5054945055,
+   "mean_2x_cost": -0.0138905344,
+   "by_ticker": {
+    "AAPL": {
+     "n": 52,
+     "mean": -0.0189682477,
+     "percentile": 33.9
+    },
+    "AMD": {
+     "n": 44,
+     "mean": -0.011781678,
+     "percentile": 58.8
+    },
+    "AMZN": {
+     "n": 46,
+     "mean": -0.0073344751,
+     "percentile": 89.3
+    },
+    "AVGO": {
+     "n": 64,
+     "mean": -0.0232359768,
+     "percentile": 19.3
+    },
+    "GOOGL": {
+     "n": 37,
+     "mean": 0.0011440859,
+     "percentile": 91.3
+    },
+    "INTC": {
+     "n": 40,
+     "mean": 0.0026755575,
+     "percentile": 91.3
+    },
+    "IWM": {
+     "n": 49,
+     "mean": -0.0022563568,
+     "percentile": 68.8
+    },
+    "META": {
+     "n": 44,
+     "mean": -0.0188166031,
+     "percentile": 40.5
+    },
+    "MSFT": {
+     "n": 49,
+     "mean": -0.0130841857,
+     "percentile": 39.1
+    },
+    "MU": {
+     "n": 36,
+     "mean": -0.0071605862,
+     "percentile": 80.2
+    },
+    "NFLX": {
+     "n": 49,
+     "mean": -0.0150446974,
+     "percentile": 73.7
+    },
+    "NVDA": {
+     "n": 45,
+     "mean": -0.0189300587,
+     "percentile": 66.2
+    },
+    "QQQ": {
+     "n": 56,
+     "mean": -0.002403847,
+     "percentile": 92.6
+    },
+    "SPY": {
+     "n": 53,
+     "mean": -0.0103091156,
+     "percentile": 24.9
+    },
+    "TSLA": {
+     "n": 33,
+     "mean": -0.0351025843,
+     "percentile": 44.9
+    }
+   },
+   "tickers_working": [
+    "GOOGL",
+    "INTC"
+   ],
+   "mean_ex_best_ticker": -0.0130178459,
+   "best_year": 2015,
+   "mean_ex_best_year": -0.0141381517,
+   "n_in_crashes": 20,
+   "mean_ex_crashes": -0.0122748052,
+   "by_year": {
+    "2010": -0.0068976797,
+    "2011": 0.0026568862,
+    "2012": -0.0103046659,
+    "2013": -0.0251596234,
+    "2014": -0.011416414,
+    "2015": 0.0152074573,
+    "2016": -0.001346283,
+    "2017": -0.0177234712,
+    "2018": -0.0071110452,
+    "2019": -0.0199624363,
+    "2020": -0.0283103282
+   },
+   "adj_p": 0.9290709291,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "bearish_engulfing",
+   "number": 2,
+   "name": "Bearish engulfing",
+   "n_bull": 0,
+   "n_bear": 697,
+   "horizon": "trade",
+   "n": 685,
+   "win_rate": 0.3401459854,
+   "mean": -0.0053936789,
+   "median": -0.0114476826,
+   "random_mean": -0.0064520361,
+   "percentile": 78.8,
+   "p": 0.2127872128,
+   "ctx_percentile": 49.4,
+   "ctx_p": 0.5064935065,
+   "mean_2x_cost": -0.0071674015,
+   "by_ticker": {
+    "AAPL": {
+     "n": 52,
+     "mean": -0.0009584823,
+     "percentile": null
+    },
+    "AMD": {
+     "n": 44,
+     "mean": -0.0125782532,
+     "percentile": null
+    },
+    "AMZN": {
+     "n": 45,
+     "mean": -0.0043827055,
+     "percentile": null
+    },
+    "AVGO": {
+     "n": 62,
+     "mean": -0.0069036085,
+     "percentile": null
+    },
+    "GOOGL": {
+     "n": 36,
+     "mean": -0.0028136409,
+     "percentile": null
+    },
+    "INTC": {
+     "n": 40,
+     "mean": 0.0027756129,
+     "percentile": null
+    },
+    "IWM": {
+     "n": 49,
+     "mean": -0.0031799682,
+     "percentile": null
+    },
+    "META": {
+     "n": 41,
+     "mean": -0.0168809932,
+     "percentile": null
+    },
+    "MSFT": {
+     "n": 49,
+     "mean": -0.0028963148,
+     "percentile": null
+    },
+    "MU": {
+     "n": 36,
+     "mean": 0.0003646762,
+     "percentile": null
+    },
+    "NFLX": {
+     "n": 49,
+     "mean": -0.0026272617,
+     "percentile": null
+    },
+    "NVDA": {
+     "n": 43,
+     "mean": -0.0078579629,
+     "percentile": null
+    },
+    "QQQ": {
+     "n": 54,
+     "mean": -0.0038202009,
+     "percentile": null
+    },
+    "SPY": {
+     "n": 52,
+     "mean": -0.0051374247,
+     "percentile": null
+    },
+    "TSLA": {
+     "n": 33,
+     "mean": -0.0169417683,
+     "percentile": null
+    }
+   },
+   "tickers_working": [
+    "INTC",
+    "MU"
+   ],
+   "mean_ex_best_ticker": -0.0059003016,
+   "best_year": 2018,
+   "mean_ex_best_year": -0.0064239622,
+   "n_in_crashes": 20,
+   "mean_ex_crashes": -0.0059095454,
+   "by_year": {
+    "2010": 0.0002819851,
+    "2011": 0.0021090773,
+    "2012": -0.0063786791,
+    "2013": -0.0124858372,
+    "2014": -0.0027695393,
+    "2015": 0.0065297844,
+    "2016": -0.0036344254,
+    "2017": -0.0124543093,
+    "2018": 0.0053384392,
+    "2019": -0.0109931373,
+    "2020": -0.011770283
+   },
+   "adj_p": null,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "hammer",
+   "number": 3,
+   "name": "Hammer",
+   "n_bull": 258,
+   "n_bear": 0,
+   "horizon": 1,
+   "n": 258,
+   "win_rate": 0.4379844961,
+   "mean": -0.0039818434,
+   "median": -0.0037256769,
+   "random_mean": -0.0016306195,
+   "percentile": 1.8,
+   "p": 0.982017982,
+   "ctx_percentile": 1.6,
+   "ctx_p": 0.984015984,
+   "mean_2x_cost": -0.005780293,
+   "by_ticker": {
+    "AAPL": {
+     "n": 17,
+     "mean": 0.0069419092,
+     "percentile": 99.4
+    },
+    "AMD": {
+     "n": 21,
+     "mean": -0.007643053,
+     "percentile": 21.2
+    },
+    "AMZN": {
+     "n": 19,
+     "mean": -6.98658e-05,
+     "percentile": 67.0
+    },
+    "AVGO": {
+     "n": 16,
+     "mean": -0.0166981664,
+     "percentile": 0.0
+    },
+    "GOOGL": {
+     "n": 17,
+     "mean": -0.0012274997,
+     "percentile": 59.2
+    },
+    "INTC": {
+     "n": 16,
+     "mean": -0.0045505665,
+     "percentile": 15.6
+    },
+    "IWM": {
+     "n": 27,
+     "mean": -0.0061118953,
+     "percentile": 0.7
+    },
+    "META": {
+     "n": 13,
+     "mean": -0.0067952101,
+     "percentile": 18.6
+    },
+    "MSFT": {
+     "n": 15,
+     "mean": -0.0043778258,
+     "percentile": 17.4
+    },
+    "MU": {
+     "n": 19,
+     "mean": -0.0106095267,
+     "percentile": 9.5
+    },
+    "NFLX": {
+     "n": 18,
+     "mean": 0.0018169035,
+     "percentile": 68.1
+    },
+    "NVDA": {
+     "n": 16,
+     "mean": -0.0022386373,
+     "percentile": 48.6
+    },
+    "QQQ": {
+     "n": 14,
+     "mean": -0.0074051238,
+     "percentile": 0.4
+    },
+    "SPY": {
+     "n": 11,
+     "mean": -0.0085357356,
+     "percentile": 0.2
+    },
+    "TSLA": {
+     "n": 19,
+     "mean": 0.0051914096,
+     "percentile": 86.0
+    }
+   },
+   "tickers_working": [
+    "AAPL"
+   ],
+   "mean_ex_best_ticker": -0.0047523986,
+   "best_year": 2019,
+   "mean_ex_best_year": -0.0046345831,
+   "n_in_crashes": 29,
+   "mean_ex_crashes": -0.0025693957,
+   "by_year": {
+    "2010": -0.0149515638,
+    "2011": -0.0093058906,
+    "2012": -0.0031971976,
+    "2013": -0.0007652559,
+    "2014": 0.0015331783,
+    "2015": -0.000912059,
+    "2016": 0.0003367023,
+    "2017": 0.0020831241,
+    "2018": -0.0004458869,
+    "2019": 0.0037857591,
+    "2020": -0.0167266966
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "hammer",
+   "number": 3,
+   "name": "Hammer",
+   "n_bull": 258,
+   "n_bear": 0,
+   "horizon": 5,
+   "n": 258,
+   "win_rate": 0.5736434109,
+   "mean": 0.0007926083,
+   "median": 0.0066936973,
+   "random_mean": 0.0020129702,
+   "percentile": 35.6,
+   "p": 0.6443556444,
+   "ctx_percentile": 3.0,
+   "ctx_p": 0.97002997,
+   "mean_2x_cost": -0.0010058414,
+   "by_ticker": {
+    "AAPL": {
+     "n": 17,
+     "mean": 0.0176860756,
+     "percentile": 97.6
+    },
+    "AMD": {
+     "n": 21,
+     "mean": -0.0152888872,
+     "percentile": 14.1
+    },
+    "AMZN": {
+     "n": 19,
+     "mean": 0.016174843,
+     "percentile": 94.5
+    },
+    "AVGO": {
+     "n": 16,
+     "mean": -0.0131336326,
+     "percentile": 8.1
+    },
+    "GOOGL": {
+     "n": 17,
+     "mean": 0.0108306251,
+     "percentile": 88.6
+    },
+    "INTC": {
+     "n": 16,
+     "mean": 0.0067477324,
+     "percentile": 79.1
+    },
+    "IWM": {
+     "n": 27,
+     "mean": -0.0087236766,
+     "percentile": 4.9
+    },
+    "META": {
+     "n": 13,
+     "mean": -0.0036595789,
+     "percentile": 36.2
+    },
+    "MSFT": {
+     "n": 15,
+     "mean": 0.0078743928,
+     "percentile": 72.7
+    },
+    "MU": {
+     "n": 19,
+     "mean": -0.0161217078,
+     "percentile": 17.2
+    },
+    "NFLX": {
+     "n": 18,
+     "mean": 0.0223352345,
+     "percentile": 85.5
+    },
+    "NVDA": {
+     "n": 16,
+     "mean": -0.0006707532,
+     "percentile": 34.3
+    },
+    "QQQ": {
+     "n": 14,
+     "mean": -0.0034251474,
+     "percentile": 18.4
+    },
+    "SPY": {
+     "n": 11,
+     "mean": -0.0181132841,
+     "percentile": 2.9
+    },
+    "TSLA": {
+     "n": 19,
+     "mean": 0.0085702319,
+     "percentile": 55.4
+    }
+   },
+   "tickers_working": [
+    "AAPL",
+    "AMZN"
+   ],
+   "mean_ex_best_ticker": -0.0008230887,
+   "best_year": 2018,
+   "mean_ex_best_year": -0.001045951,
+   "n_in_crashes": 29,
+   "mean_ex_crashes": 0.0044396286,
+   "by_year": {
+    "2010": 0.014690292,
+    "2011": -0.0038966246,
+    "2012": 0.0035990236,
+    "2013": 0.0170211894,
+    "2014": 0.016264342,
+    "2015": 0.0013614895,
+    "2016": -0.008749509,
+    "2017": 0.0026092414,
+    "2018": 0.0253067318,
+    "2019": -0.0076908517,
+    "2020": -0.0320605938
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "hammer",
+   "number": 3,
+   "name": "Hammer",
+   "n_bull": 258,
+   "n_bear": 0,
+   "horizon": 10,
+   "n": 258,
+   "win_rate": 0.5426356589,
+   "mean": 0.0075248158,
+   "median": 0.0070015858,
+   "random_mean": 0.0066116252,
+   "percentile": 56.2,
+   "p": 0.4385614386,
+   "ctx_percentile": 4.9,
+   "ctx_p": 0.951048951,
+   "mean_2x_cost": 0.0057263662,
+   "by_ticker": {
+    "AAPL": {
+     "n": 17,
+     "mean": 0.0111654586,
+     "percentile": 71.2
+    },
+    "AMD": {
+     "n": 21,
+     "mean": 0.0251567674,
+     "percentile": 76.1
+    },
+    "AMZN": {
+     "n": 19,
+     "mean": 0.0257776853,
+     "percentile": 93.3
+    },
+    "AVGO": {
+     "n": 16,
+     "mean": 8.99141e-05,
+     "percentile": 27.0
+    },
+    "GOOGL": {
+     "n": 17,
+     "mean": 0.0393285115,
+     "percentile": 99.7
+    },
+    "INTC": {
+     "n": 16,
+     "mean": -0.0075087722,
+     "percentile": 21.1
+    },
+    "IWM": {
+     "n": 27,
+     "mean": 0.0099034898,
+     "percentile": 76.2
+    },
+    "META": {
+     "n": 13,
+     "mean": -0.0185431955,
+     "percentile": 9.6
+    },
+    "MSFT": {
+     "n": 15,
+     "mean": -0.005198885,
+     "percentile": 16.7
+    },
+    "MU": {
+     "n": 19,
+     "mean": -0.0026873732,
+     "percentile": 44.0
+    },
+    "NFLX": {
+     "n": 18,
+     "mean": 0.0171604441,
+     "percentile": 61.7
+    },
+    "NVDA": {
+     "n": 16,
+     "mean": 0.003162051,
+     "percentile": 34.6
+    },
+    "QQQ": {
+     "n": 14,
+     "mean": -0.0018575672,
+     "percentile": 20.0
+    },
+    "SPY": {
+     "n": 11,
+     "mean": -0.0050068119,
+     "percentile": 21.0
+    },
+    "TSLA": {
+     "n": 19,
+     "mean": 0.0004183853,
+     "percentile": 28.0
+    }
+   },
+   "tickers_working": [
+    "AMZN",
+    "GOOGL"
+   ],
+   "mean_ex_best_ticker": 0.0052814016,
+   "best_year": 2018,
+   "mean_ex_best_year": 0.0031745707,
+   "n_in_crashes": 29,
+   "mean_ex_crashes": 0.006069448,
+   "by_year": {
+    "2010": 0.0066723079,
+    "2011": 0.0081589047,
+    "2012": -0.0095314766,
+    "2013": -0.0130351368,
+    "2014": 0.0210407854,
+    "2015": 0.0054578858,
+    "2016": -0.0089628532,
+    "2017": 0.0083515201,
+    "2018": 0.0655280832,
+    "2019": 0.0041153155,
+    "2020": 0.0147973557
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "hammer",
+   "number": 3,
+   "name": "Hammer",
+   "n_bull": 258,
+   "n_bear": 0,
+   "horizon": "trade",
+   "n": 241,
+   "win_rate": 0.3734439834,
+   "mean": -0.0020725536,
+   "median": -0.0161936578,
+   "random_mean": 0.0009043537,
+   "percentile": 15.5,
+   "p": 0.8451548452,
+   "ctx_percentile": 2.6,
+   "ctx_p": 0.974025974,
+   "mean_2x_cost": -0.0038650847,
+   "by_ticker": {
+    "AAPL": {
+     "n": 17,
+     "mean": 0.0045789336,
+     "percentile": null
+    },
+    "AMD": {
+     "n": 18,
+     "mean": 0.0063660426,
+     "percentile": null
+    },
+    "AMZN": {
+     "n": 17,
+     "mean": -0.0003537662,
+     "percentile": null
+    },
+    "AVGO": {
+     "n": 16,
+     "mean": -0.0069299564,
+     "percentile": null
+    },
+    "GOOGL": {
+     "n": 16,
+     "mean": 0.007425197,
+     "percentile": null
+    },
+    "INTC": {
+     "n": 15,
+     "mean": -0.0098713481,
+     "percentile": null
+    },
+    "IWM": {
+     "n": 26,
+     "mean": -0.0022093182,
+     "percentile": null
+    },
+    "META": {
+     "n": 12,
+     "mean": -0.0155566185,
+     "percentile": null
+    },
+    "MSFT": {
+     "n": 14,
+     "mean": 0.0029801903,
+     "percentile": null
+    },
+    "MU": {
+     "n": 17,
+     "mean": -0.0111628882,
+     "percentile": null
+    },
+    "NFLX": {
+     "n": 16,
+     "mean": -0.0004137557,
+     "percentile": null
+    },
+    "NVDA": {
+     "n": 16,
+     "mean": -0.0023645307,
+     "percentile": null
+    },
+    "QQQ": {
+     "n": 14,
+     "mean": -0.0004475737,
+     "percentile": null
+    },
+    "SPY": {
+     "n": 10,
+     "mean": -0.0024864621,
+     "percentile": null
+    },
+    "TSLA": {
+     "n": 17,
+     "mean": -0.004588488,
+     "percentile": null
+    }
+   },
+   "tickers_working": [
+    "AAPL",
+    "AMD",
+    "GOOGL",
+    "MSFT"
+   ],
+   "mean_ex_best_ticker": -0.0027479492,
+   "best_year": 2018,
+   "mean_ex_best_year": -0.0049837648,
+   "n_in_crashes": 22,
+   "mean_ex_crashes": -0.0017512779,
+   "by_year": {
+    "2010": -0.0123012038,
+    "2011": -0.0082918766,
+    "2012": -0.0099941862,
+    "2013": -0.0079218224,
+    "2014": 0.005768914,
+    "2015": -0.0026955484,
+    "2016": -0.0063220806,
+    "2017": -0.0024578988,
+    "2018": 0.036286935,
+    "2019": 0.0060976972,
+    "2020": -0.0057126377
+   },
+   "adj_p": null,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "shooting_star",
+   "number": 4,
+   "name": "Shooting star",
+   "n_bull": 0,
+   "n_bear": 297,
+   "horizon": 1,
+   "n": 297,
+   "win_rate": 0.4141414141,
+   "mean": -0.0021900501,
+   "median": -0.0023099979,
+   "random_mean": -0.0023324724,
+   "percentile": 55.0,
+   "p": 0.4505494505,
+   "ctx_percentile": 43.3,
+   "ctx_p": 0.5674325674,
+   "mean_2x_cost": -0.004058737,
+   "by_ticker": {
+    "AAPL": {
+     "n": 23,
+     "mean": -0.0029248789,
+     "percentile": 49.1
+    },
+    "AMD": {
+     "n": 17,
+     "mean": 0.0053129896,
+     "percentile": 85.9
+    },
+    "AMZN": {
+     "n": 16,
+     "mean": 0.0010650248,
+     "percentile": 82.0
+    },
+    "AVGO": {
+     "n": 20,
+     "mean": 0.001026368,
+     "percentile": 80.0
+    },
+    "GOOGL": {
+     "n": 21,
+     "mean": -0.0001430046,
+     "percentile": 72.8
+    },
+    "INTC": {
+     "n": 28,
+     "mean": -0.0038947427,
+     "percentile": 31.9
+    },
+    "IWM": {
+     "n": 11,
+     "mean": -0.0013513989,
+     "percentile": 49.9
+    },
+    "META": {
+     "n": 11,
+     "mean": -0.0131594078,
+     "percentile": 2.3
+    },
+    "MSFT": {
+     "n": 26,
+     "mean": -0.0038654403,
+     "percentile": 28.3
+    },
+    "MU": {
+     "n": 21,
+     "mean": -0.0001960454,
+     "percentile": 63.8
+    },
+    "NFLX": {
+     "n": 18,
+     "mean": -0.0017942619,
+     "percentile": 62.8
+    },
+    "NVDA": {
+     "n": 30,
+     "mean": -0.0023825676,
+     "percentile": 50.7
+    },
+    "QQQ": {
+     "n": 11,
+     "mean": -0.0035442268,
+     "percentile": 26.4
+    },
+    "SPY": {
+     "n": 17,
+     "mean": 0.0007641736,
+     "percentile": 86.4
+    },
+    "TSLA": {
+     "n": 27,
+     "mean": -0.0075925481,
+     "percentile": 17.6
+    }
+   },
+   "tickers_working": [],
+   "mean_ex_best_ticker": -0.0026455918,
+   "best_year": 2010,
+   "mean_ex_best_year": -0.0028958125,
+   "n_in_crashes": 19,
+   "mean_ex_crashes": -0.0023529258,
+   "by_year": {
+    "2010": 0.0062177272,
+    "2011": -0.0032017673,
+    "2012": -0.0090225164,
+    "2013": -0.0028799127,
+    "2014": -0.0028880461,
+    "2015": -0.0013816604,
+    "2016": -0.0016574891,
+    "2017": -0.0032306558,
+    "2018": -0.0030774462,
+    "2019": -0.0022935327,
+    "2020": -0.0019462136
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "shooting_star",
+   "number": 4,
+   "name": "Shooting star",
+   "n_bull": 0,
+   "n_bear": 297,
+   "horizon": 5,
+   "n": 297,
+   "win_rate": 0.4208754209,
+   "mean": -0.0057706847,
+   "median": -0.0045641259,
+   "random_mean": -0.007566506,
+   "percentile": 73.6,
+   "p": 0.2647352647,
+   "ctx_percentile": 42.0,
+   "ctx_p": 0.5804195804,
+   "mean_2x_cost": -0.0076393716,
+   "by_ticker": {
+    "AAPL": {
+     "n": 23,
+     "mean": -0.0106903551,
+     "percentile": 43.1
+    },
+    "AMD": {
+     "n": 17,
+     "mean": -0.0075698214,
+     "percentile": 63.5
+    },
+    "AMZN": {
+     "n": 16,
+     "mean": -0.0048138963,
+     "percentile": 54.9
+    },
+    "AVGO": {
+     "n": 20,
+     "mean": -0.0014953251,
+     "percentile": 71.9
+    },
+    "GOOGL": {
+     "n": 21,
+     "mean": -0.0026302864,
+     "percentile": 56.7
+    },
+    "INTC": {
+     "n": 28,
+     "mean": -0.0035962977,
+     "percentile": 58.8
+    },
+    "IWM": {
+     "n": 11,
+     "mean": -0.0025730302,
+     "percentile": 56.1
+    },
+    "META": {
+     "n": 11,
+     "mean": -0.0186342588,
+     "percentile": 19.9
+    },
+    "MSFT": {
+     "n": 26,
+     "mean": -0.0032086526,
+     "percentile": 72.7
+    },
+    "MU": {
+     "n": 21,
+     "mean": -0.0023682071,
+     "percentile": 68.7
+    },
+    "NFLX": {
+     "n": 18,
+     "mean": -0.0218963593,
+     "percentile": 22.8
+    },
+    "NVDA": {
+     "n": 30,
+     "mean": 0.0013200944,
+     "percentile": 89.3
+    },
+    "QQQ": {
+     "n": 11,
+     "mean": -0.0106729653,
+     "percentile": 27.7
+    },
+    "SPY": {
+     "n": 17,
+     "mean": -0.0079084034,
+     "percentile": 22.2
+    },
+    "TSLA": {
+     "n": 27,
+     "mean": -0.0038389786,
+     "percentile": 62.0
+    }
+   },
+   "tickers_working": [],
+   "mean_ex_best_ticker": -0.0065674015,
+   "best_year": 2018,
+   "mean_ex_best_year": -0.0075951253,
+   "n_in_crashes": 19,
+   "mean_ex_crashes": -0.0052502459,
+   "by_year": {
+    "2010": -0.0152156029,
+    "2011": -0.0056730709,
+    "2012": -0.0043108532,
+    "2013": 0.0008373195,
+    "2014": -0.0142016379,
+    "2015": -0.0040130696,
+    "2016": -0.0027598162,
+    "2017": -0.000630829,
+    "2018": 0.0104668369,
+    "2019": -0.0095348435,
+    "2020": -0.0150576958
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "shooting_star",
+   "number": 4,
+   "name": "Shooting star",
+   "n_bull": 0,
+   "n_bear": 297,
+   "horizon": 10,
+   "n": 297,
+   "win_rate": 0.4141414141,
+   "mean": -0.0111177629,
+   "median": -0.0119162859,
+   "random_mean": -0.0144820383,
+   "percentile": 78.6,
+   "p": 0.2147852148,
+   "ctx_percentile": 40.1,
+   "ctx_p": 0.5994005994,
+   "mean_2x_cost": -0.0129864498,
+   "by_ticker": {
+    "AAPL": {
+     "n": 23,
+     "mean": -0.0181718706,
+     "percentile": 50.2
+    },
+    "AMD": {
+     "n": 17,
+     "mean": -0.015944751,
+     "percentile": 66.0
+    },
+    "AMZN": {
+     "n": 16,
+     "mean": -0.0108787752,
+     "percentile": 51.6
+    },
+    "AVGO": {
+     "n": 20,
+     "mean": -0.0027249227,
+     "percentile": 77.8
+    },
+    "GOOGL": {
+     "n": 21,
+     "mean": -0.0072572452,
+     "percentile": 50.7
+    },
+    "INTC": {
+     "n": 28,
+     "mean": 0.004215696,
+     "percentile": 88.6
+    },
+    "IWM": {
+     "n": 11,
+     "mean": -0.0096038141,
+     "percentile": 43.4
+    },
+    "META": {
+     "n": 11,
+     "mean": -0.0265358022,
+     "percentile": 24.2
+    },
+    "MSFT": {
+     "n": 26,
+     "mean": -0.0081681046,
+     "percentile": 66.6
+    },
+    "MU": {
+     "n": 21,
+     "mean": -0.0171233607,
+     "percentile": 55.3
+    },
+    "NFLX": {
+     "n": 18,
+     "mean": -0.0077378321,
+     "percentile": 68.8
+    },
+    "NVDA": {
+     "n": 30,
+     "mean": -0.0241427049,
+     "percentile": 33.2
+    },
+    "QQQ": {
+     "n": 11,
+     "mean": -0.0227316111,
+     "percentile": 18.2
+    },
+    "SPY": {
+     "n": 17,
+     "mean": -0.0096665977,
+     "percentile": 43.4
+    },
+    "TSLA": {
+     "n": 27,
+     "mean": -0.0038000444,
+     "percentile": 72.2
+    }
+   },
+   "tickers_working": [],
+   "mean_ex_best_ticker": -0.0127138107,
+   "best_year": 2018,
+   "mean_ex_best_year": -0.0133627411,
+   "n_in_crashes": 19,
+   "mean_ex_crashes": -0.012251257,
+   "by_year": {
+    "2010": -0.0243986234,
+    "2011": 0.0038132745,
+    "2012": 0.0092071344,
+    "2013": -0.0095943757,
+    "2014": -0.0068726055,
+    "2015": -0.0278042994,
+    "2016": -0.0221208884,
+    "2017": 0.0088674602,
+    "2018": 0.0088625429,
+    "2019": -0.0231358114,
+    "2020": -0.014046999
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "shooting_star",
+   "number": 4,
+   "name": "Shooting star",
+   "n_bull": 0,
+   "n_bear": 297,
+   "horizon": "trade",
+   "n": 289,
+   "win_rate": 0.3702422145,
+   "mean": -0.0020848996,
+   "median": -0.0089456386,
+   "random_mean": -0.0045382933,
+   "percentile": 89.8,
+   "p": 0.1028971029,
+   "ctx_percentile": 81.1,
+   "ctx_p": 0.1898101898,
+   "mean_2x_cost": -0.0039534117,
+   "by_ticker": {
+    "AAPL": {
+     "n": 23,
+     "mean": -0.0057079252,
+     "percentile": null
+    },
+    "AMD": {
+     "n": 16,
+     "mean": -0.0053153954,
+     "percentile": null
+    },
+    "AMZN": {
+     "n": 16,
+     "mean": 0.0002461473,
+     "percentile": null
+    },
+    "AVGO": {
+     "n": 20,
+     "mean": 0.0007410892,
+     "percentile": null
+    },
+    "GOOGL": {
+     "n": 21,
+     "mean": 0.0020100381,
+     "percentile": null
+    },
+    "INTC": {
+     "n": 28,
+     "mean": -0.0080433951,
+     "percentile": null
+    },
+    "IWM": {
+     "n": 10,
+     "mean": 2.73059e-05,
+     "percentile": null
+    },
+    "META": {
+     "n": 11,
+     "mean": -0.0172393046,
+     "percentile": null
+    },
+    "MSFT": {
+     "n": 23,
+     "mean": 0.0065975829,
+     "percentile": null
+    },
+    "MU": {
+     "n": 20,
+     "mean": -7.71888e-05,
+     "percentile": null
+    },
+    "NFLX": {
+     "n": 18,
+     "mean": -0.0086408255,
+     "percentile": null
+    },
+    "NVDA": {
+     "n": 29,
+     "mean": 0.0047861441,
+     "percentile": null
+    },
+    "QQQ": {
+     "n": 11,
+     "mean": -0.0089942308,
+     "percentile": null
+    },
+    "SPY": {
+     "n": 17,
+     "mean": -0.0065901578,
+     "percentile": null
+    },
+    "TSLA": {
+     "n": 26,
+     "mean": 0.0017269733,
+     "percentile": null
+    }
+   },
+   "tickers_working": [
+    "AMZN",
+    "AVGO",
+    "GOOGL",
+    "IWM",
+    "MSFT",
+    "NVDA",
+    "TSLA"
+   ],
+   "mean_ex_best_ticker": -0.0028356406,
+   "best_year": 2018,
+   "mean_ex_best_year": -0.0030030425,
+   "n_in_crashes": 19,
+   "mean_ex_crashes": -0.0016326579,
+   "by_year": {
+    "2010": -0.0066437063,
+    "2011": 0.0048813574,
+    "2012": 0.0038055015,
+    "2013": -0.0021600003,
+    "2014": -0.0083746157,
+    "2015": 0.0030836197,
+    "2016": 0.0007489429,
+    "2017": 0.0043703183,
+    "2018": 0.0061467265,
+    "2019": -0.0072850026,
+    "2020": -0.0091496053
+   },
+   "adj_p": null,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "doji_after_move",
+   "number": 5,
+   "name": "Doji after 5+ day move",
+   "n_bull": 44,
+   "n_bear": 114,
+   "horizon": 1,
+   "n": 158,
+   "win_rate": 0.3987341772,
+   "mean": -0.0022642849,
+   "median": -0.0030351563,
+   "random_mean": -0.0022112854,
+   "percentile": 47.6,
+   "p": 0.5244755245,
+   "ctx_percentile": 43.5,
+   "ctx_p": 0.5654345654,
+   "mean_2x_cost": -0.0040807406,
+   "by_ticker": {
+    "AAPL": {
+     "n": 15,
+     "mean": -0.0028302429,
+     "percentile": 43.4
+    },
+    "AMD": {
+     "n": 9,
+     "mean": -0.0085428627,
+     "percentile": 25.7
+    },
+    "AMZN": {
+     "n": 15,
+     "mean": -0.0028840581,
+     "percentile": 42.5
+    },
+    "AVGO": {
+     "n": 11,
+     "mean": -0.0052196756,
+     "percentile": 30.3
+    },
+    "GOOGL": {
+     "n": 12,
+     "mean": -0.0083274374,
+     "percentile": 3.4
+    },
+    "INTC": {
+     "n": 13,
+     "mean": -0.0002833771,
+     "percentile": 66.6
+    },
+    "IWM": {
+     "n": 6,
+     "mean": 0.0022241806,
+     "percentile": 86.1
+    },
+    "META": {
+     "n": 5,
+     "mean": -0.0022612259,
+     "percentile": 49.5
+    },
+    "MSFT": {
+     "n": 11,
+     "mean": 0.00070475,
+     "percentile": 83.5
+    },
+    "MU": {
+     "n": 11,
+     "mean": -0.0142188519,
+     "percentile": 5.0
+    },
+    "NFLX": {
+     "n": 6,
+     "mean": 0.0088540235,
+     "percentile": 89.0
+    },
+    "NVDA": {
+     "n": 13,
+     "mean": -0.001030903,
+     "percentile": 66.5
+    },
+    "QQQ": {
+     "n": 13,
+     "mean": -0.0029376588,
+     "percentile": 28.7
+    },
+    "SPY": {
+     "n": 10,
+     "mean": -0.00124842,
+     "percentile": 48.3
+    },
+    "TSLA": {
+     "n": 8,
+     "mean": 0.0154300469,
+     "percentile": 96.8
+    }
+   },
+   "tickers_working": [
+    "TSLA"
+   ],
+   "mean_ex_best_ticker": -0.0032079826,
+   "best_year": 2020,
+   "mean_ex_best_year": -0.0031970652,
+   "n_in_crashes": 7,
+   "mean_ex_crashes": -0.0024606093,
+   "by_year": {
+    "2010": -0.0080302172,
+    "2011": -0.00313687,
+    "2012": 0.0030778497,
+    "2013": -0.000376728,
+    "2014": -0.0005710397,
+    "2015": 0.0007868095,
+    "2016": -0.0119394381,
+    "2017": -0.0004826839,
+    "2018": -0.00838256,
+    "2019": -0.0028668572,
+    "2020": 0.0152253454
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "doji_after_move",
+   "number": 5,
+   "name": "Doji after 5+ day move",
+   "n_bull": 44,
+   "n_bear": 114,
+   "horizon": 5,
+   "n": 158,
+   "win_rate": 0.3417721519,
+   "mean": -0.0085773956,
+   "median": -0.0102532882,
+   "random_mean": -0.0067458788,
+   "percentile": 31.5,
+   "p": 0.6853146853,
+   "ctx_percentile": 6.5,
+   "ctx_p": 0.9350649351,
+   "mean_2x_cost": -0.0103938513,
+   "by_ticker": {
+    "AAPL": {
+     "n": 15,
+     "mean": -0.0081687055,
+     "percentile": 44.4
+    },
+    "AMD": {
+     "n": 9,
+     "mean": -0.0289957454,
+     "percentile": 27.3
+    },
+    "AMZN": {
+     "n": 15,
+     "mean": -0.0079720946,
+     "percentile": 48.4
+    },
+    "AVGO": {
+     "n": 11,
+     "mean": -0.0010749821,
+     "percentile": 62.3
+    },
+    "GOOGL": {
+     "n": 12,
+     "mean": -0.0111145027,
+     "percentile": 24.8
+    },
+    "INTC": {
+     "n": 13,
+     "mean": 0.0016564626,
+     "percentile": 67.3
+    },
+    "IWM": {
+     "n": 6,
+     "mean": -0.0071501663,
+     "percentile": 36.8
+    },
+    "META": {
+     "n": 5,
+     "mean": -0.0026609638,
+     "percentile": 53.7
+    },
+    "MSFT": {
+     "n": 11,
+     "mean": -0.0074199197,
+     "percentile": 40.9
+    },
+    "MU": {
+     "n": 11,
+     "mean": -0.037053016,
+     "percentile": 7.4
+    },
+    "NFLX": {
+     "n": 6,
+     "mean": 0.0028552607,
+     "percentile": 61.1
+    },
+    "NVDA": {
+     "n": 13,
+     "mean": -0.0104092671,
+     "percentile": 52.5
+    },
+    "QQQ": {
+     "n": 13,
+     "mean": -0.0100739852,
+     "percentile": 20.1
+    },
+    "SPY": {
+     "n": 10,
+     "mean": 0.0040574757,
+     "percentile": 84.9
+    },
+    "TSLA": {
+     "n": 8,
+     "mean": 0.0031867613,
+     "percentile": 73.9
+    }
+   },
+   "tickers_working": [],
+   "mean_ex_best_ticker": -0.0094311032,
+   "best_year": 2020,
+   "mean_ex_best_year": -0.0095437125,
+   "n_in_crashes": 7,
+   "mean_ex_crashes": -0.0104068008,
+   "by_year": {
+    "2010": -0.016897858,
+    "2011": 0.0002550378,
+    "2012": -0.0199417173,
+    "2013": -0.0051833291,
+    "2014": -0.0124326702,
+    "2015": -0.0068939776,
+    "2016": -0.0189286353,
+    "2017": -0.008560951,
+    "2018": 0.0042968112,
+    "2019": -0.0134635837,
+    "2020": 0.0095410464
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "doji_after_move",
+   "number": 5,
+   "name": "Doji after 5+ day move",
+   "n_bull": 44,
+   "n_bear": 114,
+   "horizon": 10,
+   "n": 158,
+   "win_rate": 0.3670886076,
+   "mean": -0.0154058516,
+   "median": -0.0137454605,
+   "random_mean": -0.012398916,
+   "percentile": 27.7,
+   "p": 0.7232767233,
+   "ctx_percentile": 4.2,
+   "ctx_p": 0.958041958,
+   "mean_2x_cost": -0.0172223072,
+   "by_ticker": {
+    "AAPL": {
+     "n": 15,
+     "mean": 0.0029455536,
+     "percentile": 88.4
+    },
+    "AMD": {
+     "n": 9,
+     "mean": -0.0080413178,
+     "percentile": 74.0
+    },
+    "AMZN": {
+     "n": 15,
+     "mean": 0.0053580361,
+     "percentile": 91.7
+    },
+    "AVGO": {
+     "n": 11,
+     "mean": -0.0128035197,
+     "percentile": 49.7
+    },
+    "GOOGL": {
+     "n": 12,
+     "mean": 0.0125418925,
+     "percentile": 88.1
+    },
+    "INTC": {
+     "n": 13,
+     "mean": -0.011539492,
+     "percentile": 27.9
+    },
+    "IWM": {
+     "n": 6,
+     "mean": -0.0183173252,
+     "percentile": 16.4
+    },
+    "META": {
+     "n": 5,
+     "mean": -0.1119462999,
+     "percentile": 0.4
+    },
+    "MSFT": {
+     "n": 11,
+     "mean": -0.0205379294,
+     "percentile": 14.8
+    },
+    "MU": {
+     "n": 11,
+     "mean": -0.0556231691,
+     "percentile": 8.3
+    },
+    "NFLX": {
+     "n": 6,
+     "mean": -0.0225083989,
+     "percentile": 30.1
+    },
+    "NVDA": {
+     "n": 13,
+     "mean": -0.0108570407,
+     "percentile": 69.4
+    },
+    "QQQ": {
+     "n": 13,
+     "mean": -0.0181053009,
+     "percentile": 13.7
+    },
+    "SPY": {
+     "n": 10,
+     "mean": 0.0034261335,
+     "percentile": 80.9
+    },
+    "TSLA": {
+     "n": 8,
+     "mean": -0.0451562617,
+     "percentile": 32.7
+    }
+   },
+   "tickers_working": [
+    "AMZN"
+   ],
+   "mean_ex_best_ticker": -0.0177029264,
+   "best_year": 2015,
+   "mean_ex_best_year": -0.0174803524,
+   "n_in_crashes": 7,
+   "mean_ex_crashes": -0.0146255082,
+   "by_year": {
+    "2010": -0.0080371238,
+    "2011": 0.0088074145,
+    "2012": -0.0228153065,
+    "2013": -0.0486120988,
+    "2014": -0.0143162033,
+    "2015": 0.0152967614,
+    "2016": -0.0092162011,
+    "2017": 0.0051071142,
+    "2018": -0.0159202844,
+    "2019": -0.0342519467,
+    "2020": -0.0368240285
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "doji_after_move",
+   "number": 5,
+   "name": "Doji after 5+ day move",
+   "n_bull": 44,
+   "n_bear": 114,
+   "horizon": "trade",
+   "n": 147,
+   "win_rate": 0.2993197279,
+   "mean": -0.0032123995,
+   "median": -0.0064189917,
+   "random_mean": -0.0035858083,
+   "percentile": 58.1,
+   "p": 0.4195804196,
+   "ctx_percentile": 50.8,
+   "ctx_p": 0.4925074925,
+   "mean_2x_cost": -0.0050151206,
+   "by_ticker": {
+    "AAPL": {
+     "n": 14,
+     "mean": 0.0008737809,
+     "percentile": null
+    },
+    "AMD": {
+     "n": 7,
+     "mean": 2.3895e-05,
+     "percentile": null
+    },
+    "AMZN": {
+     "n": 15,
+     "mean": -0.0039835657,
+     "percentile": null
+    },
+    "AVGO": {
+     "n": 11,
+     "mean": -0.0021161052,
+     "percentile": null
+    },
+    "GOOGL": {
+     "n": 11,
+     "mean": -0.0080847855,
+     "percentile": null
+    },
+    "INTC": {
+     "n": 13,
+     "mean": 8.2875e-06,
+     "percentile": null
+    },
+    "IWM": {
+     "n": 6,
+     "mean": 0.0001901944,
+     "percentile": null
+    },
+    "META": {
+     "n": 4,
+     "mean": 0.0012598583,
+     "percentile": null
+    },
+    "MSFT": {
+     "n": 9,
+     "mean": -0.0033759084,
+     "percentile": null
+    },
+    "MU": {
+     "n": 10,
+     "mean": -0.0167389105,
+     "percentile": null
+    },
+    "NFLX": {
+     "n": 5,
+     "mean": 0.0108064333,
+     "percentile": null
+    },
+    "NVDA": {
+     "n": 12,
+     "mean": -0.0063119501,
+     "percentile": null
+    },
+    "QQQ": {
+     "n": 13,
+     "mean": -0.0024444224,
+     "percentile": null
+    },
+    "SPY": {
+     "n": 10,
+     "mean": 0.0033393638,
+     "percentile": null
+    },
+    "TSLA": {
+     "n": 7,
+     "mean": -0.0144400874,
+     "percentile": null
+    }
+   },
+   "tickers_working": [
+    "AAPL",
+    "AMD",
+    "INTC",
+    "IWM",
+    "META",
+    "NFLX",
+    "SPY"
+   ],
+   "mean_ex_best_ticker": -0.0037060204,
+   "best_year": 2015,
+   "mean_ex_best_year": -0.0041124755,
+   "n_in_crashes": 6,
+   "mean_ex_crashes": -0.0047849339,
+   "by_year": {
+    "2010": -0.0096221326,
+    "2011": -0.0009995156,
+    "2012": -0.005865478,
+    "2013": 0.0024655295,
+    "2014": -0.0019704202,
+    "2015": 0.0091186418,
+    "2016": -0.0097242128,
+    "2017": 0.0026790436,
+    "2018": -0.0046442051,
+    "2019": -0.0063326781,
+    "2020": -0.0162096424
+   },
+   "adj_p": null,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "morning_star",
+   "number": 6,
+   "name": "Morning star",
+   "n_bull": 94,
+   "n_bear": 0,
+   "horizon": 1,
+   "n": 94,
+   "win_rate": 0.4361702128,
+   "mean": -0.0030432159,
+   "median": -0.001390373,
+   "random_mean": -0.0017086917,
+   "percentile": 23.6,
+   "p": 0.7642357642,
+   "ctx_percentile": 27.4,
+   "ctx_p": 0.7262737263,
+   "mean_2x_cost": -0.0048091733,
+   "by_ticker": {
+    "AAPL": {
+     "n": 10,
+     "mean": -0.0096591834,
+     "percentile": 4.2
+    },
+    "AMD": {
+     "n": 7,
+     "mean": -0.0119287542,
+     "percentile": 19.7
+    },
+    "AMZN": {
+     "n": 3,
+     "mean": 0.0015987208,
+     "percentile": 63.5
+    },
+    "AVGO": {
+     "n": 4,
+     "mean": 0.0126605705,
+     "percentile": 95.9
+    },
+    "GOOGL": {
+     "n": 12,
+     "mean": -0.0047118079,
+     "percentile": 26.1
+    },
+    "INTC": {
+     "n": 6,
+     "mean": -0.0037976089,
+     "percentile": 27.3
+    },
+    "IWM": {
+     "n": 5,
+     "mean": -0.0023417975,
+     "percentile": 34.1
+    },
+    "META": {
+     "n": 3,
+     "mean": -0.0016099974,
+     "percentile": 51.3
+    },
+    "MSFT": {
+     "n": 5,
+     "mean": -0.0106505638,
+     "percentile": 8.5
+    },
+    "MU": {
+     "n": 6,
+     "mean": 0.0069716139,
+     "percentile": 81.7
+    },
+    "NFLX": {
+     "n": 7,
+     "mean": -0.0036165306,
+     "percentile": 38.3
+    },
+    "NVDA": {
+     "n": 5,
+     "mean": -0.0097946873,
+     "percentile": 24.0
+    },
+    "QQQ": {
+     "n": 8,
+     "mean": 0.0004588241,
+     "percentile": 64.3
+    },
+    "SPY": {
+     "n": 9,
+     "mean": -0.0018282265,
+     "percentile": 34.0
+    },
+    "TSLA": {
+     "n": 4,
+     "mean": 0.0082386089,
+     "percentile": 78.3
+    }
+   },
+   "tickers_working": [
+    "AVGO"
+   ],
+   "mean_ex_best_ticker": -0.003741162,
+   "best_year": 2014,
+   "mean_ex_best_year": -0.0038248386,
+   "n_in_crashes": 8,
+   "mean_ex_crashes": -0.0016177132,
+   "by_year": {
+    "2010": -0.005171164,
+    "2011": -0.0069138308,
+    "2012": -0.0070198339,
+    "2013": -0.0014039746,
+    "2014": 0.0043387764,
+    "2015": -0.0032689568,
+    "2016": -0.0006146332,
+    "2017": 0.0010227558,
+    "2018": -0.002607589,
+    "2019": -0.0022334547,
+    "2020": -0.0079095416
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "morning_star",
+   "number": 6,
+   "name": "Morning star",
+   "n_bull": 94,
+   "n_bear": 0,
+   "horizon": 5,
+   "n": 94,
+   "win_rate": 0.5212765957,
+   "mean": 0.0001557985,
+   "median": 0.0008466255,
+   "random_mean": 0.0013882705,
+   "percentile": 39.9,
+   "p": 0.6013986014,
+   "ctx_percentile": 19.2,
+   "ctx_p": 0.8081918082,
+   "mean_2x_cost": -0.001610159,
+   "by_ticker": {
+    "AAPL": {
+     "n": 10,
+     "mean": -0.0072270996,
+     "percentile": 22.1
+    },
+    "AMD": {
+     "n": 7,
+     "mean": -0.0106248507,
+     "percentile": 38.5
+    },
+    "AMZN": {
+     "n": 3,
+     "mean": 0.000934214,
+     "percentile": 43.5
+    },
+    "AVGO": {
+     "n": 4,
+     "mean": 0.0177025059,
+     "percentile": 78.4
+    },
+    "GOOGL": {
+     "n": 12,
+     "mean": -0.0024017517,
+     "percentile": 43.0
+    },
+    "INTC": {
+     "n": 6,
+     "mean": -0.0033591145,
+     "percentile": 37.8
+    },
+    "IWM": {
+     "n": 5,
+     "mean": 0.0061518073,
+     "percentile": 61.7
+    },
+    "META": {
+     "n": 3,
+     "mean": 0.0096500859,
+     "percentile": 61.0
+    },
+    "MSFT": {
+     "n": 5,
+     "mean": 0.0163528032,
+     "percentile": 83.3
+    },
+    "MU": {
+     "n": 6,
+     "mean": -0.0118159856,
+     "percentile": 31.0
+    },
+    "NFLX": {
+     "n": 7,
+     "mean": 0.0230450419,
+     "percentile": 79.9
+    },
+    "NVDA": {
+     "n": 5,
+     "mean": -0.0247250217,
+     "percentile": 17.2
+    },
+    "QQQ": {
+     "n": 8,
+     "mean": -0.0048728898,
+     "percentile": 20.3
+    },
+    "SPY": {
+     "n": 9,
+     "mean": -0.003891324,
+     "percentile": 24.5
+    },
+    "TSLA": {
+     "n": 4,
+     "mean": 0.0255976259,
+     "percentile": 70.6
+    }
+   },
+   "tickers_working": [],
+   "mean_ex_best_ticker": -0.0016858648,
+   "best_year": 2016,
+   "mean_ex_best_year": -0.0021519439,
+   "n_in_crashes": 8,
+   "mean_ex_crashes": 9.04438e-05,
+   "by_year": {
+    "2010": -0.0225510014,
+    "2011": -0.0007096992,
+    "2012": -0.0122850007,
+    "2013": 0.027091158,
+    "2014": -0.0176561602,
+    "2015": 0.0011132446,
+    "2016": 0.0159253716,
+    "2017": -0.0077035457,
+    "2018": -0.0060776449,
+    "2019": 0.0001064479,
+    "2020": 0.0261700197
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "morning_star",
+   "number": 6,
+   "name": "Morning star",
+   "n_bull": 94,
+   "n_bear": 0,
+   "horizon": 10,
+   "n": 94,
+   "win_rate": 0.585106383,
+   "mean": 0.0167368525,
+   "median": 0.0084456126,
+   "random_mean": 0.0055235315,
+   "percentile": 95.2,
+   "p": 0.048951049,
+   "ctx_percentile": 82.0,
+   "ctx_p": 0.1808191808,
+   "mean_2x_cost": 0.0149708951,
+   "by_ticker": {
+    "AAPL": {
+     "n": 10,
+     "mean": 0.0166362123,
+     "percentile": 71.9
+    },
+    "AMD": {
+     "n": 7,
+     "mean": 0.026424555,
+     "percentile": 74.0
+    },
+    "AMZN": {
+     "n": 3,
+     "mean": 0.0586092715,
+     "percentile": 91.9
+    },
+    "AVGO": {
+     "n": 4,
+     "mean": 0.0353448146,
+     "percentile": 83.0
+    },
+    "GOOGL": {
+     "n": 12,
+     "mean": 0.0023003519,
+     "percentile": 52.6
+    },
+    "INTC": {
+     "n": 6,
+     "mean": 0.0028318259,
+     "percentile": 52.3
+    },
+    "IWM": {
+     "n": 5,
+     "mean": 0.0311067173,
+     "percentile": 93.9
+    },
+    "META": {
+     "n": 3,
+     "mean": 0.0723809421,
+     "percentile": 94.8
+    },
+    "MSFT": {
+     "n": 5,
+     "mean": 0.0144895332,
+     "percentile": 67.9
+    },
+    "MU": {
+     "n": 6,
+     "mean": -0.0154873504,
+     "percentile": 26.6
+    },
+    "NFLX": {
+     "n": 7,
+     "mean": 0.0445726235,
+     "percentile": 81.9
+    },
+    "NVDA": {
+     "n": 5,
+     "mean": 0.0569327853,
+     "percentile": 92.6
+    },
+    "QQQ": {
+     "n": 8,
+     "mean": -0.0135645769,
+     "percentile": 3.7
+    },
+    "SPY": {
+     "n": 9,
+     "mean": -0.0128031929,
+     "percentile": 7.1
+    },
+    "TSLA": {
+     "n": 4,
+     "mean": 0.0337502408,
+     "percentile": 66.0
+    }
+   },
+   "tickers_working": [
+    "AMZN",
+    "IWM",
+    "META",
+    "NVDA"
+   ],
+   "mean_ex_best_ticker": 0.0144971928,
+   "best_year": 2016,
+   "mean_ex_best_year": 0.0140246932,
+   "n_in_crashes": 8,
+   "mean_ex_crashes": 0.0193002855,
+   "by_year": {
+    "2010": -0.0060372202,
+    "2011": -0.0002689374,
+    "2012": -0.0076242668,
+    "2013": 0.0594259356,
+    "2014": -0.0116805577,
+    "2015": -0.0022228315,
+    "2016": 0.0352699417,
+    "2017": 0.0045759057,
+    "2018": 0.028671943,
+    "2019": 0.0242099775,
+    "2020": 0.0690787078
+   },
+   "adj_p": 0.4405594406,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "morning_star",
+   "number": 6,
+   "name": "Morning star",
+   "n_bull": 94,
+   "n_bear": 0,
+   "horizon": "trade",
+   "n": 93,
+   "win_rate": 0.5376344086,
+   "mean": 0.016634015,
+   "median": 0.0053579019,
+   "random_mean": 0.0026872347,
+   "percentile": 99.3,
+   "p": 0.007992008,
+   "ctx_percentile": 97.6,
+   "ctx_p": 0.024975025,
+   "mean_2x_cost": 0.0148705741,
+   "by_ticker": {
+    "AAPL": {
+     "n": 10,
+     "mean": 0.0084088335,
+     "percentile": null
+    },
+    "AMD": {
+     "n": 7,
+     "mean": 0.0239617881,
+     "percentile": null
+    },
+    "AMZN": {
+     "n": 3,
+     "mean": 0.0280631502,
+     "percentile": null
+    },
+    "AVGO": {
+     "n": 4,
+     "mean": 0.034417111,
+     "percentile": null
+    },
+    "GOOGL": {
+     "n": 12,
+     "mean": 0.006706862,
+     "percentile": null
+    },
+    "INTC": {
+     "n": 5,
+     "mean": -0.0014294632,
+     "percentile": null
+    },
+    "IWM": {
+     "n": 5,
+     "mean": 0.0185061413,
+     "percentile": null
+    },
+    "META": {
+     "n": 3,
+     "mean": 0.0723809421,
+     "percentile": null
+    },
+    "MSFT": {
+     "n": 5,
+     "mean": 0.009302163,
+     "percentile": null
+    },
+    "MU": {
+     "n": 6,
+     "mean": 0.0059605307,
+     "percentile": null
+    },
+    "NFLX": {
+     "n": 7,
+     "mean": 0.037080985,
+     "percentile": null
+    },
+    "NVDA": {
+     "n": 5,
+     "mean": 0.0549541223,
+     "percentile": null
+    },
+    "QQQ": {
+     "n": 8,
+     "mean": 0.0056887895,
+     "percentile": null
+    },
+    "SPY": {
+     "n": 9,
+     "mean": 0.0016273991,
+     "percentile": null
+    },
+    "TSLA": {
+     "n": 4,
+     "mean": 0.003376918,
+     "percentile": null
+    }
+   },
+   "tickers_working": [
+    "AAPL",
+    "AMD",
+    "AMZN",
+    "AVGO",
+    "GOOGL",
+    "IWM",
+    "META",
+    "MSFT",
+    "MU",
+    "NFLX",
+    "NVDA",
+    "QQQ",
+    "SPY",
+    "TSLA"
+   ],
+   "mean_ex_best_ticker": 0.0144567361,
+   "best_year": 2018,
+   "mean_ex_best_year": 0.0135484649,
+   "n_in_crashes": 8,
+   "mean_ex_crashes": 0.0181067462,
+   "by_year": {
+    "2010": 0.0100939768,
+    "2011": -0.0003368544,
+    "2012": 0.0034484233,
+    "2013": 0.034909397,
+    "2014": -0.0158145542,
+    "2015": 0.0076865256,
+    "2016": 0.0301018166,
+    "2017": 0.00019131,
+    "2018": 0.034045333,
+    "2019": 0.0093045373,
+    "2020": 0.0656558064
+   },
+   "adj_p": null,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "evening_star",
+   "number": 7,
+   "name": "Evening star",
+   "n_bull": 0,
+   "n_bear": 129,
+   "horizon": 1,
+   "n": 129,
+   "win_rate": 0.480620155,
+   "mean": -0.0009198399,
+   "median": -0.0005586143,
+   "random_mean": -0.0020795762,
+   "percentile": 80.2,
+   "p": 0.1988011988,
+   "ctx_percentile": 71.8,
+   "ctx_p": 0.2827172827,
+   "mean_2x_cost": -0.0026795299,
+   "by_ticker": {
+    "AAPL": {
+     "n": 6,
+     "mean": -0.0060682713,
+     "percentile": 29.9
+    },
+    "AMD": {
+     "n": 5,
+     "mean": 0.0026085698,
+     "percentile": 63.3
+    },
+    "AMZN": {
+     "n": 10,
+     "mean": -0.0018619172,
+     "percentile": 52.2
+    },
+    "AVGO": {
+     "n": 13,
+     "mean": -0.0083740439,
+     "percentile": 8.7
+    },
+    "GOOGL": {
+     "n": 6,
+     "mean": 0.0026966368,
+     "percentile": 84.3
+    },
+    "INTC": {
+     "n": 10,
+     "mean": 0.0012274538,
+     "percentile": 84.2
+    },
+    "IWM": {
+     "n": 13,
+     "mean": 0.0019756019,
+     "percentile": 78.3
+    },
+    "META": {
+     "n": 9,
+     "mean": -0.0074915049,
+     "percentile": 19.1
+    },
+    "MSFT": {
+     "n": 11,
+     "mean": -0.0063134605,
+     "percentile": 14.1
+    },
+    "MU": {
+     "n": 6,
+     "mean": 0.0211338944,
+     "percentile": 99.4
+    },
+    "NFLX": {
+     "n": 5,
+     "mean": -0.0037889677,
+     "percentile": 47.5
+    },
+    "NVDA": {
+     "n": 12,
+     "mean": -0.003939817,
+     "percentile": 36.7
+    },
+    "QQQ": {
+     "n": 12,
+     "mean": 0.0001371259,
+     "percentile": 70.2
+    },
+    "SPY": {
+     "n": 6,
+     "mean": 0.0011001074,
+     "percentile": 75.4
+    },
+    "TSLA": {
+     "n": 5,
+     "mean": 0.0092193434,
+     "percentile": 85.0
+    }
+   },
+   "tickers_working": [
+    "MU"
+   ],
+   "mean_ex_best_ticker": -0.0019956318,
+   "best_year": 2014,
+   "mean_ex_best_year": -0.0014664665,
+   "n_in_crashes": 2,
+   "mean_ex_crashes": -0.0005557169,
+   "by_year": {
+    "2010": -0.001900241,
+    "2011": -0.0040808949,
+    "2012": 0.0004264608,
+    "2013": -0.0038483515,
+    "2014": 0.0026814645,
+    "2015": 0.0010148713,
+    "2016": 0.0018364787,
+    "2017": -0.0072229344,
+    "2018": 0.0008657447,
+    "2019": -7.18367e-05,
+    "2020": -0.0030522678
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "evening_star",
+   "number": 7,
+   "name": "Evening star",
+   "n_bull": 0,
+   "n_bear": 129,
+   "horizon": 5,
+   "n": 129,
+   "win_rate": 0.4341085271,
+   "mean": -0.0088692113,
+   "median": -0.0065111984,
+   "random_mean": -0.0069937902,
+   "percentile": 31.0,
+   "p": 0.6903096903,
+   "ctx_percentile": 12.8,
+   "ctx_p": 0.8721278721,
+   "mean_2x_cost": -0.0106289012,
+   "by_ticker": {
+    "AAPL": {
+     "n": 6,
+     "mean": -0.0280655024,
+     "percentile": 15.3
+    },
+    "AMD": {
+     "n": 5,
+     "mean": -0.0534829562,
+     "percentile": 8.5
+    },
+    "AMZN": {
+     "n": 10,
+     "mean": -0.0124743832,
+     "percentile": 38.0
+    },
+    "AVGO": {
+     "n": 13,
+     "mean": 0.0039471869,
+     "percentile": 88.9
+    },
+    "GOOGL": {
+     "n": 6,
+     "mean": 0.0160779298,
+     "percentile": 95.8
+    },
+    "INTC": {
+     "n": 10,
+     "mean": -0.0181115109,
+     "percentile": 10.9
+    },
+    "IWM": {
+     "n": 13,
+     "mean": -0.001264854,
+     "percentile": 63.5
+    },
+    "META": {
+     "n": 9,
+     "mean": -0.017316569,
+     "percentile": 29.6
+    },
+    "MSFT": {
+     "n": 11,
+     "mean": -0.008038404,
+     "percentile": 41.3
+    },
+    "MU": {
+     "n": 6,
+     "mean": -0.0016894354,
+     "percentile": 57.1
+    },
+    "NFLX": {
+     "n": 5,
+     "mean": -0.0183269557,
+     "percentile": 40.3
+    },
+    "NVDA": {
+     "n": 12,
+     "mean": -0.0069829234,
+     "percentile": 50.6
+    },
+    "QQQ": {
+     "n": 12,
+     "mean": -0.0013199801,
+     "percentile": 73.3
+    },
+    "SPY": {
+     "n": 6,
+     "mean": -0.0064209497,
+     "percentile": 32.1
+    },
+    "TSLA": {
+     "n": 5,
+     "mean": -0.0099191872,
+     "percentile": 49.5
+    }
+   },
+   "tickers_working": [
+    "GOOGL"
+   ],
+   "mean_ex_best_ticker": -0.010086145,
+   "best_year": 2018,
+   "mean_ex_best_year": -0.0108964228,
+   "n_in_crashes": 2,
+   "mean_ex_crashes": -0.0084492838,
+   "by_year": {
+    "2010": -0.0135733418,
+    "2011": -0.0162144616,
+    "2012": -0.0146927466,
+    "2013": -0.0024738785,
+    "2014": -0.0078700537,
+    "2015": -0.0384656924,
+    "2016": 0.0100911738,
+    "2017": 0.0020888297,
+    "2018": 0.015254605,
+    "2019": -0.0133927883,
+    "2020": -0.0163423333
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "evening_star",
+   "number": 7,
+   "name": "Evening star",
+   "n_bull": 0,
+   "n_bear": 129,
+   "horizon": 10,
+   "n": 129,
+   "win_rate": 0.3875968992,
+   "mean": -0.013537672,
+   "median": -0.0114985338,
+   "random_mean": -0.0129769365,
+   "percentile": 44.6,
+   "p": 0.5544455544,
+   "ctx_percentile": 33.7,
+   "ctx_p": 0.6633366633,
+   "mean_2x_cost": -0.0152973619,
+   "by_ticker": {
+    "AAPL": {
+     "n": 6,
+     "mean": -0.0348823189,
+     "percentile": 27.8
+    },
+    "AMD": {
+     "n": 5,
+     "mean": -0.0321775713,
+     "percentile": 29.6
+    },
+    "AMZN": {
+     "n": 10,
+     "mean": -0.0220836833,
+     "percentile": 33.2
+    },
+    "AVGO": {
+     "n": 13,
+     "mean": -0.0013931855,
+     "percentile": 86.1
+    },
+    "GOOGL": {
+     "n": 6,
+     "mean": 0.0202543517,
+     "percentile": 96.0
+    },
+    "INTC": {
+     "n": 10,
+     "mean": -0.0074583602,
+     "percentile": 51.2
+    },
+    "IWM": {
+     "n": 13,
+     "mean": -0.0154425817,
+     "percentile": 27.8
+    },
+    "META": {
+     "n": 9,
+     "mean": -0.0429875642,
+     "percentile": 10.1
+    },
+    "MSFT": {
+     "n": 11,
+     "mean": -0.0052590702,
+     "percentile": 65.5
+    },
+    "MU": {
+     "n": 6,
+     "mean": -0.0374171092,
+     "percentile": 19.2
+    },
+    "NFLX": {
+     "n": 5,
+     "mean": -0.0057312391,
+     "percentile": 63.9
+    },
+    "NVDA": {
+     "n": 12,
+     "mean": -0.0023675897,
+     "percentile": 72.2
+    },
+    "QQQ": {
+     "n": 12,
+     "mean": -0.0042780571,
+     "percentile": 74.3
+    },
+    "SPY": {
+     "n": 6,
+     "mean": -0.0104786045,
+     "percentile": 28.7
+    },
+    "TSLA": {
+     "n": 5,
+     "mean": -0.0285805053,
+     "percentile": 40.1
+    }
+   },
+   "tickers_working": [
+    "GOOGL"
+   ],
+   "mean_ex_best_ticker": -0.0151860634,
+   "best_year": 2018,
+   "mean_ex_best_year": -0.018060554,
+   "n_in_crashes": 2,
+   "mean_ex_crashes": -0.0131651819,
+   "by_year": {
+    "2010": -0.0505079112,
+    "2011": -0.0100753069,
+    "2012": 0.0016490252,
+    "2013": -0.01622815,
+    "2014": -0.0086800329,
+    "2015": -0.0482638203,
+    "2016": -0.0068268934,
+    "2017": -0.0042949164,
+    "2018": 0.0402846243,
+    "2019": -0.0234114384,
+    "2020": -0.0349933918
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "evening_star",
+   "number": 7,
+   "name": "Evening star",
+   "n_bull": 0,
+   "n_bear": 129,
+   "horizon": "trade",
+   "n": 127,
+   "win_rate": 0.2834645669,
+   "mean": -0.0094682655,
+   "median": -0.0168786697,
+   "random_mean": -0.0071660194,
+   "percentile": 25.6,
+   "p": 0.7442557443,
+   "ctx_percentile": 19.5,
+   "ctx_p": 0.8051948052,
+   "mean_2x_cost": -0.011224171,
+   "by_ticker": {
+    "AAPL": {
+     "n": 6,
+     "mean": -0.0139214146,
+     "percentile": null
+    },
+    "AMD": {
+     "n": 5,
+     "mean": 0.003814479,
+     "percentile": null
+    },
+    "AMZN": {
+     "n": 9,
+     "mean": -0.0204288174,
+     "percentile": null
+    },
+    "AVGO": {
+     "n": 13,
+     "mean": -0.0085444183,
+     "percentile": null
+    },
+    "GOOGL": {
+     "n": 6,
+     "mean": 0.011771185,
+     "percentile": null
+    },
+    "INTC": {
+     "n": 10,
+     "mean": -0.0188749538,
+     "percentile": null
+    },
+    "IWM": {
+     "n": 13,
+     "mean": -0.0047514265,
+     "percentile": null
+    },
+    "META": {
+     "n": 9,
+     "mean": -0.032693362,
+     "percentile": null
+    },
+    "MSFT": {
+     "n": 10,
+     "mean": 0.003122668,
+     "percentile": null
+    },
+    "MU": {
+     "n": 6,
+     "mean": -0.0109526111,
+     "percentile": null
+    },
+    "NFLX": {
+     "n": 5,
+     "mean": 0.0004587582,
+     "percentile": null
+    },
+    "NVDA": {
+     "n": 12,
+     "mean": -0.0074380007,
+     "percentile": null
+    },
+    "QQQ": {
+     "n": 12,
+     "mean": -0.0040110399,
+     "percentile": null
+    },
+    "SPY": {
+     "n": 6,
+     "mean": -0.0108364056,
+     "percentile": null
+    },
+    "TSLA": {
+     "n": 5,
+     "mean": -0.0268686966,
+     "percentile": null
+    }
+   },
+   "tickers_working": [
+    "AMD",
+    "GOOGL",
+    "MSFT",
+    "NFLX"
+   ],
+   "mean_ex_best_ticker": -0.0105214614,
+   "best_year": 2018,
+   "mean_ex_best_year": -0.011690716,
+   "n_in_crashes": 2,
+   "mean_ex_crashes": -0.0097590776,
+   "by_year": {
+    "2010": -0.0405876221,
+    "2011": -0.005415431,
+    "2012": 0.0042074217,
+    "2013": -0.0178905678,
+    "2014": -0.0189328223,
+    "2015": -0.031502341,
+    "2016": 0.0098101708,
+    "2017": -0.0025586175,
+    "2018": 0.0196705301,
+    "2019": -0.0135288159,
+    "2020": -0.0110952247
+   },
+   "adj_p": null,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "bullish_harami",
+   "number": 8,
+   "name": "Bullish harami",
+   "n_bull": 302,
+   "n_bear": 0,
+   "horizon": 1,
+   "n": 302,
+   "win_rate": 0.4801324503,
+   "mean": -0.0012174488,
+   "median": -0.0006169963,
+   "random_mean": -0.0017899612,
+   "percentile": 69.9,
+   "p": 0.3016983017,
+   "ctx_percentile": 60.8,
+   "ctx_p": 0.3926073926,
+   "mean_2x_cost": -0.0029955945,
+   "by_ticker": {
+    "AAPL": {
+     "n": 16,
+     "mean": -0.0003161434,
+     "percentile": 71.2
+    },
+    "AMD": {
+     "n": 21,
+     "mean": -0.0073954836,
+     "percentile": 22.5
+    },
+    "AMZN": {
+     "n": 18,
+     "mean": -0.00297261,
+     "percentile": 34.5
+    },
+    "AVGO": {
+     "n": 19,
+     "mean": 0.004164943,
+     "percentile": 93.8
+    },
+    "GOOGL": {
+     "n": 19,
+     "mean": 0.0005299382,
+     "percentile": 84.2
+    },
+    "INTC": {
+     "n": 25,
+     "mean": 0.0032815816,
+     "percentile": 95.8
+    },
+    "IWM": {
+     "n": 29,
+     "mean": 0.0004625894,
+     "percentile": 78.9
+    },
+    "META": {
+     "n": 21,
+     "mean": 0.0005422589,
+     "percentile": 73.1
+    },
+    "MSFT": {
+     "n": 16,
+     "mean": -0.0017777911,
+     "percentile": 49.5
+    },
+    "MU": {
+     "n": 32,
+     "mean": -0.0022664274,
+     "percentile": 59.3
+    },
+    "NFLX": {
+     "n": 15,
+     "mean": -0.0011317333,
+     "percentile": 50.8
+    },
+    "NVDA": {
+     "n": 16,
+     "mean": -0.0052925885,
+     "percentile": 25.4
+    },
+    "QQQ": {
+     "n": 19,
+     "mean": 0.0003235192,
+     "percentile": 71.6
+    },
+    "SPY": {
+     "n": 19,
+     "mean": 0.0007839675,
+     "percentile": 82.0
+    },
+    "TSLA": {
+     "n": 17,
+     "mean": -0.0098975544,
+     "percentile": 11.6
+    }
+   },
+   "tickers_working": [
+    "AVGO",
+    "INTC"
+   ],
+   "mean_ex_best_ticker": -0.0016234985,
+   "best_year": 2017,
+   "mean_ex_best_year": -0.0015482801,
+   "n_in_crashes": 29,
+   "mean_ex_crashes": -0.0012886272,
+   "by_year": {
+    "2010": -0.0042173507,
+    "2011": -0.0015920257,
+    "2012": -0.004839795,
+    "2013": -0.0024009585,
+    "2014": -0.0032829634,
+    "2015": 0.0009254031,
+    "2016": 0.0017170814,
+    "2017": 0.0021521288,
+    "2018": 0.0009826478,
+    "2019": -0.003527009,
+    "2020": 0.0009808596
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "bullish_harami",
+   "number": 8,
+   "name": "Bullish harami",
+   "n_bull": 302,
+   "n_bear": 0,
+   "horizon": 5,
+   "n": 302,
+   "win_rate": 0.6026490066,
+   "mean": 0.0096155033,
+   "median": 0.0111687517,
+   "random_mean": 0.0018315917,
+   "percentile": 99.6,
+   "p": 0.004995005,
+   "ctx_percentile": 85.1,
+   "ctx_p": 0.1498501499,
+   "mean_2x_cost": 0.0078373576,
+   "by_ticker": {
+    "AAPL": {
+     "n": 16,
+     "mean": -0.0113222235,
+     "percentile": 11.3
+    },
+    "AMD": {
+     "n": 21,
+     "mean": 0.0152851844,
+     "percentile": 79.7
+    },
+    "AMZN": {
+     "n": 18,
+     "mean": -0.0058626974,
+     "percentile": 19.5
+    },
+    "AVGO": {
+     "n": 19,
+     "mean": 0.0248130289,
+     "percentile": 97.9
+    },
+    "GOOGL": {
+     "n": 19,
+     "mean": 0.0037272986,
+     "percentile": 72.4
+    },
+    "INTC": {
+     "n": 25,
+     "mean": 0.0064412647,
+     "percentile": 82.2
+    },
+    "IWM": {
+     "n": 29,
+     "mean": 0.0099043222,
+     "percentile": 98.4
+    },
+    "META": {
+     "n": 21,
+     "mean": 0.0027843992,
+     "percentile": 45.4
+    },
+    "MSFT": {
+     "n": 16,
+     "mean": 0.0183948469,
+     "percentile": 98.8
+    },
+    "MU": {
+     "n": 32,
+     "mean": 0.0254855044,
+     "percentile": 98.8
+    },
+    "NFLX": {
+     "n": 15,
+     "mean": 0.0099256726,
+     "percentile": 60.5
+    },
+    "NVDA": {
+     "n": 16,
+     "mean": -0.00389798,
+     "percentile": 27.9
+    },
+    "QQQ": {
+     "n": 19,
+     "mean": 0.0079019417,
+     "percentile": 85.5
+    },
+    "SPY": {
+     "n": 19,
+     "mean": 0.0128612405,
+     "percentile": 99.0
+    },
+    "TSLA": {
+     "n": 17,
+     "mean": 0.0135123611,
+     "percentile": 61.5
+    }
+   },
+   "tickers_working": [
+    "AVGO",
+    "IWM",
+    "MSFT",
+    "MU",
+    "SPY"
+   ],
+   "mean_ex_best_ticker": 0.0077346143,
+   "best_year": 2015,
+   "mean_ex_best_year": 0.0077091375,
+   "n_in_crashes": 29,
+   "mean_ex_crashes": 0.0111402383,
+   "by_year": {
+    "2010": 0.0097920789,
+    "2011": -0.0161085534,
+    "2012": -0.0045036977,
+    "2013": 0.0076072444,
+    "2014": 0.0026521932,
+    "2015": 0.0298523099,
+    "2016": 0.0111017196,
+    "2017": 0.0268642211,
+    "2018": 0.0057285485,
+    "2019": 0.0109756398,
+    "2020": 0.0224841291
+   },
+   "adj_p": 0.0749250749,
+   "period_pass": true,
+   "survives_2x_cost": true
+  },
+  {
+   "period": "training",
+   "pattern": "bullish_harami",
+   "number": 8,
+   "name": "Bullish harami",
+   "n_bull": 302,
+   "n_bear": 0,
+   "horizon": 10,
+   "n": 302,
+   "win_rate": 0.6225165563,
+   "mean": 0.0176889091,
+   "median": 0.018967976,
+   "random_mean": 0.0062972014,
+   "percentile": 99.8,
+   "p": 0.002997003,
+   "ctx_percentile": 85.7,
+   "ctx_p": 0.1438561439,
+   "mean_2x_cost": 0.0159107634,
+   "by_ticker": {
+    "AAPL": {
+     "n": 16,
+     "mean": -0.0076233577,
+     "percentile": 21.5
+    },
+    "AMD": {
+     "n": 21,
+     "mean": -0.0032814263,
+     "percentile": 34.4
+    },
+    "AMZN": {
+     "n": 18,
+     "mean": 0.0230428228,
+     "percentile": 87.4
+    },
+    "AVGO": {
+     "n": 19,
+     "mean": 0.0342129827,
+     "percentile": 94.7
+    },
+    "GOOGL": {
+     "n": 19,
+     "mean": 0.0177521739,
+     "percentile": 93.4
+    },
+    "INTC": {
+     "n": 25,
+     "mean": 0.0113149056,
+     "percentile": 82.6
+    },
+    "IWM": {
+     "n": 29,
+     "mean": 0.023299147,
+     "percentile": 100.0
+    },
+    "META": {
+     "n": 21,
+     "mean": 0.0147735788,
+     "percentile": 64.0
+    },
+    "MSFT": {
+     "n": 16,
+     "mean": 0.0330579936,
+     "percentile": 99.6
+    },
+    "MU": {
+     "n": 32,
+     "mean": 0.0343533103,
+     "percentile": 97.9
+    },
+    "NFLX": {
+     "n": 15,
+     "mean": 0.0630402028,
+     "percentile": 96.9
+    },
+    "NVDA": {
+     "n": 16,
+     "mean": -0.029942966,
+     "percentile": 1.3
+    },
+    "QQQ": {
+     "n": 19,
+     "mean": 0.0185225606,
+     "percentile": 96.3
+    },
+    "SPY": {
+     "n": 19,
+     "mean": 0.0224283513,
+     "percentile": 99.9
+    },
+    "TSLA": {
+     "n": 17,
+     "mean": -0.000634375,
+     "percentile": 24.4
+    }
+   },
+   "tickers_working": [
+    "AVGO",
+    "GOOGL",
+    "IWM",
+    "MSFT",
+    "MU",
+    "NFLX",
+    "QQQ",
+    "SPY"
+   ],
+   "mean_ex_best_ticker": 0.0157138689,
+   "best_year": 2017,
+   "mean_ex_best_year": 0.0147373565,
+   "n_in_crashes": 29,
+   "mean_ex_crashes": 0.0190594008,
+   "by_year": {
+    "2010": 0.0181531123,
+    "2011": -0.0191812905,
+    "2012": -0.0050733639,
+    "2013": 0.0155675059,
+    "2014": 0.0054261252,
+    "2015": 0.0285202319,
+    "2016": 0.0250236828,
+    "2017": 0.0477510182,
+    "2018": 0.0306561007,
+    "2019": 0.020491264,
+    "2020": 0.0173888622
+   },
+   "adj_p": 0.0749250749,
+   "period_pass": true,
+   "survives_2x_cost": true
+  },
+  {
+   "period": "training",
+   "pattern": "bullish_harami",
+   "number": 8,
+   "name": "Bullish harami",
+   "n_bull": 302,
+   "n_bear": 0,
+   "horizon": "trade",
+   "n": 284,
+   "win_rate": 0.4049295775,
+   "mean": 0.0049327546,
+   "median": -0.0081647641,
+   "random_mean": 0.0004887494,
+   "percentile": 97.7,
+   "p": 0.023976024,
+   "ctx_percentile": 88.2,
+   "ctx_p": 0.1188811189,
+   "mean_2x_cost": 0.0031510645,
+   "by_ticker": {
+    "AAPL": {
+     "n": 16,
+     "mean": -0.0087944235,
+     "percentile": null
+    },
+    "AMD": {
+     "n": 20,
+     "mean": 0.0165054462,
+     "percentile": null
+    },
+    "AMZN": {
+     "n": 18,
+     "mean": 0.0056321636,
+     "percentile": null
+    },
+    "AVGO": {
+     "n": 16,
+     "mean": 0.0090636874,
+     "percentile": null
+    },
+    "GOOGL": {
+     "n": 17,
+     "mean": 0.0132110247,
+     "percentile": null
+    },
+    "INTC": {
+     "n": 22,
+     "mean": 0.0072763572,
+     "percentile": null
+    },
+    "IWM": {
+     "n": 27,
+     "mean": 0.009100556,
+     "percentile": null
+    },
+    "META": {
+     "n": 19,
+     "mean": -0.0063404799,
+     "percentile": null
+    },
+    "MSFT": {
+     "n": 16,
+     "mean": 0.0025119347,
+     "percentile": null
+    },
+    "MU": {
+     "n": 31,
+     "mean": 0.0031944701,
+     "percentile": null
+    },
+    "NFLX": {
+     "n": 14,
+     "mean": 0.0344818055,
+     "percentile": null
+    },
+    "NVDA": {
+     "n": 16,
+     "mean": -0.0201351224,
+     "percentile": null
+    },
+    "QQQ": {
+     "n": 19,
+     "mean": 0.0013100681,
+     "percentile": null
+    },
+    "SPY": {
+     "n": 16,
+     "mean": 0.0113546429,
+     "percentile": null
+    },
+    "TSLA": {
+     "n": 17,
+     "mean": -0.0030103162,
+     "percentile": null
+    }
+   },
+   "tickers_working": [
+    "AMD",
+    "AMZN",
+    "AVGO",
+    "GOOGL",
+    "INTC",
+    "IWM",
+    "MSFT",
+    "MU",
+    "NFLX",
+    "QQQ",
+    "SPY"
+   ],
+   "mean_ex_best_ticker": 0.0034005816,
+   "best_year": 2015,
+   "mean_ex_best_year": 0.0038680768,
+   "n_in_crashes": 25,
+   "mean_ex_crashes": 0.0056470051,
+   "by_year": {
+    "2010": 0.0039718183,
+    "2011": 0.0009032083,
+    "2012": -0.0013491965,
+    "2013": -0.0026686782,
+    "2014": -0.0034450488,
+    "2015": 0.0154976341,
+    "2016": 0.0090735803,
+    "2017": 0.0023203607,
+    "2018": 0.0075218202,
+    "2019": 0.007039912,
+    "2020": 0.0153154937
+   },
+   "adj_p": null,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "bearish_harami",
+   "number": 9,
+   "name": "Bearish harami",
+   "n_bull": 0,
+   "n_bear": 388,
+   "horizon": 1,
+   "n": 388,
+   "win_rate": 0.3840206186,
+   "mean": -0.0033719844,
+   "median": -0.0029607737,
+   "random_mean": -0.0022357098,
+   "percentile": 10.9,
+   "p": 0.8911088911,
+   "ctx_percentile": 7.4,
+   "ctx_p": 0.9260739261,
+   "mean_2x_cost": -0.0051606442,
+   "by_ticker": {
+    "AAPL": {
+     "n": 25,
+     "mean": 0.0006061557,
+     "percentile": 87.7
+    },
+    "AMD": {
+     "n": 18,
+     "mean": -0.0084761029,
+     "percentile": 18.6
+    },
+    "AMZN": {
+     "n": 28,
+     "mean": -0.0021750803,
+     "percentile": 53.9
+    },
+    "AVGO": {
+     "n": 18,
+     "mean": -0.0015733123,
+     "percentile": 58.1
+    },
+    "GOOGL": {
+     "n": 19,
+     "mean": -0.0085099018,
+     "percentile": 0.1
+    },
+    "INTC": {
+     "n": 28,
+     "mean": -0.0025847059,
+     "percentile": 51.3
+    },
+    "IWM": {
+     "n": 36,
+     "mean": -0.0011338596,
+     "percentile": 53.1
+    },
+    "META": {
+     "n": 21,
+     "mean": -0.0004953844,
+     "percentile": 69.3
+    },
+    "MSFT": {
+     "n": 37,
+     "mean": -0.0030237126,
+     "percentile": 35.0
+    },
+    "MU": {
+     "n": 17,
+     "mean": 0.0066783627,
+     "percentile": 93.6
+    },
+    "NFLX": {
+     "n": 39,
+     "mean": -0.0088763884,
+     "percentile": 9.8
+    },
+    "NVDA": {
+     "n": 27,
+     "mean": -0.003915344,
+     "percentile": 37.7
+    },
+    "QQQ": {
+     "n": 19,
+     "mean": -0.0010703058,
+     "percentile": 54.9
+    },
+    "SPY": {
+     "n": 27,
+     "mean": -0.0017120812,
+     "percentile": 41.5
+    },
+    "TSLA": {
+     "n": 29,
+     "mean": -0.0096417085,
+     "percentile": 7.0
+    }
+   },
+   "tickers_working": [
+    "MU"
+   ],
+   "mean_ex_best_ticker": -0.0038325124,
+   "best_year": 2018,
+   "mean_ex_best_year": -0.0040235701,
+   "n_in_crashes": 11,
+   "mean_ex_crashes": -0.0037248819,
+   "by_year": {
+    "2010": -0.0089313797,
+    "2011": -0.0039068003,
+    "2012": -0.0016995096,
+    "2013": -0.0042615265,
+    "2014": -0.007820387,
+    "2015": -0.0027103337,
+    "2016": -0.0031947428,
+    "2017": -0.003108545,
+    "2018": 0.0041317608,
+    "2019": -0.0036468815,
+    "2020": -0.0014240252
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "bearish_harami",
+   "number": 9,
+   "name": "Bearish harami",
+   "n_bull": 0,
+   "n_bear": 388,
+   "horizon": 5,
+   "n": 388,
+   "win_rate": 0.4020618557,
+   "mean": -0.0081597428,
+   "median": -0.0063107189,
+   "random_mean": -0.0076761405,
+   "percentile": 41.2,
+   "p": 0.5884115884,
+   "ctx_percentile": 12.0,
+   "ctx_p": 0.8801198801,
+   "mean_2x_cost": -0.0099484026,
+   "by_ticker": {
+    "AAPL": {
+     "n": 25,
+     "mean": -0.0090912774,
+     "percentile": 36.2
+    },
+    "AMD": {
+     "n": 18,
+     "mean": -0.0322439636,
+     "percentile": 13.7
+    },
+    "AMZN": {
+     "n": 28,
+     "mean": -0.0036657078,
+     "percentile": 72.7
+    },
+    "AVGO": {
+     "n": 18,
+     "mean": -0.0214327124,
+     "percentile": 11.1
+    },
+    "GOOGL": {
+     "n": 19,
+     "mean": -0.0156426732,
+     "percentile": 9.2
+    },
+    "INTC": {
+     "n": 28,
+     "mean": -0.0081511835,
+     "percentile": 37.7
+    },
+    "IWM": {
+     "n": 36,
+     "mean": -0.0070102901,
+     "percentile": 20.0
+    },
+    "META": {
+     "n": 21,
+     "mean": 0.0018774358,
+     "percentile": 84.9
+    },
+    "MSFT": {
+     "n": 37,
+     "mean": -0.0012582423,
+     "percentile": 81.4
+    },
+    "MU": {
+     "n": 17,
+     "mean": 0.0016169834,
+     "percentile": 71.1
+    },
+    "NFLX": {
+     "n": 39,
+     "mean": -0.0117657668,
+     "percentile": 54.5
+    },
+    "NVDA": {
+     "n": 27,
+     "mean": 0.0026726768,
+     "percentile": 91.4
+    },
+    "QQQ": {
+     "n": 19,
+     "mean": -0.0041483578,
+     "percentile": 49.8
+    },
+    "SPY": {
+     "n": 27,
+     "mean": 0.0037151727,
+     "percentile": 97.0
+    },
+    "TSLA": {
+     "n": 29,
+     "mean": -0.0257659326,
+     "percentile": 14.0
+    }
+   },
+   "tickers_working": [
+    "NVDA",
+    "SPY"
+   ],
+   "mean_ex_best_ticker": -0.0090478943,
+   "best_year": 2018,
+   "mean_ex_best_year": -0.0096271956,
+   "n_in_crashes": 11,
+   "mean_ex_crashes": -0.0086209284,
+   "by_year": {
+    "2010": -0.0224541294,
+    "2011": -0.0007605303,
+    "2012": 0.0006261527,
+    "2013": -0.0263637797,
+    "2014": -0.0018274575,
+    "2015": -0.0031425117,
+    "2016": -0.0120888308,
+    "2017": -0.0080409208,
+    "2018": 0.0087396337,
+    "2019": 0.0021659192,
+    "2020": -0.0284511344
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "bearish_harami",
+   "number": 9,
+   "name": "Bearish harami",
+   "n_bull": 0,
+   "n_bear": 388,
+   "horizon": 10,
+   "n": 388,
+   "win_rate": 0.4020618557,
+   "mean": -0.0127062569,
+   "median": -0.0087800234,
+   "random_mean": -0.0143339737,
+   "percentile": 67.9,
+   "p": 0.3216783217,
+   "ctx_percentile": 27.4,
+   "ctx_p": 0.7262737263,
+   "mean_2x_cost": -0.0144949167,
+   "by_ticker": {
+    "AAPL": {
+     "n": 25,
+     "mean": -0.0158667443,
+     "percentile": 34.6
+    },
+    "AMD": {
+     "n": 18,
+     "mean": -0.0414068525,
+     "percentile": 25.6
+    },
+    "AMZN": {
+     "n": 28,
+     "mean": 0.0058601494,
+     "percentile": 97.5
+    },
+    "AVGO": {
+     "n": 18,
+     "mean": -0.0392477975,
+     "percentile": 5.1
+    },
+    "GOOGL": {
+     "n": 19,
+     "mean": -0.0255394297,
+     "percentile": 7.6
+    },
+    "INTC": {
+     "n": 28,
+     "mean": -0.0051671706,
+     "percentile": 66.9
+    },
+    "IWM": {
+     "n": 36,
+     "mean": -0.0105786779,
+     "percentile": 24.6
+    },
+    "META": {
+     "n": 21,
+     "mean": 0.0112431144,
+     "percentile": 97.0
+    },
+    "MSFT": {
+     "n": 37,
+     "mean": -0.0062024375,
+     "percentile": 70.4
+    },
+    "MU": {
+     "n": 17,
+     "mean": -0.0029057249,
+     "percentile": 72.9
+    },
+    "NFLX": {
+     "n": 39,
+     "mean": -0.0158293641,
+     "percentile": 70.9
+    },
+    "NVDA": {
+     "n": 27,
+     "mean": 0.0041185569,
+     "percentile": 95.8
+    },
+    "QQQ": {
+     "n": 19,
+     "mean": -0.0062501831,
+     "percentile": 60.8
+    },
+    "SPY": {
+     "n": 27,
+     "mean": -0.0018351122,
+     "percentile": 84.8
+    },
+    "TSLA": {
+     "n": 29,
+     "mean": -0.0523334285,
+     "percentile": 6.4
+    }
+   },
+   "tickers_working": [
+    "AMZN",
+    "META",
+    "NVDA"
+   ],
+   "mean_ex_best_ticker": -0.0140766569,
+   "best_year": 2019,
+   "mean_ex_best_year": -0.0142273257,
+   "n_in_crashes": 11,
+   "mean_ex_crashes": -0.0134343716,
+   "by_year": {
+    "2010": -0.033015127,
+    "2011": 0.0036011506,
+    "2012": -0.008125287,
+    "2013": -0.0279004759,
+    "2014": -0.0094765222,
+    "2015": -0.0038905121,
+    "2016": -0.0165963127,
+    "2017": -0.0163659415,
+    "2018": 0.0034543898,
+    "2019": 0.0048105681,
+    "2020": -0.0396396424
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "bearish_harami",
+   "number": 9,
+   "name": "Bearish harami",
+   "n_bull": 0,
+   "n_bear": 388,
+   "horizon": "trade",
+   "n": 371,
+   "win_rate": 0.3045822102,
+   "mean": -0.0023365751,
+   "median": -0.0086421721,
+   "random_mean": -0.0039527611,
+   "percentile": 85.7,
+   "p": 0.1438561439,
+   "ctx_percentile": 73.6,
+   "ctx_p": 0.2647352647,
+   "mean_2x_cost": -0.0041209417,
+   "by_ticker": {
+    "AAPL": {
+     "n": 24,
+     "mean": -0.0029911099,
+     "percentile": null
+    },
+    "AMD": {
+     "n": 16,
+     "mean": 0.0085993666,
+     "percentile": null
+    },
+    "AMZN": {
+     "n": 27,
+     "mean": -0.0017118196,
+     "percentile": null
+    },
+    "AVGO": {
+     "n": 17,
+     "mean": -0.0108458785,
+     "percentile": null
+    },
+    "GOOGL": {
+     "n": 18,
+     "mean": -0.0127525263,
+     "percentile": null
+    },
+    "INTC": {
+     "n": 27,
+     "mean": -0.0071066424,
+     "percentile": null
+    },
+    "IWM": {
+     "n": 35,
+     "mean": -0.004185654,
+     "percentile": null
+    },
+    "META": {
+     "n": 19,
+     "mean": 0.0117062975,
+     "percentile": null
+    },
+    "MSFT": {
+     "n": 35,
+     "mean": -0.0020380388,
+     "percentile": null
+    },
+    "MU": {
+     "n": 16,
+     "mean": 0.017913883,
+     "percentile": null
+    },
+    "NFLX": {
+     "n": 36,
+     "mean": 0.0015670956,
+     "percentile": null
+    },
+    "NVDA": {
+     "n": 27,
+     "mean": -0.0003920823,
+     "percentile": null
+    },
+    "QQQ": {
+     "n": 18,
+     "mean": -0.0020524383,
+     "percentile": null
+    },
+    "SPY": {
+     "n": 27,
+     "mean": -0.000546543,
+     "percentile": null
+    },
+    "TSLA": {
+     "n": 29,
+     "mean": -0.0195168941,
+     "percentile": null
+    }
+   },
+   "tickers_working": [
+    "AMD",
+    "META",
+    "MU",
+    "NFLX"
+   ],
+   "mean_ex_best_ticker": -0.0032492719,
+   "best_year": 2018,
+   "mean_ex_best_year": -0.003845072,
+   "n_in_crashes": 11,
+   "mean_ex_crashes": -0.002019695,
+   "by_year": {
+    "2010": -0.0070632711,
+    "2011": 0.002203979,
+    "2012": 0.0093023166,
+    "2013": -0.0057731328,
+    "2014": -0.0078056879,
+    "2015": -0.0034388375,
+    "2016": -0.0061884534,
+    "2017": -0.0035211813,
+    "2018": 0.0154532842,
+    "2019": -0.0029715319,
+    "2020": -0.0128221055
+   },
+   "adj_p": null,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "piercing_line",
+   "number": 10,
+   "name": "Piercing line",
+   "n_bull": 85,
+   "n_bear": 0,
+   "horizon": 1,
+   "n": 85,
+   "win_rate": 0.4117647059,
+   "mean": -0.0028759388,
+   "median": -0.0029809188,
+   "random_mean": -0.0017578628,
+   "percentile": 27.8,
+   "p": 0.7222777223,
+   "ctx_percentile": 26.6,
+   "ctx_p": 0.7342657343,
+   "mean_2x_cost": -0.00462888,
+   "by_ticker": {
+    "AAPL": {
+     "n": 6,
+     "mean": -0.0007028654,
+     "percentile": 60.5
+    },
+    "AMD": {
+     "n": 1,
+     "mean": 0.0028770917,
+     "percentile": 59.8
+    },
+    "AMZN": {
+     "n": 6,
+     "mean": -0.0096929438,
+     "percentile": 11.0
+    },
+    "AVGO": {
+     "n": 4,
+     "mean": 0.0033560758,
+     "percentile": 71.1
+    },
+    "GOOGL": {
+     "n": 7,
+     "mean": -0.0062744378,
+     "percentile": 22.9
+    },
+    "INTC": {
+     "n": 4,
+     "mean": 0.0008373459,
+     "percentile": 65.0
+    },
+    "IWM": {
+     "n": 6,
+     "mean": -0.0040380806,
+     "percentile": 18.9
+    },
+    "META": {
+     "n": 5,
+     "mean": -0.0060745428,
+     "percentile": 41.5
+    },
+    "MSFT": {
+     "n": 8,
+     "mean": -0.0030807929,
+     "percentile": 35.5
+    },
+    "MU": {
+     "n": 7,
+     "mean": 0.0012163986,
+     "percentile": 64.9
+    },
+    "NFLX": {
+     "n": 5,
+     "mean": -0.0006173144,
+     "percentile": 54.9
+    },
+    "NVDA": {
+     "n": 10,
+     "mean": -0.0074416795,
+     "percentile": 18.5
+    },
+    "QQQ": {
+     "n": 6,
+     "mean": -0.0042923791,
+     "percentile": 17.6
+    },
+    "SPY": {
+     "n": 9,
+     "mean": -0.0002277821,
+     "percentile": 59.7
+    },
+    "TSLA": {
+     "n": 1,
+     "mean": 0.0182307762,
+     "percentile": 80.9
+    }
+   },
+   "tickers_working": [],
+   "mean_ex_best_ticker": -0.0031272092,
+   "best_year": 2017,
+   "mean_ex_best_year": -0.0037155786,
+   "n_in_crashes": 7,
+   "mean_ex_crashes": -0.0034637989,
+   "by_year": {
+    "2010": -0.0108750661,
+    "2011": -0.000805212,
+    "2012": -0.0075943293,
+    "2013": 0.0035362198,
+    "2014": 0.0017245584,
+    "2015": -0.013092945,
+    "2016": -0.0075284133,
+    "2017": 0.0081793186,
+    "2018": -0.0110698791,
+    "2019": 0.0072772102,
+    "2020": 0.0049983919
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "piercing_line",
+   "number": 10,
+   "name": "Piercing line",
+   "n_bull": 85,
+   "n_bear": 0,
+   "horizon": 5,
+   "n": 85,
+   "win_rate": 0.6117647059,
+   "mean": 0.0061889224,
+   "median": 0.0073624748,
+   "random_mean": 0.0015552757,
+   "percentile": 82.3,
+   "p": 0.1778221778,
+   "ctx_percentile": 42.3,
+   "ctx_p": 0.5774225774,
+   "mean_2x_cost": 0.0044359813,
+   "by_ticker": {
+    "AAPL": {
+     "n": 6,
+     "mean": 0.0057927849,
+     "percentile": 59.9
+    },
+    "AMD": {
+     "n": 1,
+     "mean": 0.0599792582,
+     "percentile": 74.7
+    },
+    "AMZN": {
+     "n": 6,
+     "mean": 0.0042184093,
+     "percentile": 52.7
+    },
+    "AVGO": {
+     "n": 4,
+     "mean": 0.01703586,
+     "percentile": 71.6
+    },
+    "GOOGL": {
+     "n": 7,
+     "mean": -0.0023010669,
+     "percentile": 47.1
+    },
+    "INTC": {
+     "n": 4,
+     "mean": 0.0108617308,
+     "percentile": 70.3
+    },
+    "IWM": {
+     "n": 6,
+     "mean": 0.0050660598,
+     "percentile": 60.9
+    },
+    "META": {
+     "n": 5,
+     "mean": -0.0031344336,
+     "percentile": 49.5
+    },
+    "MSFT": {
+     "n": 8,
+     "mean": 0.001835963,
+     "percentile": 51.4
+    },
+    "MU": {
+     "n": 7,
+     "mean": 0.0370041302,
+     "percentile": 90.7
+    },
+    "NFLX": {
+     "n": 5,
+     "mean": -0.021679576,
+     "percentile": 32.5
+    },
+    "NVDA": {
+     "n": 10,
+     "mean": 0.0128383513,
+     "percentile": 71.2
+    },
+    "QQQ": {
+     "n": 6,
+     "mean": 0.0034015525,
+     "percentile": 57.9
+    },
+    "SPY": {
+     "n": 9,
+     "mean": 0.0034638882,
+     "percentile": 62.9
+    },
+    "TSLA": {
+     "n": 1,
+     "mean": -0.0494816588,
+     "percentile": 21.8
+    }
+   },
+   "tickers_working": [
+    "MU"
+   ],
+   "mean_ex_best_ticker": 0.0034234551,
+   "best_year": 2013,
+   "mean_ex_best_year": 0.0045218776,
+   "n_in_crashes": 7,
+   "mean_ex_crashes": 0.0110509827,
+   "by_year": {
+    "2010": 0.0049224733,
+    "2011": -0.0123426662,
+    "2012": -0.0409830852,
+    "2013": 0.0186917587,
+    "2014": 0.0124246674,
+    "2015": 0.0132094202,
+    "2016": 0.0147644375,
+    "2017": 0.0234931712,
+    "2018": 0.0097666576,
+    "2019": 0.0049972555,
+    "2020": 0.0174035727
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "piercing_line",
+   "number": 10,
+   "name": "Piercing line",
+   "n_bull": 85,
+   "n_bear": 0,
+   "horizon": 10,
+   "n": 85,
+   "win_rate": 0.6470588235,
+   "mean": 0.018853517,
+   "median": 0.0190583255,
+   "random_mean": 0.0055981719,
+   "percentile": 96.5,
+   "p": 0.035964036,
+   "ctx_percentile": 73.8,
+   "ctx_p": 0.2627372627,
+   "mean_2x_cost": 0.0171005758,
+   "by_ticker": {
+    "AAPL": {
+     "n": 6,
+     "mean": 0.0252717014,
+     "percentile": 77.6
+    },
+    "AMD": {
+     "n": 1,
+     "mean": 0.1540658494,
+     "percentile": 88.7
+    },
+    "AMZN": {
+     "n": 6,
+     "mean": 0.0505495208,
+     "percentile": 93.6
+    },
+    "AVGO": {
+     "n": 4,
+     "mean": -0.0038297713,
+     "percentile": 22.6
+    },
+    "GOOGL": {
+     "n": 7,
+     "mean": 0.0021095523,
+     "percentile": 57.1
+    },
+    "INTC": {
+     "n": 4,
+     "mean": 0.0279273854,
+     "percentile": 81.1
+    },
+    "IWM": {
+     "n": 6,
+     "mean": -0.0031956882,
+     "percentile": 25.5
+    },
+    "META": {
+     "n": 5,
+     "mean": -0.0127622704,
+     "percentile": 38.3
+    },
+    "MSFT": {
+     "n": 8,
+     "mean": 0.019623226,
+     "percentile": 84.6
+    },
+    "MU": {
+     "n": 7,
+     "mean": 0.0744192909,
+     "percentile": 96.7
+    },
+    "NFLX": {
+     "n": 5,
+     "mean": 0.024670178,
+     "percentile": 72.2
+    },
+    "NVDA": {
+     "n": 10,
+     "mean": 0.0151613382,
+     "percentile": 55.3
+    },
+    "QQQ": {
+     "n": 6,
+     "mean": -0.0032731521,
+     "percentile": 28.0
+    },
+    "SPY": {
+     "n": 9,
+     "mean": 0.0099404776,
+     "percentile": 74.9
+    },
+    "TSLA": {
+     "n": 1,
+     "mean": -0.057326583,
+     "percentile": 22.6
+    }
+   },
+   "tickers_working": [
+    "AMZN",
+    "MU"
+   ],
+   "mean_ex_best_ticker": 0.0138668449,
+   "best_year": 2015,
+   "mean_ex_best_year": 0.0140014926,
+   "n_in_crashes": 7,
+   "mean_ex_crashes": 0.0241275042,
+   "by_year": {
+    "2010": -0.0348103325,
+    "2011": -0.006230155,
+    "2012": -0.0171525619,
+    "2013": 0.0255084535,
+    "2014": 0.025786684,
+    "2015": 0.0655542519,
+    "2016": 0.0136367396,
+    "2017": 0.0494584072,
+    "2018": 0.0207937632,
+    "2019": 0.0407930708,
+    "2020": 0.0413480133
+   },
+   "adj_p": 0.4045954046,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "piercing_line",
+   "number": 10,
+   "name": "Piercing line",
+   "n_bull": 85,
+   "n_bear": 0,
+   "horizon": "trade",
+   "n": 85,
+   "win_rate": 0.4588235294,
+   "mean": 0.0035937674,
+   "median": -0.0071444779,
+   "random_mean": 0.0017336527,
+   "percentile": 64.5,
+   "p": 0.3556443556,
+   "ctx_percentile": 40.6,
+   "ctx_p": 0.5944055944,
+   "mean_2x_cost": 0.0018408262,
+   "by_ticker": {
+    "AAPL": {
+     "n": 6,
+     "mean": 0.0220724017,
+     "percentile": null
+    },
+    "AMD": {
+     "n": 1,
+     "mean": 0.1209924649,
+     "percentile": null
+    },
+    "AMZN": {
+     "n": 6,
+     "mean": 0.0038475463,
+     "percentile": null
+    },
+    "AVGO": {
+     "n": 4,
+     "mean": -0.0038297713,
+     "percentile": null
+    },
+    "GOOGL": {
+     "n": 7,
+     "mean": -0.0048052172,
+     "percentile": null
+    },
+    "INTC": {
+     "n": 4,
+     "mean": -0.0003412731,
+     "percentile": null
+    },
+    "IWM": {
+     "n": 6,
+     "mean": -0.0081422127,
+     "percentile": null
+    },
+    "META": {
+     "n": 5,
+     "mean": -0.0153880006,
+     "percentile": null
+    },
+    "MSFT": {
+     "n": 8,
+     "mean": -0.002295159,
+     "percentile": null
+    },
+    "MU": {
+     "n": 7,
+     "mean": 0.0263065117,
+     "percentile": null
+    },
+    "NFLX": {
+     "n": 5,
+     "mean": 0.0233985355,
+     "percentile": null
+    },
+    "NVDA": {
+     "n": 10,
+     "mean": 0.0063300927,
+     "percentile": null
+    },
+    "QQQ": {
+     "n": 6,
+     "mean": -0.0188847668,
+     "percentile": null
+    },
+    "SPY": {
+     "n": 9,
+     "mean": 0.0032921467,
+     "percentile": null
+    },
+    "TSLA": {
+     "n": 1,
+     "mean": -0.057326583,
+     "percentile": null
+    }
+   },
+   "tickers_working": [
+    "AAPL",
+    "AMD",
+    "AMZN",
+    "MU",
+    "NFLX",
+    "NVDA",
+    "SPY"
+   ],
+   "mean_ex_best_ticker": 0.0015554442,
+   "best_year": 2017,
+   "mean_ex_best_year": 0.0012153086,
+   "n_in_crashes": 7,
+   "mean_ex_crashes": 0.0076639835,
+   "by_year": {
+    "2010": -0.0345185752,
+    "2011": 0.0129765646,
+    "2012": -0.0392954085,
+    "2013": 0.0168880533,
+    "2014": -0.0008953886,
+    "2015": -0.0021679213,
+    "2016": 0.0158772085,
+    "2017": 0.0349101413,
+    "2018": -0.0081170428,
+    "2019": 0.0221530867,
+    "2020": 0.042823692
+   },
+   "adj_p": null,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "dark_cloud_cover",
+   "number": 11,
+   "name": "Dark cloud cover",
+   "n_bull": 0,
+   "n_bear": 186,
+   "horizon": 1,
+   "n": 186,
+   "win_rate": 0.4193548387,
+   "mean": -0.0019127917,
+   "median": -0.0028465874,
+   "random_mean": -0.0021365366,
+   "percentile": 56.0,
+   "p": 0.4405594406,
+   "ctx_percentile": 52.9,
+   "ctx_p": 0.4715284715,
+   "mean_2x_cost": -0.0037891357,
+   "by_ticker": {
+    "AAPL": {
+     "n": 23,
+     "mean": -0.0034944915,
+     "percentile": 36.3
+    },
+    "AMD": {
+     "n": 10,
+     "mean": -0.0053290588,
+     "percentile": 30.2
+    },
+    "AMZN": {
+     "n": 14,
+     "mean": -0.0002592636,
+     "percentile": 67.8
+    },
+    "AVGO": {
+     "n": 15,
+     "mean": -0.0067927688,
+     "percentile": 18.3
+    },
+    "GOOGL": {
+     "n": 10,
+     "mean": 0.0002650781,
+     "percentile": 74.0
+    },
+    "INTC": {
+     "n": 12,
+     "mean": -0.0069937365,
+     "percentile": 14.9
+    },
+    "IWM": {
+     "n": 7,
+     "mean": 0.0022706132,
+     "percentile": 79.5
+    },
+    "META": {
+     "n": 17,
+     "mean": -0.002967423,
+     "percentile": 42.8
+    },
+    "MSFT": {
+     "n": 13,
+     "mean": -0.0047833706,
+     "percentile": 24.6
+    },
+    "MU": {
+     "n": 10,
+     "mean": 0.0041475817,
+     "percentile": 75.4
+    },
+    "NFLX": {
+     "n": 11,
+     "mean": 0.0019197836,
+     "percentile": 79.3
+    },
+    "NVDA": {
+     "n": 10,
+     "mean": -0.004739886,
+     "percentile": 36.8
+    },
+    "QQQ": {
+     "n": 7,
+     "mean": -0.002563622,
+     "percentile": 33.0
+    },
+    "SPY": {
+     "n": 9,
+     "mean": -0.0044657431,
+     "percentile": 11.5
+    },
+    "TSLA": {
+     "n": 18,
+     "mean": 0.0057976724,
+     "percentile": 83.9
+    }
+   },
+   "tickers_working": [],
+   "mean_ex_best_ticker": -0.0027389128,
+   "best_year": 2010,
+   "mean_ex_best_year": -0.0031580714,
+   "n_in_crashes": 5,
+   "mean_ex_crashes": -0.0018026835,
+   "by_year": {
+    "2010": 0.0084230305,
+    "2011": 0.0046832069,
+    "2012": -0.0013749992,
+    "2013": -0.0035434866,
+    "2014": -0.0048767735,
+    "2015": -0.0089034141,
+    "2016": 0.0015921528,
+    "2017": -0.0033265609,
+    "2018": -0.0044058804,
+    "2019": -0.0042990193,
+    "2020": -0.0070341151
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "dark_cloud_cover",
+   "number": 11,
+   "name": "Dark cloud cover",
+   "n_bull": 0,
+   "n_bear": 186,
+   "horizon": 5,
+   "n": 186,
+   "win_rate": 0.4516129032,
+   "mean": -0.0073445521,
+   "median": -0.0054844123,
+   "random_mean": -0.0084269503,
+   "percentile": 61.9,
+   "p": 0.3816183816,
+   "ctx_percentile": 50.8,
+   "ctx_p": 0.4925074925,
+   "mean_2x_cost": -0.0092208962,
+   "by_ticker": {
+    "AAPL": {
+     "n": 23,
+     "mean": -0.0044539551,
+     "percentile": 67.2
+    },
+    "AMD": {
+     "n": 10,
+     "mean": 0.0052825112,
+     "percentile": 64.3
+    },
+    "AMZN": {
+     "n": 14,
+     "mean": 0.0016481617,
+     "percentile": 79.3
+    },
+    "AVGO": {
+     "n": 15,
+     "mean": -0.0396322541,
+     "percentile": 0.5
+    },
+    "GOOGL": {
+     "n": 10,
+     "mean": 0.0142047508,
+     "percentile": 97.6
+    },
+    "INTC": {
+     "n": 12,
+     "mean": -0.00293819,
+     "percentile": 56.3
+    },
+    "IWM": {
+     "n": 7,
+     "mean": 0.000965985,
+     "percentile": 66.1
+    },
+    "META": {
+     "n": 17,
+     "mean": 0.004815956,
+     "percentile": 86.3
+    },
+    "MSFT": {
+     "n": 13,
+     "mean": -0.0129017449,
+     "percentile": 25.2
+    },
+    "MU": {
+     "n": 10,
+     "mean": 0.0141905422,
+     "percentile": 85.8
+    },
+    "NFLX": {
+     "n": 11,
+     "mean": -0.0073714359,
+     "percentile": 64.1
+    },
+    "NVDA": {
+     "n": 10,
+     "mean": -0.0322205129,
+     "percentile": 12.6
+    },
+    "QQQ": {
+     "n": 7,
+     "mean": -0.0027558063,
+     "percentile": 69.6
+    },
+    "SPY": {
+     "n": 9,
+     "mean": -0.0088077103,
+     "percentile": 23.5
+    },
+    "TSLA": {
+     "n": 18,
+     "mean": -0.0229341916,
+     "percentile": 34.8
+    }
+   },
+   "tickers_working": [
+    "GOOGL"
+   ],
+   "mean_ex_best_ticker": -0.0085689444,
+   "best_year": 2010,
+   "mean_ex_best_year": -0.0086139415,
+   "n_in_crashes": 5,
+   "mean_ex_crashes": -0.0066205987,
+   "by_year": {
+    "2010": 0.0031913797,
+    "2011": -0.0045426336,
+    "2012": 0.0004085784,
+    "2013": -0.0079749673,
+    "2014": -0.0159936677,
+    "2015": -0.0199432605,
+    "2016": -0.0086506113,
+    "2017": 0.0028090602,
+    "2018": -0.019374457,
+    "2019": -0.0027306814,
+    "2020": -0.0118381064
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "dark_cloud_cover",
+   "number": 11,
+   "name": "Dark cloud cover",
+   "n_bull": 0,
+   "n_bear": 186,
+   "horizon": 10,
+   "n": 186,
+   "win_rate": 0.376344086,
+   "mean": -0.0191208609,
+   "median": -0.0138654656,
+   "random_mean": -0.0166390002,
+   "percentile": 31.9,
+   "p": 0.6813186813,
+   "ctx_percentile": 30.3,
+   "ctx_p": 0.6973026973,
+   "mean_2x_cost": -0.020997205,
+   "by_ticker": {
+    "AAPL": {
+     "n": 23,
+     "mean": -0.0198325585,
+     "percentile": 37.6
+    },
+    "AMD": {
+     "n": 10,
+     "mean": -0.0137061906,
+     "percentile": 41.7
+    },
+    "AMZN": {
+     "n": 14,
+     "mean": -0.0161209888,
+     "percentile": 41.8
+    },
+    "AVGO": {
+     "n": 15,
+     "mean": -0.0352221362,
+     "percentile": 9.1
+    },
+    "GOOGL": {
+     "n": 10,
+     "mean": 0.0234417079,
+     "percentile": 99.2
+    },
+    "INTC": {
+     "n": 12,
+     "mean": -0.0148469587,
+     "percentile": 30.3
+    },
+    "IWM": {
+     "n": 7,
+     "mean": 0.0044379016,
+     "percentile": 73.1
+    },
+    "META": {
+     "n": 17,
+     "mean": -0.0108335918,
+     "percentile": 59.8
+    },
+    "MSFT": {
+     "n": 13,
+     "mean": -0.0081768274,
+     "percentile": 67.7
+    },
+    "MU": {
+     "n": 10,
+     "mean": 0.0163386144,
+     "percentile": 86.1
+    },
+    "NFLX": {
+     "n": 11,
+     "mean": -0.0168977749,
+     "percentile": 68.8
+    },
+    "NVDA": {
+     "n": 10,
+     "mean": -0.0326504727,
+     "percentile": 31.9
+    },
+    "QQQ": {
+     "n": 7,
+     "mean": -0.0027275807,
+     "percentile": 84.1
+    },
+    "SPY": {
+     "n": 9,
+     "mean": -0.0110399951,
+     "percentile": 33.5
+    },
+    "TSLA": {
+     "n": 18,
+     "mean": -0.0854803024,
+     "percentile": 8.7
+    }
+   },
+   "tickers_working": [
+    "GOOGL"
+   ],
+   "mean_ex_best_ticker": -0.0215391887,
+   "best_year": 2012,
+   "mean_ex_best_year": -0.0216369092,
+   "n_in_crashes": 5,
+   "mean_ex_crashes": -0.0173262628,
+   "by_year": {
+    "2010": -0.0127452907,
+    "2011": -0.0118679908,
+    "2012": 0.0029938788,
+    "2013": -0.0391482841,
+    "2014": -0.0301132557,
+    "2015": -0.0091890893,
+    "2016": -0.0312031042,
+    "2017": -0.0016005081,
+    "2018": -0.0255841297,
+    "2019": 0.0005842758,
+    "2020": -0.03381309
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "dark_cloud_cover",
+   "number": 11,
+   "name": "Dark cloud cover",
+   "n_bull": 0,
+   "n_bear": 186,
+   "horizon": "trade",
+   "n": 182,
+   "win_rate": 0.3571428571,
+   "mean": -0.0015966906,
+   "median": -0.0090428235,
+   "random_mean": -0.0071747296,
+   "percentile": 98.0,
+   "p": 0.020979021,
+   "ctx_percentile": 95.9,
+   "ctx_p": 0.041958042,
+   "mean_2x_cost": -0.0034703169,
+   "by_ticker": {
+    "AAPL": {
+     "n": 23,
+     "mean": -0.0071009324,
+     "percentile": null
+    },
+    "AMD": {
+     "n": 10,
+     "mean": -0.0165449472,
+     "percentile": null
+    },
+    "AMZN": {
+     "n": 14,
+     "mean": 0.002178651,
+     "percentile": null
+    },
+    "AVGO": {
+     "n": 15,
+     "mean": -0.0189112926,
+     "percentile": null
+    },
+    "GOOGL": {
+     "n": 10,
+     "mean": 0.0125184426,
+     "percentile": null
+    },
+    "INTC": {
+     "n": 12,
+     "mean": -0.0170009391,
+     "percentile": null
+    },
+    "IWM": {
+     "n": 7,
+     "mean": -0.0032774232,
+     "percentile": null
+    },
+    "META": {
+     "n": 15,
+     "mean": 0.0022896924,
+     "percentile": null
+    },
+    "MSFT": {
+     "n": 12,
+     "mean": -0.001398044,
+     "percentile": null
+    },
+    "MU": {
+     "n": 9,
+     "mean": 0.0066720913,
+     "percentile": null
+    },
+    "NFLX": {
+     "n": 11,
+     "mean": 0.0235328419,
+     "percentile": null
+    },
+    "NVDA": {
+     "n": 10,
+     "mean": 0.0106887725,
+     "percentile": null
+    },
+    "QQQ": {
+     "n": 7,
+     "mean": 0.0018779579,
+     "percentile": null
+    },
+    "SPY": {
+     "n": 9,
+     "mean": -0.0050905006,
+     "percentile": null
+    },
+    "TSLA": {
+     "n": 18,
+     "mean": -0.0009770862,
+     "percentile": null
+    }
+   },
+   "tickers_working": [
+    "AMZN",
+    "GOOGL",
+    "META",
+    "MU",
+    "NFLX",
+    "NVDA",
+    "QQQ"
+   ],
+   "mean_ex_best_ticker": -0.0032132102,
+   "best_year": 2010,
+   "mean_ex_best_year": -0.00282766,
+   "n_in_crashes": 5,
+   "mean_ex_crashes": -0.0005635228,
+   "by_year": {
+    "2010": 0.0089637318,
+    "2011": 0.0043082628,
+    "2012": -0.0080739514,
+    "2013": -0.0075394588,
+    "2014": -0.0126712873,
+    "2015": 0.0030022978,
+    "2016": 0.0048645441,
+    "2017": 0.0073418404,
+    "2018": -0.0065335933,
+    "2019": -0.0035884632,
+    "2020": 0.0012791256
+   },
+   "adj_p": null,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "three_soldiers_crows",
+   "number": 12,
+   "name": "Three white soldiers / black crows",
+   "n_bull": 69,
+   "n_bear": 28,
+   "horizon": 1,
+   "n": 97,
+   "win_rate": 0.4432989691,
+   "mean": -0.003691101,
+   "median": -0.0019789135,
+   "random_mean": -0.0011831239,
+   "percentile": 10.4,
+   "p": 0.8961038961,
+   "ctx_percentile": 8.9,
+   "ctx_p": 0.9110889111,
+   "mean_2x_cost": -0.0054746062,
+   "by_ticker": {
+    "AAPL": {
+     "n": 2,
+     "mean": 0.0072983751,
+     "percentile": 78.5
+    },
+    "AMD": {
+     "n": 16,
+     "mean": -0.0185244729,
+     "percentile": 1.5
+    },
+    "AMZN": {
+     "n": 9,
+     "mean": 0.0056815631,
+     "percentile": 89.1
+    },
+    "AVGO": {
+     "n": 1,
+     "mean": -0.02412019,
+     "percentile": 9.0
+    },
+    "GOOGL": {
+     "n": 7,
+     "mean": -0.0044524328,
+     "percentile": 27.8
+    },
+    "INTC": {
+     "n": 3,
+     "mean": -0.001823094,
+     "percentile": 47.5
+    },
+    "IWM": {
+     "n": 7,
+     "mean": -0.0032581163,
+     "percentile": 28.1
+    },
+    "MSFT": {
+     "n": 16,
+     "mean": 0.0020687169,
+     "percentile": 89.3
+    },
+    "MU": {
+     "n": 5,
+     "mean": 0.00913628,
+     "percentile": 86.3
+    },
+    "NFLX": {
+     "n": 7,
+     "mean": -0.0048638985,
+     "percentile": 32.4
+    },
+    "NVDA": {
+     "n": 7,
+     "mean": -0.0115805912,
+     "percentile": 10.1
+    },
+    "QQQ": {
+     "n": 7,
+     "mean": -0.0044971002,
+     "percentile": 15.9
+    },
+    "SPY": {
+     "n": 7,
+     "mean": -0.0017166518,
+     "percentile": 32.9
+    },
+    "TSLA": {
+     "n": 3,
+     "mean": 0.0120046956,
+     "percentile": 80.9
+    }
+   },
+   "tickers_working": [],
+   "mean_ex_best_ticker": -0.0046496689,
+   "best_year": 2013,
+   "mean_ex_best_year": -0.005072797,
+   "n_in_crashes": 3,
+   "mean_ex_crashes": -0.0034993072,
+   "by_year": {
+    "2010": 0.0003377613,
+    "2011": -0.0055800972,
+    "2012": -0.0052099386,
+    "2013": 0.0060959124,
+    "2014": 0.0006852829,
+    "2015": -0.0163712743,
+    "2016": 0.0004567971,
+    "2017": -0.0008344787,
+    "2018": -0.0103380196,
+    "2019": -0.0077808205,
+    "2020": 0.0057176882
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "three_soldiers_crows",
+   "number": 12,
+   "name": "Three white soldiers / black crows",
+   "n_bull": 69,
+   "n_bear": 28,
+   "horizon": 5,
+   "n": 97,
+   "win_rate": 0.5051546392,
+   "mean": 0.0012301115,
+   "median": 0.0020774395,
+   "random_mean": 0.0025267631,
+   "percentile": 39.6,
+   "p": 0.6043956044,
+   "ctx_percentile": 57.4,
+   "ctx_p": 0.4265734266,
+   "mean_2x_cost": -0.0005533937,
+   "by_ticker": {
+    "AAPL": {
+     "n": 2,
+     "mean": -0.0114745886,
+     "percentile": 21.5
+    },
+    "AMD": {
+     "n": 16,
+     "mean": -0.0274045377,
+     "percentile": 10.1
+    },
+    "AMZN": {
+     "n": 9,
+     "mean": 0.0069081285,
+     "percentile": 61.7
+    },
+    "AVGO": {
+     "n": 1,
+     "mean": 0.0280499537,
+     "percentile": 70.4
+    },
+    "GOOGL": {
+     "n": 7,
+     "mean": 0.0045402261,
+     "percentile": 62.7
+    },
+    "INTC": {
+     "n": 3,
+     "mean": -0.0105427903,
+     "percentile": 30.1
+    },
+    "IWM": {
+     "n": 7,
+     "mean": -0.009684806,
+     "percentile": 18.8
+    },
+    "MSFT": {
+     "n": 16,
+     "mean": 0.0059220712,
+     "percentile": 72.7
+    },
+    "MU": {
+     "n": 5,
+     "mean": 0.0286183911,
+     "percentile": 57.4
+    },
+    "NFLX": {
+     "n": 7,
+     "mean": 0.0026582882,
+     "percentile": 41.5
+    },
+    "NVDA": {
+     "n": 7,
+     "mean": 0.0282243219,
+     "percentile": 80.3
+    },
+    "QQQ": {
+     "n": 7,
+     "mean": -0.0091665503,
+     "percentile": 15.0
+    },
+    "SPY": {
+     "n": 7,
+     "mean": -0.0018500057,
+     "percentile": 31.0
+    },
+    "TSLA": {
+     "n": 3,
+     "mean": 0.0604174795,
+     "percentile": 94.1
+    }
+   },
+   "tickers_working": [
+    "TSLA"
+   ],
+   "mean_ex_best_ticker": -0.0008694382,
+   "best_year": 2010,
+   "mean_ex_best_year": -0.0028312652,
+   "n_in_crashes": 3,
+   "mean_ex_crashes": 0.001662808,
+   "by_year": {
+    "2010": 0.0365640888,
+    "2011": -0.0096944864,
+    "2012": 0.0219754455,
+    "2013": 0.0204230736,
+    "2014": 0.0179262319,
+    "2015": -0.0429486677,
+    "2016": -0.0029778638,
+    "2017": -0.0089368633,
+    "2018": 0.0467399148,
+    "2019": -0.0259619387,
+    "2020": 0.0048372197
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "three_soldiers_crows",
+   "number": 12,
+   "name": "Three white soldiers / black crows",
+   "n_bull": 69,
+   "n_bear": 28,
+   "horizon": 10,
+   "n": 97,
+   "win_rate": 0.5670103093,
+   "mean": 0.0085873665,
+   "median": 0.0066429598,
+   "random_mean": 0.0073105754,
+   "percentile": 57.4,
+   "p": 0.4265734266,
+   "ctx_percentile": 77.2,
+   "ctx_p": 0.2287712288,
+   "mean_2x_cost": 0.0068038613,
+   "by_ticker": {
+    "AAPL": {
+     "n": 2,
+     "mean": 0.0261427477,
+     "percentile": 56.5
+    },
+    "AMD": {
+     "n": 16,
+     "mean": -0.0239971512,
+     "percentile": 18.7
+    },
+    "AMZN": {
+     "n": 9,
+     "mean": -0.003881758,
+     "percentile": 32.6
+    },
+    "AVGO": {
+     "n": 1,
+     "mean": 0.0251289023,
+     "percentile": 61.9
+    },
+    "GOOGL": {
+     "n": 7,
+     "mean": -0.0135017618,
+     "percentile": 18.2
+    },
+    "INTC": {
+     "n": 3,
+     "mean": 0.0008527271,
+     "percentile": 49.2
+    },
+    "IWM": {
+     "n": 7,
+     "mean": -0.0044763685,
+     "percentile": 35.8
+    },
+    "MSFT": {
+     "n": 16,
+     "mean": 0.0082626027,
+     "percentile": 66.0
+    },
+    "MU": {
+     "n": 5,
+     "mean": 0.0901109071,
+     "percentile": 78.4
+    },
+    "NFLX": {
+     "n": 7,
+     "mean": 0.0661748232,
+     "percentile": 89.8
+    },
+    "NVDA": {
+     "n": 7,
+     "mean": 0.0296822829,
+     "percentile": 62.5
+    },
+    "QQQ": {
+     "n": 7,
+     "mean": 0.0021366901,
+     "percentile": 45.3
+    },
+    "SPY": {
+     "n": 7,
+     "mean": -0.0001037117,
+     "percentile": 30.4
+    },
+    "TSLA": {
+     "n": 3,
+     "mean": 0.0099174511,
+     "percentile": 62.8
+    }
+   },
+   "tickers_working": [],
+   "mean_ex_best_ticker": 0.0041083421,
+   "best_year": 2013,
+   "mean_ex_best_year": 0.00286218,
+   "n_in_crashes": 3,
+   "mean_ex_crashes": 0.0101783134,
+   "by_year": {
+    "2010": 0.0402441427,
+    "2011": -0.016880132,
+    "2012": 0.0291627382,
+    "2013": 0.049140771,
+    "2014": 0.0348269973,
+    "2015": -0.0411339222,
+    "2016": -0.0011005423,
+    "2017": 0.0077237409,
+    "2018": 0.0132071592,
+    "2019": -0.0114604388,
+    "2020": 0.0077783869
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "three_soldiers_crows",
+   "number": 12,
+   "name": "Three white soldiers / black crows",
+   "n_bull": 69,
+   "n_bear": 28,
+   "horizon": "trade",
+   "n": 97,
+   "win_rate": 0.5154639175,
+   "mean": 0.006547223,
+   "median": 0.0034107837,
+   "random_mean": 0.0045388751,
+   "percentile": 61.9,
+   "p": 0.3816183816,
+   "ctx_percentile": 78.5,
+   "ctx_p": 0.2157842158,
+   "mean_2x_cost": 0.0047637179,
+   "by_ticker": {
+    "AAPL": {
+     "n": 2,
+     "mean": 0.0118434152,
+     "percentile": null
+    },
+    "AMD": {
+     "n": 16,
+     "mean": -0.0326151869,
+     "percentile": null
+    },
+    "AMZN": {
+     "n": 9,
+     "mean": 0.005612808,
+     "percentile": null
+    },
+    "AVGO": {
+     "n": 1,
+     "mean": 0.0251289023,
+     "percentile": null
+    },
+    "GOOGL": {
+     "n": 7,
+     "mean": -0.0117486593,
+     "percentile": null
+    },
+    "INTC": {
+     "n": 3,
+     "mean": -0.0051012067,
+     "percentile": null
+    },
+    "IWM": {
+     "n": 7,
+     "mean": -0.0076665559,
+     "percentile": null
+    },
+    "MSFT": {
+     "n": 16,
+     "mean": 0.0119743616,
+     "percentile": null
+    },
+    "MU": {
+     "n": 5,
+     "mean": 0.0870330511,
+     "percentile": null
+    },
+    "NFLX": {
+     "n": 7,
+     "mean": 0.0383751795,
+     "percentile": null
+    },
+    "NVDA": {
+     "n": 7,
+     "mean": 0.0412073143,
+     "percentile": null
+    },
+    "QQQ": {
+     "n": 7,
+     "mean": -0.0114954766,
+     "percentile": null
+    },
+    "SPY": {
+     "n": 7,
+     "mean": 0.0010052363,
+     "percentile": null
+    },
+    "TSLA": {
+     "n": 3,
+     "mean": 0.0328006444,
+     "percentile": null
+    }
+   },
+   "tickers_working": [
+    "AAPL",
+    "AMZN",
+    "AVGO",
+    "MSFT",
+    "MU",
+    "NFLX",
+    "NVDA",
+    "SPY",
+    "TSLA"
+   ],
+   "mean_ex_best_ticker": 0.0021729933,
+   "best_year": 2013,
+   "mean_ex_best_year": 0.0015826878,
+   "n_in_crashes": 3,
+   "mean_ex_crashes": 0.0057154387,
+   "by_year": {
+    "2010": 0.0201773575,
+    "2011": -0.0067166635,
+    "2012": 0.0260345302,
+    "2013": 0.0417126813,
+    "2014": 0.0242414758,
+    "2015": -0.0307942292,
+    "2016": -0.0055586719,
+    "2017": 0.0032377196,
+    "2018": 0.0593410427,
+    "2019": -0.0210693569,
+    "2020": 0.0013168706
+   },
+   "adj_p": null,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "inside_bar_breakout",
+   "number": 13,
+   "name": "Inside bar breakout",
+   "n_bull": 1077,
+   "n_bear": 355,
+   "horizon": 1,
+   "n": 1432,
+   "win_rate": 0.4483240223,
+   "mean": -0.0019214623,
+   "median": -0.0013783534,
+   "random_mean": -0.0014348676,
+   "percentile": 17.8,
+   "p": 0.8221778222,
+   "ctx_percentile": 33.3,
+   "ctx_p": 0.6673326673,
+   "mean_2x_cost": -0.0037049819,
+   "by_ticker": {
+    "AAPL": {
+     "n": 101,
+     "mean": -0.0005912399,
+     "percentile": 81.0
+    },
+    "AMD": {
+     "n": 75,
+     "mean": -0.0058672787,
+     "percentile": 7.0
+    },
+    "AMZN": {
+     "n": 111,
+     "mean": -0.004552981,
+     "percentile": 3.0
+    },
+    "AVGO": {
+     "n": 96,
+     "mean": -0.0067915034,
+     "percentile": 0.2
+    },
+    "GOOGL": {
+     "n": 93,
+     "mean": -0.0008805114,
+     "percentile": 78.5
+    },
+    "INTC": {
+     "n": 71,
+     "mean": -0.0033568349,
+     "percentile": 15.9
+    },
+    "IWM": {
+     "n": 102,
+     "mean": -0.0007086066,
+     "percentile": 56.3
+    },
+    "META": {
+     "n": 76,
+     "mean": 0.0012752202,
+     "percentile": 92.1
+    },
+    "MSFT": {
+     "n": 100,
+     "mean": -0.0014159301,
+     "percentile": 60.9
+    },
+    "MU": {
+     "n": 100,
+     "mean": -0.0006668465,
+     "percentile": 61.6
+    },
+    "NFLX": {
+     "n": 98,
+     "mean": -0.0042460761,
+     "percentile": 12.4
+    },
+    "NVDA": {
+     "n": 95,
+     "mean": -0.0028145796,
+     "percentile": 26.2
+    },
+    "QQQ": {
+     "n": 98,
+     "mean": -0.0005943056,
+     "percentile": 59.8
+    },
+    "SPY": {
+     "n": 110,
+     "mean": -0.0005073568,
+     "percentile": 68.1
+    },
+    "TSLA": {
+     "n": 106,
+     "mean": 0.0019528839,
+     "percentile": 89.0
+    }
+   },
+   "tickers_working": [
+    "META"
+   ],
+   "mean_ex_best_ticker": -0.0022311762,
+   "best_year": 2013,
+   "mean_ex_best_year": -0.0022860571,
+   "n_in_crashes": 84,
+   "mean_ex_crashes": -0.0016952997,
+   "by_year": {
+    "2010": -0.0025761685,
+    "2011": -0.0043720629,
+    "2012": 0.0004152476,
+    "2013": 0.0007851177,
+    "2014": -0.0020779534,
+    "2015": -0.0003800048,
+    "2016": -0.0018886781,
+    "2017": -0.0034254227,
+    "2018": -0.0001330744,
+    "2019": -0.0016026146,
+    "2020": -0.0067736059
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "inside_bar_breakout",
+   "number": 13,
+   "name": "Inside bar breakout",
+   "n_bull": 1077,
+   "n_bear": 355,
+   "horizon": 5,
+   "n": 1432,
+   "win_rate": 0.4874301676,
+   "mean": -0.0039351296,
+   "median": -0.0010274672,
+   "random_mean": 0.0027458479,
+   "percentile": 0.0,
+   "p": 1.0,
+   "ctx_percentile": 0.1,
+   "ctx_p": 0.999000999,
+   "mean_2x_cost": -0.0057186491,
+   "by_ticker": {
+    "AAPL": {
+     "n": 101,
+     "mean": -0.0045528028,
+     "percentile": 3.0
+    },
+    "AMD": {
+     "n": 75,
+     "mean": -0.0220079044,
+     "percentile": 0.1
+    },
+    "AMZN": {
+     "n": 111,
+     "mean": -0.0045928917,
+     "percentile": 3.2
+    },
+    "AVGO": {
+     "n": 96,
+     "mean": -0.002068523,
+     "percentile": 15.1
+    },
+    "GOOGL": {
+     "n": 93,
+     "mean": -0.0038363964,
+     "percentile": 11.0
+    },
+    "INTC": {
+     "n": 71,
+     "mean": -0.0093539997,
+     "percentile": 1.7
+    },
+    "IWM": {
+     "n": 102,
+     "mean": -0.001629816,
+     "percentile": 21.8
+    },
+    "META": {
+     "n": 76,
+     "mean": -0.0069921109,
+     "percentile": 7.1
+    },
+    "MSFT": {
+     "n": 100,
+     "mean": -0.004770441,
+     "percentile": 2.7
+    },
+    "MU": {
+     "n": 100,
+     "mean": -0.0016070867,
+     "percentile": 21.8
+    },
+    "NFLX": {
+     "n": 98,
+     "mean": -0.0059742625,
+     "percentile": 2.8
+    },
+    "NVDA": {
+     "n": 95,
+     "mean": -0.0037990904,
+     "percentile": 6.2
+    },
+    "QQQ": {
+     "n": 98,
+     "mean": -0.0046331278,
+     "percentile": 0.4
+    },
+    "SPY": {
+     "n": 110,
+     "mean": -0.0021911508,
+     "percentile": 5.1
+    },
+    "TSLA": {
+     "n": 106,
+     "mean": 0.0111461058,
+     "percentile": 72.4
+    }
+   },
+   "tickers_working": [],
+   "mean_ex_best_ticker": -0.0051407185,
+   "best_year": 2013,
+   "mean_ex_best_year": -0.0047763562,
+   "n_in_crashes": 84,
+   "mean_ex_crashes": -0.0033664448,
+   "by_year": {
+    "2010": -0.0008649207,
+    "2011": -0.0120605717,
+    "2012": -0.0053560397,
+    "2013": 0.0023097407,
+    "2014": 0.0023874999,
+    "2015": -0.0108702261,
+    "2016": -0.0034532059,
+    "2017": -0.0018405582,
+    "2018": -0.0067538303,
+    "2019": -0.0045555319,
+    "2020": -0.0033232194
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "inside_bar_breakout",
+   "number": 13,
+   "name": "Inside bar breakout",
+   "n_bull": 1077,
+   "n_bear": 355,
+   "horizon": 10,
+   "n": 1432,
+   "win_rate": 0.499301676,
+   "mean": -0.0020239619,
+   "median": -0.0002298612,
+   "random_mean": 0.0080120568,
+   "percentile": 0.0,
+   "p": 1.0,
+   "ctx_percentile": 0.1,
+   "ctx_p": 0.999000999,
+   "mean_2x_cost": -0.0038074815,
+   "by_ticker": {
+    "AAPL": {
+     "n": 101,
+     "mean": 0.003258344,
+     "percentile": 36.5
+    },
+    "AMD": {
+     "n": 75,
+     "mean": -0.0199870927,
+     "percentile": 1.0
+    },
+    "AMZN": {
+     "n": 111,
+     "mean": 0.0012273193,
+     "percentile": 9.6
+    },
+    "AVGO": {
+     "n": 96,
+     "mean": 0.0071857999,
+     "percentile": 44.8
+    },
+    "GOOGL": {
+     "n": 93,
+     "mean": -0.0080943701,
+     "percentile": 1.4
+    },
+    "INTC": {
+     "n": 71,
+     "mean": -0.0099184999,
+     "percentile": 3.9
+    },
+    "IWM": {
+     "n": 102,
+     "mean": -0.0018874191,
+     "percentile": 14.7
+    },
+    "META": {
+     "n": 76,
+     "mean": -0.0004274035,
+     "percentile": 21.8
+    },
+    "MSFT": {
+     "n": 100,
+     "mean": -0.0046173023,
+     "percentile": 0.8
+    },
+    "MU": {
+     "n": 100,
+     "mean": 0.0012650959,
+     "percentile": 16.4
+    },
+    "NFLX": {
+     "n": 98,
+     "mean": -0.001088196,
+     "percentile": 3.3
+    },
+    "NVDA": {
+     "n": 95,
+     "mean": 0.0010872349,
+     "percentile": 5.4
+    },
+    "QQQ": {
+     "n": 98,
+     "mean": -0.0035347938,
+     "percentile": 0.8
+    },
+    "SPY": {
+     "n": 110,
+     "mean": -0.0036708406,
+     "percentile": 0.1
+    },
+    "TSLA": {
+     "n": 106,
+     "mean": 0.0020407985,
+     "percentile": 6.3
+    }
+   },
+   "tickers_working": [],
+   "mean_ex_best_ticker": -0.0026857412,
+   "best_year": 2013,
+   "mean_ex_best_year": -0.0029161137,
+   "n_in_crashes": 84,
+   "mean_ex_crashes": -0.0011342347,
+   "by_year": {
+    "2010": 0.0010962726,
+    "2011": -0.0149791127,
+    "2012": -0.0018103996,
+    "2013": 0.0045989534,
+    "2014": 0.0036411154,
+    "2015": -0.0084559615,
+    "2016": 0.0040633903,
+    "2017": 0.0036848048,
+    "2018": -0.013221869,
+    "2019": -0.0027773828,
+    "2020": 0.0002917051
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "inside_bar_breakout",
+   "number": 13,
+   "name": "Inside bar breakout",
+   "n_bull": 1077,
+   "n_bear": 355,
+   "horizon": "trade",
+   "n": 1422,
+   "win_rate": 0.3959212377,
+   "mean": -0.0013392524,
+   "median": -0.0121095322,
+   "random_mean": 0.0030279891,
+   "percentile": 0.1,
+   "p": 0.999000999,
+   "ctx_percentile": 0.9,
+   "ctx_p": 0.991008991,
+   "mean_2x_cost": -0.0031212496,
+   "by_ticker": {
+    "AAPL": {
+     "n": 100,
+     "mean": 0.0009881996,
+     "percentile": null
+    },
+    "AMD": {
+     "n": 74,
+     "mean": -0.0118727209,
+     "percentile": null
+    },
+    "AMZN": {
+     "n": 111,
+     "mean": 0.002647067,
+     "percentile": null
+    },
+    "AVGO": {
+     "n": 95,
+     "mean": 0.0015847779,
+     "percentile": null
+    },
+    "GOOGL": {
+     "n": 92,
+     "mean": -0.0032217232,
+     "percentile": null
+    },
+    "INTC": {
+     "n": 71,
+     "mean": -0.0118022043,
+     "percentile": null
+    },
+    "IWM": {
+     "n": 102,
+     "mean": 9.99037e-05,
+     "percentile": null
+    },
+    "META": {
+     "n": 75,
+     "mean": 0.0008708753,
+     "percentile": null
+    },
+    "MSFT": {
+     "n": 99,
+     "mean": -0.0008265422,
+     "percentile": null
+    },
+    "MU": {
+     "n": 98,
+     "mean": -0.0037167424,
+     "percentile": null
+    },
+    "NFLX": {
+     "n": 98,
+     "mean": 0.0013068329,
+     "percentile": null
+    },
+    "NVDA": {
+     "n": 95,
+     "mean": 0.0002323972,
+     "percentile": null
+    },
+    "QQQ": {
+     "n": 98,
+     "mean": -0.0013341072,
+     "percentile": null
+    },
+    "SPY": {
+     "n": 110,
+     "mean": -0.0039111588,
+     "percentile": null
+    },
+    "TSLA": {
+     "n": 104,
+     "mean": 0.0033337147,
+     "percentile": null
+    }
+   },
+   "tickers_working": [
+    "AAPL",
+    "AMZN",
+    "AVGO",
+    "IWM",
+    "META",
+    "NFLX",
+    "NVDA",
+    "TSLA"
+   ],
+   "mean_ex_best_ticker": -0.0017079843,
+   "best_year": 2013,
+   "mean_ex_best_year": -0.0019770585,
+   "n_in_crashes": 84,
+   "mean_ex_crashes": -0.0014183434,
+   "by_year": {
+    "2010": 0.0031409602,
+    "2011": -0.0119520721,
+    "2012": 0.0019065247,
+    "2013": 0.0034215143,
+    "2014": -0.0020035152,
+    "2015": -0.0043681043,
+    "2016": 0.0039407126,
+    "2017": -0.0018231369,
+    "2018": -0.0062602363,
+    "2019": -0.0018035584,
+    "2020": 0.0007594855
+   },
+   "adj_p": null,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "breakout_20d_volume",
+   "number": 14,
+   "name": "20-day high breakout on 1.5x volume",
+   "n_bull": 839,
+   "n_bear": 0,
+   "horizon": 1,
+   "n": 839,
+   "win_rate": 0.4374255066,
+   "mean": -0.001910701,
+   "median": -0.0019369824,
+   "random_mean": -0.0013247194,
+   "percentile": 21.1,
+   "p": 0.7892107892,
+   "ctx_percentile": 32.5,
+   "ctx_p": 0.6753246753,
+   "mean_2x_cost": -0.003842763,
+   "by_ticker": {
+    "AAPL": {
+     "n": 53,
+     "mean": -0.0014482864,
+     "percentile": 54.1
+    },
+    "AMD": {
+     "n": 77,
+     "mean": -0.0034543504,
+     "percentile": 28.7
+    },
+    "AMZN": {
+     "n": 76,
+     "mean": -0.0033575108,
+     "percentile": 16.7
+    },
+    "AVGO": {
+     "n": 65,
+     "mean": -0.0022858673,
+     "percentile": 35.8
+    },
+    "GOOGL": {
+     "n": 47,
+     "mean": -0.0036272403,
+     "percentile": 15.4
+    },
+    "INTC": {
+     "n": 52,
+     "mean": 0.0002150011,
+     "percentile": 81.8
+    },
+    "IWM": {
+     "n": 20,
+     "mean": -0.0013091729,
+     "percentile": 40.2
+    },
+    "META": {
+     "n": 57,
+     "mean": 0.0006396646,
+     "percentile": 84.9
+    },
+    "MSFT": {
+     "n": 56,
+     "mean": -0.0013080457,
+     "percentile": 53.1
+    },
+    "MU": {
+     "n": 60,
+     "mean": 0.0002238379,
+     "percentile": 75.3
+    },
+    "NFLX": {
+     "n": 93,
+     "mean": -0.0021597907,
+     "percentile": 26.5
+    },
+    "NVDA": {
+     "n": 68,
+     "mean": 0.0001800873,
+     "percentile": 69.9
+    },
+    "QQQ": {
+     "n": 16,
+     "mean": -0.0019215744,
+     "percentile": 26.8
+    },
+    "SPY": {
+     "n": 21,
+     "mean": -0.0011944121,
+     "percentile": 36.4
+    },
+    "TSLA": {
+     "n": 78,
+     "mean": -0.0051704649,
+     "percentile": 12.2
+    }
+   },
+   "tickers_working": [],
+   "mean_ex_best_ticker": -0.0020965972,
+   "best_year": 2011,
+   "mean_ex_best_year": -0.0021472727,
+   "n_in_crashes": 14,
+   "mean_ex_crashes": -0.0018555308,
+   "by_year": {
+    "2010": -0.0045723904,
+    "2011": 0.0016697198,
+    "2012": -0.00105837,
+    "2013": -0.0006518908,
+    "2014": -0.0019581216,
+    "2015": 0.0001280482,
+    "2016": 0.0001749273,
+    "2017": -0.0009276978,
+    "2018": -0.0023423423,
+    "2019": -0.0022485083,
+    "2020": -0.0071717007
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "breakout_20d_volume",
+   "number": 14,
+   "name": "20-day high breakout on 1.5x volume",
+   "n_bull": 839,
+   "n_bear": 0,
+   "horizon": 5,
+   "n": 839,
+   "win_rate": 0.5005959476,
+   "mean": 0.0039622544,
+   "median": 9.39318e-05,
+   "random_mean": 0.0066292574,
+   "percentile": 12.8,
+   "p": 0.8721278721,
+   "ctx_percentile": 40.1,
+   "ctx_p": 0.5994005994,
+   "mean_2x_cost": 0.0020301924,
+   "by_ticker": {
+    "AAPL": {
+     "n": 53,
+     "mean": 0.0050412961,
+     "percentile": 55.8
+    },
+    "AMD": {
+     "n": 77,
+     "mean": 0.0047777414,
+     "percentile": 42.3
+    },
+    "AMZN": {
+     "n": 76,
+     "mean": 0.0055564719,
+     "percentile": 58.2
+    },
+    "AVGO": {
+     "n": 65,
+     "mean": -0.0001577942,
+     "percentile": 19.5
+    },
+    "GOOGL": {
+     "n": 47,
+     "mean": -0.0006457163,
+     "percentile": 32.3
+    },
+    "INTC": {
+     "n": 52,
+     "mean": -0.0030116133,
+     "percentile": 20.5
+    },
+    "IWM": {
+     "n": 20,
+     "mean": -0.0034020634,
+     "percentile": 17.0
+    },
+    "META": {
+     "n": 57,
+     "mean": -0.0083995664,
+     "percentile": 4.1
+    },
+    "MSFT": {
+     "n": 56,
+     "mean": -0.0034145094,
+     "percentile": 8.7
+    },
+    "MU": {
+     "n": 60,
+     "mean": 0.0108850167,
+     "percentile": 67.1
+    },
+    "NFLX": {
+     "n": 93,
+     "mean": -0.002272819,
+     "percentile": 5.4
+    },
+    "NVDA": {
+     "n": 68,
+     "mean": 0.0188347044,
+     "percentile": 89.3
+    },
+    "QQQ": {
+     "n": 16,
+     "mean": -0.0026759229,
+     "percentile": 13.2
+    },
+    "SPY": {
+     "n": 21,
+     "mean": -0.0033947473,
+     "percentile": 11.7
+    },
+    "TSLA": {
+     "n": 78,
+     "mean": 0.0204335737,
+     "percentile": 61.9
+    }
+   },
+   "tickers_working": [],
+   "mean_ex_best_ticker": 0.0022739982,
+   "best_year": 2013,
+   "mean_ex_best_year": 0.0032332907,
+   "n_in_crashes": 14,
+   "mean_ex_crashes": 0.0047280605,
+   "by_year": {
+    "2010": 0.0042681832,
+    "2011": 0.0133268394,
+    "2012": 0.0047798895,
+    "2013": 0.0094741122,
+    "2014": -0.0017334891,
+    "2015": 0.0055261154,
+    "2016": 0.0033425252,
+    "2017": 0.0065071629,
+    "2018": -0.0032849273,
+    "2019": -0.0044819009,
+    "2020": 0.0046165029
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "breakout_20d_volume",
+   "number": 14,
+   "name": "20-day high breakout on 1.5x volume",
+   "n_bull": 839,
+   "n_bear": 0,
+   "horizon": 10,
+   "n": 839,
+   "win_rate": 0.5184743743,
+   "mean": 0.0089166986,
+   "median": 0.0020435788,
+   "random_mean": 0.0164469636,
+   "percentile": 2.6,
+   "p": 0.974025974,
+   "ctx_percentile": 14.9,
+   "ctx_p": 0.8511488511,
+   "mean_2x_cost": 0.0069846367,
+   "by_ticker": {
+    "AAPL": {
+     "n": 53,
+     "mean": 0.0046891006,
+     "percentile": 24.3
+    },
+    "AMD": {
+     "n": 77,
+     "mean": 0.0124312076,
+     "percentile": 36.3
+    },
+    "AMZN": {
+     "n": 76,
+     "mean": 0.0052628105,
+     "percentile": 18.0
+    },
+    "AVGO": {
+     "n": 65,
+     "mean": -0.0012347426,
+     "percentile": 6.7
+    },
+    "GOOGL": {
+     "n": 47,
+     "mean": -0.0022810005,
+     "percentile": 13.4
+    },
+    "INTC": {
+     "n": 52,
+     "mean": -0.0067848374,
+     "percentile": 7.7
+    },
+    "IWM": {
+     "n": 20,
+     "mean": 0.0006631114,
+     "percentile": 30.1
+    },
+    "META": {
+     "n": 57,
+     "mean": -0.003995958,
+     "percentile": 9.1
+    },
+    "MSFT": {
+     "n": 56,
+     "mean": 0.0013324694,
+     "percentile": 14.6
+    },
+    "MU": {
+     "n": 60,
+     "mean": 0.0279403432,
+     "percentile": 78.2
+    },
+    "NFLX": {
+     "n": 93,
+     "mean": -0.0018747763,
+     "percentile": 1.6
+    },
+    "NVDA": {
+     "n": 68,
+     "mean": 0.0230692549,
+     "percentile": 64.5
+    },
+    "QQQ": {
+     "n": 16,
+     "mean": -0.0033848188,
+     "percentile": 5.8
+    },
+    "SPY": {
+     "n": 21,
+     "mean": -0.0009219039,
+     "percentile": 14.7
+    },
+    "TSLA": {
+     "n": 78,
+     "mean": 0.0456194684,
+     "percentile": 62.3
+    }
+   },
+   "tickers_working": [],
+   "mean_ex_best_ticker": 0.0051547853,
+   "best_year": 2013,
+   "mean_ex_best_year": 0.0066614391,
+   "n_in_crashes": 14,
+   "mean_ex_crashes": 0.0099639302,
+   "by_year": {
+    "2010": -0.0015455911,
+    "2011": 0.0125636231,
+    "2012": 0.0185635333,
+    "2013": 0.025969222,
+    "2014": -0.0089716942,
+    "2015": 0.0067009318,
+    "2016": 0.0027640202,
+    "2017": 0.0085557931,
+    "2018": 0.0013338454,
+    "2019": 0.0015968068,
+    "2020": 0.0199777636
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "breakout_20d_volume",
+   "number": 14,
+   "name": "20-day high breakout on 1.5x volume",
+   "n_bull": 839,
+   "n_bear": 0,
+   "horizon": "trade",
+   "n": 800,
+   "win_rate": 0.39875,
+   "mean": 0.0015309578,
+   "median": -0.0104816738,
+   "random_mean": 0.0062056115,
+   "percentile": 1.7,
+   "p": 0.983016983,
+   "ctx_percentile": 7.0,
+   "ctx_p": 0.9300699301,
+   "mean_2x_cost": -0.0004002922,
+   "by_ticker": {
+    "AAPL": {
+     "n": 50,
+     "mean": -0.00565184,
+     "percentile": null
+    },
+    "AMD": {
+     "n": 74,
+     "mean": 0.0079596596,
+     "percentile": null
+    },
+    "AMZN": {
+     "n": 70,
+     "mean": -0.0009546175,
+     "percentile": null
+    },
+    "AVGO": {
+     "n": 62,
+     "mean": 0.0013707873,
+     "percentile": null
+    },
+    "GOOGL": {
+     "n": 44,
+     "mean": -0.0013252196,
+     "percentile": null
+    },
+    "INTC": {
+     "n": 48,
+     "mean": -0.0039489842,
+     "percentile": null
+    },
+    "IWM": {
+     "n": 20,
+     "mean": -0.007540981,
+     "percentile": null
+    },
+    "META": {
+     "n": 55,
+     "mean": -0.0094017595,
+     "percentile": null
+    },
+    "MSFT": {
+     "n": 53,
+     "mean": -0.0033473371,
+     "percentile": null
+    },
+    "MU": {
+     "n": 58,
+     "mean": 0.0129292118,
+     "percentile": null
+    },
+    "NFLX": {
+     "n": 91,
+     "mean": -0.0065541222,
+     "percentile": null
+    },
+    "NVDA": {
+     "n": 64,
+     "mean": 0.010207029,
+     "percentile": null
+    },
+    "QQQ": {
+     "n": 15,
+     "mean": -0.0086107217,
+     "percentile": null
+    },
+    "SPY": {
+     "n": 20,
+     "mean": -0.004859549,
+     "percentile": null
+    },
+    "TSLA": {
+     "n": 76,
+     "mean": 0.0185920634,
+     "percentile": null
+    }
+   },
+   "tickers_working": [
+    "AMD",
+    "AVGO",
+    "MU",
+    "NVDA",
+    "TSLA"
+   ],
+   "mean_ex_best_ticker": -0.000259987,
+   "best_year": 2020,
+   "mean_ex_best_year": 0.0001984217,
+   "n_in_crashes": 11,
+   "mean_ex_crashes": 0.0021403212,
+   "by_year": {
+    "2010": -0.0023777375,
+    "2011": 0.0046839777,
+    "2012": 0.0047458818,
+    "2013": 0.004864512,
+    "2014": -0.005409537,
+    "2015": -0.0019533201,
+    "2016": -0.00066187,
+    "2017": 0.0020201378,
+    "2018": -0.0039210506,
+    "2019": -0.001587257,
+    "2020": 0.0115391549
+   },
+   "adj_p": null,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "ema8_pullback",
+   "number": 15,
+   "name": "Pullback to rising 8-day EMA",
+   "n_bull": 3531,
+   "n_bear": 0,
+   "horizon": 1,
+   "n": 3531,
+   "win_rate": 0.4333050127,
+   "mean": -0.0019774093,
+   "median": -0.0015431118,
+   "random_mean": -0.0013478665,
+   "percentile": 0.9,
+   "p": 0.991008991,
+   "ctx_percentile": 8.0,
+   "ctx_p": 0.9200799201,
+   "mean_2x_cost": -0.0037386668,
+   "by_ticker": {
+    "AAPL": {
+     "n": 203,
+     "mean": -0.0031397135,
+     "percentile": 4.2
+    },
+    "AMD": {
+     "n": 199,
+     "mean": -0.000957549,
+     "percentile": 59.1
+    },
+    "AMZN": {
+     "n": 228,
+     "mean": -0.0036326956,
+     "percentile": 1.8
+    },
+    "AVGO": {
+     "n": 286,
+     "mean": -0.0037030248,
+     "percentile": 1.4
+    },
+    "GOOGL": {
+     "n": 191,
+     "mean": -0.0012211765,
+     "percentile": 79.8
+    },
+    "INTC": {
+     "n": 223,
+     "mean": -0.0027040076,
+     "percentile": 3.6
+    },
+    "IWM": {
+     "n": 271,
+     "mean": -0.0015922397,
+     "percentile": 12.2
+    },
+    "META": {
+     "n": 205,
+     "mean": -0.0028308041,
+     "percentile": 11.4
+    },
+    "MSFT": {
+     "n": 291,
+     "mean": -0.002365627,
+     "percentile": 10.5
+    },
+    "MU": {
+     "n": 190,
+     "mean": -0.003482755,
+     "percentile": 17.3
+    },
+    "NFLX": {
+     "n": 230,
+     "mean": -0.0011792657,
+     "percentile": 41.1
+    },
+    "NVDA": {
+     "n": 257,
+     "mean": -0.0003111629,
+     "percentile": 79.6
+    },
+    "QQQ": {
+     "n": 298,
+     "mean": -0.0011746104,
+     "percentile": 18.1
+    },
+    "SPY": {
+     "n": 274,
+     "mean": -0.0009363395,
+     "percentile": 34.6
+    },
+    "TSLA": {
+     "n": 185,
+     "mean": -0.0006001974,
+     "percentile": 71.5
+    }
+   },
+   "tickers_working": [],
+   "mean_ex_best_ticker": -0.0021082051,
+   "best_year": 2013,
+   "mean_ex_best_year": -0.0021107829,
+   "n_in_crashes": 85,
+   "mean_ex_crashes": -0.0018762139,
+   "by_year": {
+    "2010": -0.0019496811,
+    "2011": -0.0020217691,
+    "2012": -0.0018900785,
+    "2013": -0.0008515797,
+    "2014": -0.0031852485,
+    "2015": -0.0016422296,
+    "2016": -0.0027611002,
+    "2017": -0.0016461665,
+    "2018": -0.001796954,
+    "2019": -0.0014498809,
+    "2020": -0.0028298119
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "ema8_pullback",
+   "number": 15,
+   "name": "Pullback to rising 8-day EMA",
+   "n_bull": 3531,
+   "n_bear": 0,
+   "horizon": 5,
+   "n": 3531,
+   "win_rate": 0.5324270745,
+   "mean": 0.002298694,
+   "median": 0.0023688996,
+   "random_mean": 0.0044603956,
+   "percentile": 1.4,
+   "p": 0.986013986,
+   "ctx_percentile": 58.2,
+   "ctx_p": 0.4185814186,
+   "mean_2x_cost": 0.0005374366,
+   "by_ticker": {
+    "AAPL": {
+     "n": 203,
+     "mean": -0.0022334006,
+     "percentile": 1.7
+    },
+    "AMD": {
+     "n": 199,
+     "mean": 0.0144278623,
+     "percentile": 82.4
+    },
+    "AMZN": {
+     "n": 228,
+     "mean": 0.0006233499,
+     "percentile": 6.2
+    },
+    "AVGO": {
+     "n": 286,
+     "mean": 0.0003317353,
+     "percentile": 5.8
+    },
+    "GOOGL": {
+     "n": 191,
+     "mean": -0.0013890342,
+     "percentile": 13.5
+    },
+    "INTC": {
+     "n": 223,
+     "mean": -0.0029021711,
+     "percentile": 6.5
+    },
+    "IWM": {
+     "n": 271,
+     "mean": -0.0016936286,
+     "percentile": 6.2
+    },
+    "META": {
+     "n": 205,
+     "mean": -0.005440535,
+     "percentile": 0.2
+    },
+    "MSFT": {
+     "n": 291,
+     "mean": 0.0021427902,
+     "percentile": 38.4
+    },
+    "MU": {
+     "n": 190,
+     "mean": -0.0022666548,
+     "percentile": 4.5
+    },
+    "NFLX": {
+     "n": 230,
+     "mean": 0.0089382815,
+     "percentile": 47.0
+    },
+    "NVDA": {
+     "n": 257,
+     "mean": 0.0139461922,
+     "percentile": 94.6
+    },
+    "QQQ": {
+     "n": 298,
+     "mean": -0.002295058,
+     "percentile": 0.2
+    },
+    "SPY": {
+     "n": 274,
+     "mean": -0.0012406223,
+     "percentile": 2.2
+    },
+    "TSLA": {
+     "n": 185,
+     "mean": 0.0169713024,
+     "percentile": 82.5
+    }
+   },
+   "tickers_working": [
+    "NVDA"
+   ],
+   "mean_ex_best_ticker": 0.0013843974,
+   "best_year": 2020,
+   "mean_ex_best_year": 0.0014003404,
+   "n_in_crashes": 85,
+   "mean_ex_crashes": 0.0033204181,
+   "by_year": {
+    "2010": 0.0089449035,
+    "2011": 0.0006187841,
+    "2012": 0.0023426148,
+    "2013": 0.0048101339,
+    "2014": 0.0006625011,
+    "2015": -0.0042043546,
+    "2016": 0.0018124234,
+    "2017": 0.0027163785,
+    "2018": -0.0076023605,
+    "2019": 0.0024480236,
+    "2020": 0.0103106957
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "ema8_pullback",
+   "number": 15,
+   "name": "Pullback to rising 8-day EMA",
+   "n_bull": 3531,
+   "n_bear": 0,
+   "horizon": 10,
+   "n": 3531,
+   "win_rate": 0.564712546,
+   "mean": 0.008585164,
+   "median": 0.0056884519,
+   "random_mean": 0.0116210475,
+   "percentile": 2.5,
+   "p": 0.975024975,
+   "ctx_percentile": 84.3,
+   "ctx_p": 0.1578421578,
+   "mean_2x_cost": 0.0068239065,
+   "by_ticker": {
+    "AAPL": {
+     "n": 203,
+     "mean": 0.006121647,
+     "percentile": 13.1
+    },
+    "AMD": {
+     "n": 199,
+     "mean": 0.0234705168,
+     "percentile": 66.7
+    },
+    "AMZN": {
+     "n": 228,
+     "mean": 0.0118003011,
+     "percentile": 33.4
+    },
+    "AVGO": {
+     "n": 286,
+     "mean": 0.0090535403,
+     "percentile": 18.3
+    },
+    "GOOGL": {
+     "n": 191,
+     "mean": 0.0040755334,
+     "percentile": 32.8
+    },
+    "INTC": {
+     "n": 223,
+     "mean": -0.0034458004,
+     "percentile": 4.2
+    },
+    "IWM": {
+     "n": 271,
+     "mean": 0.0009672747,
+     "percentile": 16.0
+    },
+    "META": {
+     "n": 205,
+     "mean": 0.0013697136,
+     "percentile": 6.3
+    },
+    "MSFT": {
+     "n": 291,
+     "mean": 0.0069121348,
+     "percentile": 39.4
+    },
+    "MU": {
+     "n": 190,
+     "mean": -0.0001057902,
+     "percentile": 2.7
+    },
+    "NFLX": {
+     "n": 230,
+     "mean": 0.0181929719,
+     "percentile": 35.8
+    },
+    "NVDA": {
+     "n": 257,
+     "mean": 0.0223005169,
+     "percentile": 76.9
+    },
+    "QQQ": {
+     "n": 298,
+     "mean": -0.0002134643,
+     "percentile": 0.4
+    },
+    "SPY": {
+     "n": 274,
+     "mean": 0.0006972945,
+     "percentile": 4.5
+    },
+    "TSLA": {
+     "n": 185,
+     "mean": 0.0353177065,
+     "percentile": 81.8
+    }
+   },
+   "tickers_working": [],
+   "mean_ex_best_ticker": 0.0071071244,
+   "best_year": 2020,
+   "mean_ex_best_year": 0.0070794441,
+   "n_in_crashes": 85,
+   "mean_ex_crashes": 0.0096375821,
+   "by_year": {
+    "2010": 0.0268440027,
+    "2011": -0.0075661037,
+    "2012": 0.0085411235,
+    "2013": 0.0201651922,
+    "2014": 0.0018159461,
+    "2015": -0.0027269013,
+    "2016": 0.0081820517,
+    "2017": 0.0083677533,
+    "2018": -0.0073232356,
+    "2019": 0.0085220568,
+    "2020": 0.0220139862
+   },
+   "adj_p": 1.0,
+   "period_pass": false,
+   "survives_2x_cost": false
+  },
+  {
+   "period": "training",
+   "pattern": "ema8_pullback",
+   "number": 15,
+   "name": "Pullback to rising 8-day EMA",
+   "n_bull": 3531,
+   "n_bear": 0,
+   "horizon": "trade",
+   "n": 3286,
+   "win_rate": 0.3855751674,
+   "mean": 0.0010549906,
+   "median": -0.0070131267,
+   "random_mean": 0.0012119746,
+   "percentile": 38.2,
+   "p": 0.6183816184,
+   "ctx_percentile": 80.7,
+   "ctx_p": 0.1938061938,
+   "mean_2x_cost": -0.0007064214,
+   "by_ticker": {
+    "AAPL": {
+     "n": 186,
+     "mean": -0.0006971458,
+     "percentile": null
+    },
+    "AMD": {
+     "n": 187,
+     "mean": 0.0031154229,
+     "percentile": null
+    },
+    "AMZN": {
+     "n": 217,
+     "mean": 0.0008520856,
+     "percentile": null
+    },
+    "AVGO": {
+     "n": 268,
+     "mean": 0.0010142733,
+     "percentile": null
+    },
+    "GOOGL": {
+     "n": 175,
+     "mean": 0.0025757655,
+     "percentile": null
+    },
+    "INTC": {
+     "n": 202,
+     "mean": -0.0015776276,
+     "percentile": null
+    },
+    "IWM": {
+     "n": 252,
+     "mean": -0.0004070089,
+     "percentile": null
+    },
+    "META": {
+     "n": 196,
+     "mean": -0.0047558425,
+     "percentile": null
+    },
+    "MSFT": {
+     "n": 270,
+     "mean": -0.0011529348,
+     "percentile": null
+    },
+    "MU": {
+     "n": 171,
+     "mean": 0.0031236815,
+     "percentile": null
+    },
+    "NFLX": {
+     "n": 215,
+     "mean": 0.0021571405,
+     "percentile": null
+    },
+    "NVDA": {
+     "n": 241,
+     "mean": 0.0057885907,
+     "percentile": null
+    },
+    "QQQ": {
+     "n": 276,
+     "mean": -0.000866502,
+     "percentile": null
+    },
+    "SPY": {
+     "n": 256,
+     "mean": -0.0006008905,
+     "percentile": null
+    },
+    "TSLA": {
+     "n": 174,
+     "mean": 0.0101780425,
+     "percentile": null
+    }
+   },
+   "tickers_working": [
+    "AMD",
+    "AMZN",
+    "AVGO",
+    "GOOGL",
+    "MU",
+    "NFLX",
+    "NVDA",
+    "TSLA"
+   ],
+   "mean_ex_best_ticker": 0.0005448971,
+   "best_year": 2010,
+   "mean_ex_best_year": 0.0006057848,
+   "n_in_crashes": 75,
+   "mean_ex_crashes": 0.0011862806,
+   "by_year": {
+    "2010": 0.0063270652,
+    "2011": -0.0006676942,
+    "2012": 0.0030165482,
+    "2013": 0.0019756853,
+    "2014": -0.0027710943,
+    "2015": -0.0002251623,
+    "2016": -0.0042796477,
+    "2017": 0.0024391055,
+    "2018": 0.0001887942,
+    "2019": 0.0024236714,
+    "2020": 0.0026206284
+   },
+   "adj_p": null,
+   "period_pass": false,
+   "survives_2x_cost": false
+  }
+ ],
+ "holdout": null,
+ "data_quality": [
+  {
+   "ticker": "SPY",
+   "first_date": "2010-01-04",
+   "last_date": "2026-11-27",
+   "years": 16.895277207392198,
+   "short_history": false,
+   "n_bars": 4252,
+   "dropped_bad_bars": [],
+   "zero_volume_days": [],
+   "missing_days": []
+  },
+  {
+   "ticker": "QQQ",
+   "first_date": "2010-01-04",
+   "last_date": "2026-11-27",
+   "years": 16.895277207392198,
+   "short_history": false,
+   "n_bars": 4252,
+   "dropped_bad_bars": [],
+   "zero_volume_days": [],
+   "missing_days": []
+  },
+  {
+   "ticker": "IWM",
+   "first_date": "2010-01-04",
+   "last_date": "2026-11-27",
+   "years": 16.895277207392198,
+   "short_history": false,
+   "n_bars": 4252,
+   "dropped_bad_bars": [],
+   "zero_volume_days": [],
+   "missing_days": []
+  },
+  {
+   "ticker": "NVDA",
+   "first_date": "2010-01-04",
+   "last_date": "2026-11-27",
+   "years": 16.895277207392198,
+   "short_history": false,
+   "n_bars": 4252,
+   "dropped_bad_bars": [],
+   "zero_volume_days": [],
+   "missing_days": []
+  },
+  {
+   "ticker": "TSLA",
+   "first_date": "2010-06-29",
+   "last_date": "2026-11-27",
+   "years": 16.413415468856947,
+   "short_history": false,
+   "n_bars": 4130,
+   "dropped_bad_bars": [],
+   "zero_volume_days": [],
+   "missing_days": []
+  },
+  {
+   "ticker": "AMZN",
+   "first_date": "2010-01-04",
+   "last_date": "2026-11-27",
+   "years": 16.895277207392198,
+   "short_history": false,
+   "n_bars": 4252,
+   "dropped_bad_bars": [],
+   "zero_volume_days": [],
+   "missing_days": []
+  },
+  {
+   "ticker": "META",
+   "first_date": "2012-05-18",
+   "last_date": "2026-11-27",
+   "years": 14.52703627652293,
+   "short_history": false,
+   "n_bars": 3653,
+   "dropped_bad_bars": [],
+   "zero_volume_days": [],
+   "missing_days": []
+  },
+  {
+   "ticker": "AAPL",
+   "first_date": "2010-01-04",
+   "last_date": "2026-11-27",
+   "years": 16.895277207392198,
+   "short_history": false,
+   "n_bars": 4252,
+   "dropped_bad_bars": [],
+   "zero_volume_days": [],
+   "missing_days": []
+  },
+  {
+   "ticker": "MSFT",
+   "first_date": "2010-01-04",
+   "last_date": "2026-11-27",
+   "years": 16.895277207392198,
+   "short_history": false,
+   "n_bars": 4252,
+   "dropped_bad_bars": [],
+   "zero_volume_days": [],
+   "missing_days": []
+  },
+  {
+   "ticker": "GOOGL",
+   "first_date": "2010-01-04",
+   "last_date": "2026-11-27",
+   "years": 16.895277207392198,
+   "short_history": false,
+   "n_bars": 4252,
+   "dropped_bad_bars": [],
+   "zero_volume_days": [],
+   "missing_days": []
+  },
+  {
+   "ticker": "AMD",
+   "first_date": "2010-01-04",
+   "last_date": "2026-11-27",
+   "years": 16.895277207392198,
+   "short_history": false,
+   "n_bars": 4252,
+   "dropped_bad_bars": [],
+   "zero_volume_days": [
+    "2015-01-02"
+   ],
+   "missing_days": []
+  },
+  {
+   "ticker": "NFLX",
+   "first_date": "2010-01-04",
+   "last_date": "2026-11-27",
+   "years": 16.895277207392198,
+   "short_history": false,
+   "n_bars": 4252,
+   "dropped_bad_bars": [],
+   "zero_volume_days": [],
+   "missing_days": []
+  },
+  {
+   "ticker": "AVGO",
+   "first_date": "2010-01-04",
+   "last_date": "2026-11-27",
+   "years": 16.895277207392198,
+   "short_history": false,
+   "n_bars": 4252,
+   "dropped_bad_bars": [],
+   "zero_volume_days": [],
+   "missing_days": []
+  },
+  {
+   "ticker": "MU",
+   "first_date": "2010-01-04",
+   "last_date": "2026-11-27",
+   "years": 16.895277207392198,
+   "short_history": false,
+   "n_bars": 4252,
+   "dropped_bad_bars": [],
+   "zero_volume_days": [],
+   "missing_days": []
+  },
+  {
+   "ticker": "COIN",
+   "first_date": "2021-04-14",
+   "last_date": "2026-11-27",
+   "years": 5.620807665982204,
+   "short_history": true,
+   "n_bars": 1414,
+   "dropped_bad_bars": [],
+   "zero_volume_days": [],
+   "missing_days": []
+  },
+  {
+   "ticker": "HOOD",
+   "first_date": "2021-07-29",
+   "last_date": "2026-11-27",
+   "years": 5.330595482546201,
+   "short_history": true,
+   "n_bars": 1340,
+   "dropped_bad_bars": [],
+   "zero_volume_days": [],
+   "missing_days": []
+  },
+  {
+   "ticker": "INTC",
+   "first_date": "2010-01-04",
+   "last_date": "2026-11-27",
+   "years": 16.895277207392198,
+   "short_history": false,
+   "n_bars": 4252,
+   "dropped_bad_bars": [],
+   "zero_volume_days": [],
+   "missing_days": []
+  }
+ ]
+}
