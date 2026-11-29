@@ -93,3 +93,24 @@ the entry. Exit after 10 trading days if neither is hit.
 - Ran the full pipeline on random-walk data to check plumbing, timing (~30 s for 17 tickers) and the
   report. No real data has been analysed yet; Yahoo is blocked from Claude's cloud machine, so the
   first real run is the `research-run` GitHub Action (training only).
+
+### 2026-11-29 — first real training run (2010-2020), GitHub Actions run 46204763284
+- **Data**: 17 tickers through 2026-11-27. No bad bars dropped, no missing NYSE days, one
+  zero-volume day (AMD). Under 8 years: COIN (5.6 y) and HOOD (5.3 y), both start in 2021,
+  so they contribute nothing to training. TSLA starts 2010-06, META 2012-05.
+- **Result**: 3 of 45 tests clear the training bar, all bullish reversal patterns:
+  bullish engulfing 10d (+1.77% avg after costs vs +0.59% random, n=255, adj p 0.075) and
+  bullish harami 5d (+0.96% vs +0.18%, n=302, adj p 0.075) and 10d (+1.77% vs +0.63%, adj p 0.075).
+  Nothing bearish and nothing trend/breakout passes. Inside-bar breakout, 20-day breakout and
+  the 8-EMA pullback did WORSE than random entries on the same names and years.
+- **Luck check**: 5 tests had raw p < 0.10, where ~4.5 are expected by luck alone. So the raw
+  count is about what chance would give; BH keeps 3 because their p-values are very small
+  (0.003-0.005), but all 3 sit right at the 0.075 edge.
+- **Is the candle doing the work?** Against random days that meet the same context rule
+  (near a 20-day low), the 3 survivors are only at the 81st-86th percentile. So most of the edge
+  looks like "buy near a 20-day low in a bull market", not the candle shape. Added a
+  "Candle adds value?" column to the report (report-only, the PASS rule is unchanged).
+- **Robustness (training)**: all 3 survive double costs, dropping the best ticker, dropping the best
+  year and dropping crash periods. Per-ticker samples are small (10-32 signals each), so per-ticker
+  results are noise-level; 4-8 of 15 tickers individually clear the 90th percentile.
+- **Not done yet**: the holdout. It needs robbie's go-ahead because it can only be run once.

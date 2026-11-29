@@ -120,6 +120,28 @@ code{font-size:13px}details{margin:6px 0}
 """
 
 
+def _candle_value(tr, ho, r):
+    """For horizons that passed training: does the pattern also beat random days that meet
+    the SAME context rule (ctx percentile >= 90)? If not, the edge is the context filter
+    (e.g. 'buy near a 20-day low'), not the candle shape."""
+    hz = r.pass_horizons or r.train_pass_horizons
+    if not hz:
+        return ""
+    out = []
+    for h in hz:
+        parts = []
+        for lab, df in (("train", tr), ("hold", ho)):
+            if df is None:
+                continue
+            row = df[(df.pattern == r.pattern) & (df.horizon.astype(str) == str(h))]
+            if len(row) and np.isfinite(row["ctx_percentile"].iloc[0]):
+                c = row["ctx_percentile"].iloc[0]
+                parts.append(f"{lab} {c:.0f}th")
+        ok = all(float(x.split()[1][:-2]) >= 90 for x in parts) if parts else False
+        out.append(f"{h}d: {'yes' if ok else 'no'} ({', '.join(parts)})")
+    return "; ".join(out)
+
+
 def build_report(payload, data, tdists, hdists, out: Path, settings):
     out = Path(out)
     img = out / "img"
@@ -153,13 +175,14 @@ def build_report(payload, data, tdists, hdists, out: Path, settings):
 
     # verdict table
     h.append("<h2>Verdict per pattern</h2><div class=tbl><table><tr><th class=l>#</th><th class=l>Pattern</th>"
-             "<th class=l>Context</th><th class=l>Verdict</th><th class=l>Training passes</th><th class=l>Holdout passes</th></tr>")
+             "<th class=l>Context</th><th class=l>Verdict</th><th class=l>Training passes</th><th class=l>Holdout passes</th>"
+             "<th class=l>Candle adds value?</th></tr>")
     for r in v.itertuples():
         p = BY_KEY[r.pattern]
         hp = "locked" if r.holdout_pass_horizons is None else (", ".join(f"{x}d" for x in r.holdout_pass_horizons) or "none")
         h.append(f"<tr><td class=l>{r.number}</td><td class=l>{html.escape(r.name)}</td><td class=l>{p.context}</td>"
                  f"<td class='l {r.verdict}'>{r.verdict}</td><td class=l>{', '.join(f'{x}d' for x in r.train_pass_horizons) or 'none'}</td>"
-                 f"<td class=l>{hp}</td></tr>")
+                 f"<td class=l>{hp}</td><td class=l>{_candle_value(tr, ho, r)}</td></tr>")
     h.append("</table></div>")
 
     # full results table
