@@ -11,17 +11,17 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;ba
 code{font-size:13px}details{margin:6px 0}
 </style></head><body><main>
 <h1>Do candlestick patterns beat random entries?</h1>
-<p class=muted>Research only, not trading advice. Data through 2026-11-27 · 17 tickers · code f14287a · generated 2026-11-29T00:16:32+00:00</p>
+<p class=muted>Research only, not trading advice. Data through 2026-11-27 · 17 tickers · code d3e13b3 · generated 2026-11-29T00:18:46+00:00</p>
 <div class=banner><b>Holdout not run yet.</b> These are training-period results (2010-2020) only. 3 of 45 tests pass the training bar. With 45 tests at p&lt;0.10, about 4.5 would look good by luck alone, so nothing here is a finding until the 2021-today holdout (run once) confirms it.</div>
 <h2>Verdict per pattern</h2><div class=tbl><table><tr><th class=l>#</th><th class=l>Pattern</th><th class=l>Context</th><th class=l>Verdict</th><th class=l>Training passes</th><th class=l>Holdout passes</th><th class=l>Candle adds value?</th></tr>
-<tr><td class=l>1</td><td class=l>Bullish engulfing</td><td class=l>reversal</td><td class='l TRAIN-OK'>TRAIN-OK</td><td class=l>10d</td><td class=l>locked</td><td class=l>10d: no (train 76th)</td></tr>
+<tr><td class=l>1</td><td class=l>Bullish engulfing</td><td class=l>reversal</td><td class='l TRAIN-OK'>TRAIN-OK</td><td class=l>10d</td><td class=l>locked</td><td class=l>10d: no (train 78th)</td></tr>
 <tr><td class=l>2</td><td class=l>Bearish engulfing</td><td class=l>reversal</td><td class='l FAIL'>FAIL</td><td class=l>none</td><td class=l>locked</td><td class=l></td></tr>
 <tr><td class=l>3</td><td class=l>Hammer</td><td class=l>reversal</td><td class='l FAIL'>FAIL</td><td class=l>none</td><td class=l>locked</td><td class=l></td></tr>
 <tr><td class=l>4</td><td class=l>Shooting star</td><td class=l>reversal</td><td class='l FAIL'>FAIL</td><td class=l>none</td><td class=l>locked</td><td class=l></td></tr>
 <tr><td class=l>5</td><td class=l>Doji after 5+ day move</td><td class=l>reversal</td><td class='l FAIL'>FAIL</td><td class=l>none</td><td class=l>locked</td><td class=l></td></tr>
 <tr><td class=l>6</td><td class=l>Morning star</td><td class=l>reversal</td><td class='l FAIL'>FAIL</td><td class=l>none</td><td class=l>locked</td><td class=l></td></tr>
 <tr><td class=l>7</td><td class=l>Evening star</td><td class=l>reversal</td><td class='l FAIL'>FAIL</td><td class=l>none</td><td class=l>locked</td><td class=l></td></tr>
-<tr><td class=l>8</td><td class=l>Bullish harami</td><td class=l>reversal</td><td class='l TRAIN-OK'>TRAIN-OK</td><td class=l>5d, 10d</td><td class=l>locked</td><td class=l>5d: no (train 86th); 10d: no (train 88th)</td></tr>
+<tr><td class=l>8</td><td class=l>Bullish harami</td><td class=l>reversal</td><td class='l TRAIN-OK'>TRAIN-OK</td><td class=l>5d, 10d</td><td class=l>locked</td><td class=l>5d: no (train 87th); 10d: yes (train 90th)</td></tr>
 <tr><td class=l>9</td><td class=l>Bearish harami</td><td class=l>reversal</td><td class='l FAIL'>FAIL</td><td class=l>none</td><td class=l>locked</td><td class=l></td></tr>
 <tr><td class=l>10</td><td class=l>Piercing line</td><td class=l>reversal</td><td class='l FAIL'>FAIL</td><td class=l>none</td><td class=l>locked</td><td class=l></td></tr>
 <tr><td class=l>11</td><td class=l>Dark cloud cover</td><td class=l>reversal</td><td class='l FAIL'>FAIL</td><td class=l>none</td><td class=l>locked</td><td class=l></td></tr>
@@ -32,62 +32,62 @@ code{font-size:13px}details{margin:6px 0}
 </table></div>
 <h2>Results table</h2><p class=muted>Average return is per trade, after costs, in the pattern's direction. Percentile = share of the 1,000 random runs the pattern beat. Adj p = Benjamini-Hochberg across the 45 tests. Ctx pct = percentile vs random days that meet the same context rule. Flags: <b>T</b> works on 2 or fewer tickers, <b>Y</b> turns negative without its best year, <b>C</b> turns negative without crash periods, <b>2x</b> negative at double costs.</p>
 <div class=tbl><table><tr><th class=l>Pattern</th><th>Horizon</th><th>Train n</th><th>Train win</th><th>Train avg</th><th>Train pct</th><th>Train adj p</th><th>Train ctx pct</th><th class=l>Train flags</th></tr>
-<tr><td class=l>1. Bullish engulfing</td><td>1d</td><td class=''>258</td><td>46%</td><td>-0.26%</td><td>20</td><td class=''>1.000</td><td>15</td><td class='l flag'></td></tr>
-<tr><td class=l>1. Bullish engulfing</td><td>5d</td><td class=''>258</td><td>53%</td><td>+0.40%</td><td>78</td><td class=''>0.997</td><td>16</td><td class='l flag'></td></tr>
-<tr><td class=l>1. Bullish engulfing</td><td>10d</td><td class=''>258</td><td>61%</td><td>+1.73%</td><td>100</td><td class=' PASS'>0.090</td><td>76</td><td class='l flag'></td></tr>
-<tr><td class=l>1. Bullish engulfing</td><td>trade rule</td><td class=''>257</td><td>49%</td><td>+0.73%</td><td>95</td><td class=''></td><td>76</td><td class='l flag'></td></tr>
-<tr><td class=l>2. Bearish engulfing</td><td>1d</td><td class=''>705</td><td>42%</td><td>-0.25%</td><td>27</td><td class=''>1.000</td><td>20</td><td class='l flag'></td></tr>
-<tr><td class=l>2. Bearish engulfing</td><td>5d</td><td class=''>705</td><td>39%</td><td>-0.70%</td><td>68</td><td class=''>1.000</td><td>17</td><td class='l flag'></td></tr>
-<tr><td class=l>2. Bearish engulfing</td><td>10d</td><td class=''>705</td><td>40%</td><td>-1.23%</td><td>86</td><td class=''>0.912</td><td>47</td><td class='l flag'></td></tr>
-<tr><td class=l>2. Bearish engulfing</td><td>trade rule</td><td class=''>692</td><td>34%</td><td>-0.55%</td><td>76</td><td class=''></td><td>47</td><td class='l flag'></td></tr>
-<tr><td class=l>3. Hammer</td><td>1d</td><td class=''>257</td><td>44%</td><td>-0.40%</td><td>2</td><td class=''>1.000</td><td>2</td><td class='l flag'></td></tr>
-<tr><td class=l>3. Hammer</td><td>5d</td><td class=''>257</td><td>58%</td><td>+0.08%</td><td>36</td><td class=''>1.000</td><td>3</td><td class='l flag'>T Y 2x</td></tr>
-<tr><td class=l>3. Hammer</td><td>10d</td><td class=''>257</td><td>54%</td><td>+0.73%</td><td>54</td><td class=''>1.000</td><td>4</td><td class='l flag'>T</td></tr>
-<tr><td class=l>3. Hammer</td><td>trade rule</td><td class=''>240</td><td>38%</td><td>-0.20%</td><td>16</td><td class=''></td><td>3</td><td class='l flag'></td></tr>
-<tr><td class=l>4. Shooting star</td><td>1d</td><td class=''>297</td><td>41%</td><td>-0.22%</td><td>55</td><td class=''>1.000</td><td>43</td><td class='l flag'></td></tr>
-<tr><td class=l>4. Shooting star</td><td>5d</td><td class=''>297</td><td>42%</td><td>-0.58%</td><td>74</td><td class=''>0.997</td><td>42</td><td class='l flag'></td></tr>
-<tr><td class=l>4. Shooting star</td><td>10d</td><td class=''>297</td><td>41%</td><td>-1.11%</td><td>79</td><td class=''>0.997</td><td>40</td><td class='l flag'></td></tr>
-<tr><td class=l>4. Shooting star</td><td>trade rule</td><td class=''>289</td><td>37%</td><td>-0.21%</td><td>90</td><td class=''></td><td>81</td><td class='l flag'></td></tr>
-<tr><td class=l>5. Doji after 5+ day move</td><td>1d</td><td class=''>158</td><td>40%</td><td>-0.23%</td><td>48</td><td class=''>1.000</td><td>44</td><td class='l flag'></td></tr>
-<tr><td class=l>5. Doji after 5+ day move</td><td>5d</td><td class=''>158</td><td>34%</td><td>-0.86%</td><td>32</td><td class=''>1.000</td><td>6</td><td class='l flag'></td></tr>
-<tr><td class=l>5. Doji after 5+ day move</td><td>10d</td><td class=''>158</td><td>37%</td><td>-1.54%</td><td>28</td><td class=''>1.000</td><td>4</td><td class='l flag'></td></tr>
-<tr><td class=l>5. Doji after 5+ day move</td><td>trade rule</td><td class=''>147</td><td>30%</td><td>-0.32%</td><td>58</td><td class=''></td><td>51</td><td class='l flag'></td></tr>
+<tr><td class=l>1. Bullish engulfing</td><td>1d</td><td class=''>258</td><td>47%</td><td>-0.27%</td><td>19</td><td class=''>1.000</td><td>16</td><td class='l flag'></td></tr>
+<tr><td class=l>1. Bullish engulfing</td><td>5d</td><td class=''>258</td><td>53%</td><td>+0.41%</td><td>76</td><td class=''>0.941</td><td>19</td><td class='l flag'>T</td></tr>
+<tr><td class=l>1. Bullish engulfing</td><td>10d</td><td class=''>258</td><td>62%</td><td>+1.73%</td><td>100</td><td class=' PASS'>0.090</td><td>78</td><td class='l flag'></td></tr>
+<tr><td class=l>1. Bullish engulfing</td><td>trade rule</td><td class=''>257</td><td>49%</td><td>+0.74%</td><td>97</td><td class=''></td><td>79</td><td class='l flag'></td></tr>
+<tr><td class=l>2. Bearish engulfing</td><td>1d</td><td class=''>700</td><td>42%</td><td>-0.27%</td><td>20</td><td class=''>1.000</td><td>13</td><td class='l flag'></td></tr>
+<tr><td class=l>2. Bearish engulfing</td><td>5d</td><td class=''>700</td><td>39%</td><td>-0.77%</td><td>56</td><td class=''>1.000</td><td>10</td><td class='l flag'></td></tr>
+<tr><td class=l>2. Bearish engulfing</td><td>10d</td><td class=''>700</td><td>40%</td><td>-1.26%</td><td>83</td><td class=''>0.941</td><td>43</td><td class='l flag'></td></tr>
+<tr><td class=l>2. Bearish engulfing</td><td>trade rule</td><td class=''>686</td><td>34%</td><td>-0.56%</td><td>74</td><td class=''></td><td>46</td><td class='l flag'></td></tr>
+<tr><td class=l>3. Hammer</td><td>1d</td><td class=''>258</td><td>44%</td><td>-0.40%</td><td>2</td><td class=''>1.000</td><td>2</td><td class='l flag'></td></tr>
+<tr><td class=l>3. Hammer</td><td>5d</td><td class=''>258</td><td>57%</td><td>+0.08%</td><td>36</td><td class=''>1.000</td><td>3</td><td class='l flag'>T Y 2x</td></tr>
+<tr><td class=l>3. Hammer</td><td>10d</td><td class=''>258</td><td>54%</td><td>+0.75%</td><td>56</td><td class=''>1.000</td><td>5</td><td class='l flag'>T</td></tr>
+<tr><td class=l>3. Hammer</td><td>trade rule</td><td class=''>241</td><td>38%</td><td>-0.21%</td><td>16</td><td class=''></td><td>3</td><td class='l flag'></td></tr>
+<tr><td class=l>4. Shooting star</td><td>1d</td><td class=''>298</td><td>41%</td><td>-0.22%</td><td>53</td><td class=''>1.000</td><td>43</td><td class='l flag'></td></tr>
+<tr><td class=l>4. Shooting star</td><td>5d</td><td class=''>298</td><td>42%</td><td>-0.57%</td><td>74</td><td class=''>0.941</td><td>44</td><td class='l flag'></td></tr>
+<tr><td class=l>4. Shooting star</td><td>10d</td><td class=''>298</td><td>42%</td><td>-1.11%</td><td>79</td><td class=''>0.941</td><td>40</td><td class='l flag'></td></tr>
+<tr><td class=l>4. Shooting star</td><td>trade rule</td><td class=''>290</td><td>37%</td><td>-0.21%</td><td>91</td><td class=''></td><td>79</td><td class='l flag'></td></tr>
+<tr><td class=l>5. Doji after 5+ day move</td><td>1d</td><td class=''>159</td><td>40%</td><td>-0.23%</td><td>48</td><td class=''>1.000</td><td>43</td><td class='l flag'></td></tr>
+<tr><td class=l>5. Doji after 5+ day move</td><td>5d</td><td class=''>159</td><td>34%</td><td>-0.86%</td><td>31</td><td class=''>1.000</td><td>7</td><td class='l flag'></td></tr>
+<tr><td class=l>5. Doji after 5+ day move</td><td>10d</td><td class=''>159</td><td>36%</td><td>-1.54%</td><td>27</td><td class=''>1.000</td><td>4</td><td class='l flag'></td></tr>
+<tr><td class=l>5. Doji after 5+ day move</td><td>trade rule</td><td class=''>148</td><td>30%</td><td>-0.33%</td><td>58</td><td class=''></td><td>50</td><td class='l flag'></td></tr>
 <tr><td class=l>6. Morning star</td><td>1d</td><td class=' flag'>92</td><td>45%</td><td>-0.30%</td><td>26</td><td class=''>1.000</td><td>29</td><td class='l flag'></td></tr>
-<tr><td class=l>6. Morning star</td><td>5d</td><td class=' flag'>92</td><td>52%</td><td>-0.11%</td><td>33</td><td class=''>1.000</td><td>15</td><td class='l flag'></td></tr>
-<tr><td class=l>6. Morning star</td><td>10d</td><td class=' flag'>92</td><td>58%</td><td>+1.44%</td><td>91</td><td class=''>0.854</td><td>76</td><td class='l flag'></td></tr>
+<tr><td class=l>6. Morning star</td><td>5d</td><td class=' flag'>92</td><td>52%</td><td>-0.11%</td><td>33</td><td class=''>1.000</td><td>16</td><td class='l flag'></td></tr>
+<tr><td class=l>6. Morning star</td><td>10d</td><td class=' flag'>92</td><td>58%</td><td>+1.44%</td><td>91</td><td class=''>0.854</td><td>75</td><td class='l flag'></td></tr>
 <tr><td class=l>6. Morning star</td><td>trade rule</td><td class=' flag'>91</td><td>54%</td><td>+1.62%</td><td>99</td><td class=''></td><td>98</td><td class='l flag'></td></tr>
-<tr><td class=l>7. Evening star</td><td>1d</td><td class=''>131</td><td>48%</td><td>-0.10%</td><td>78</td><td class=''>0.997</td><td>70</td><td class='l flag'></td></tr>
-<tr><td class=l>7. Evening star</td><td>5d</td><td class=''>131</td><td>43%</td><td>-0.91%</td><td>29</td><td class=''>1.000</td><td>11</td><td class='l flag'></td></tr>
-<tr><td class=l>7. Evening star</td><td>10d</td><td class=''>131</td><td>38%</td><td>-1.39%</td><td>41</td><td class=''>1.000</td><td>31</td><td class='l flag'></td></tr>
-<tr><td class=l>7. Evening star</td><td>trade rule</td><td class=''>129</td><td>28%</td><td>-0.97%</td><td>22</td><td class=''></td><td>17</td><td class='l flag'></td></tr>
-<tr><td class=l>8. Bullish harami</td><td>1d</td><td class=''>302</td><td>49%</td><td>-0.11%</td><td>74</td><td class=''>0.997</td><td>64</td><td class='l flag'></td></tr>
-<tr><td class=l>8. Bullish harami</td><td>5d</td><td class=''>302</td><td>60%</td><td>+0.99%</td><td>100</td><td class=' PASS'>0.090</td><td>86</td><td class='l flag'></td></tr>
-<tr><td class=l>8. Bullish harami</td><td>10d</td><td class=''>302</td><td>62%</td><td>+1.83%</td><td>100</td><td class=' PASS'>0.090</td><td>88</td><td class='l flag'></td></tr>
-<tr><td class=l>8. Bullish harami</td><td>trade rule</td><td class=''>284</td><td>40%</td><td>+0.49%</td><td>98</td><td class=''></td><td>87</td><td class='l flag'></td></tr>
-<tr><td class=l>9. Bearish harami</td><td>1d</td><td class=''>381</td><td>38%</td><td>-0.35%</td><td>10</td><td class=''>1.000</td><td>7</td><td class='l flag'></td></tr>
-<tr><td class=l>9. Bearish harami</td><td>5d</td><td class=''>381</td><td>40%</td><td>-0.85%</td><td>37</td><td class=''>1.000</td><td>9</td><td class='l flag'></td></tr>
-<tr><td class=l>9. Bearish harami</td><td>10d</td><td class=''>381</td><td>40%</td><td>-1.36%</td><td>56</td><td class=''>1.000</td><td>20</td><td class='l flag'></td></tr>
-<tr><td class=l>9. Bearish harami</td><td>trade rule</td><td class=''>363</td><td>30%</td><td>-0.24%</td><td>83</td><td class=''></td><td>69</td><td class='l flag'></td></tr>
-<tr><td class=l>10. Piercing line</td><td>1d</td><td class=' flag'>84</td><td>43%</td><td>-0.24%</td><td>36</td><td class=''>1.000</td><td>34</td><td class='l flag'></td></tr>
-<tr><td class=l>10. Piercing line</td><td>5d</td><td class=' flag'>84</td><td>63%</td><td>+0.70%</td><td>88</td><td class=''>0.912</td><td>50</td><td class='l flag'>T</td></tr>
-<tr><td class=l>10. Piercing line</td><td>10d</td><td class=' flag'>84</td><td>65%</td><td>+2.04%</td><td>98</td><td class=''>0.225</td><td>81</td><td class='l flag'></td></tr>
-<tr><td class=l>10. Piercing line</td><td>trade rule</td><td class=' flag'>84</td><td>48%</td><td>+0.46%</td><td>74</td><td class=''></td><td>49</td><td class='l flag'></td></tr>
-<tr><td class=l>11. Dark cloud cover</td><td>1d</td><td class=''>189</td><td>42%</td><td>-0.19%</td><td>57</td><td class=''>1.000</td><td>54</td><td class='l flag'></td></tr>
-<tr><td class=l>11. Dark cloud cover</td><td>5d</td><td class=''>189</td><td>45%</td><td>-0.73%</td><td>62</td><td class=''>1.000</td><td>49</td><td class='l flag'></td></tr>
-<tr><td class=l>11. Dark cloud cover</td><td>10d</td><td class=''>189</td><td>37%</td><td>-1.92%</td><td>27</td><td class=''>1.000</td><td>24</td><td class='l flag'></td></tr>
-<tr><td class=l>11. Dark cloud cover</td><td>trade rule</td><td class=''>185</td><td>36%</td><td>-0.17%</td><td>96</td><td class=''></td><td>94</td><td class='l flag'></td></tr>
-<tr><td class=l>12. Three white soldiers / black crows</td><td>1d</td><td class=' flag'>99</td><td>44%</td><td>-0.39%</td><td>6</td><td class=''>1.000</td><td>7</td><td class='l flag'></td></tr>
-<tr><td class=l>12. Three white soldiers / black crows</td><td>5d</td><td class=' flag'>99</td><td>51%</td><td>+0.12%</td><td>40</td><td class=''>1.000</td><td>60</td><td class='l flag'>T Y 2x</td></tr>
-<tr><td class=l>12. Three white soldiers / black crows</td><td>10d</td><td class=' flag'>99</td><td>59%</td><td>+0.92%</td><td>60</td><td class=''>1.000</td><td>83</td><td class='l flag'>T</td></tr>
-<tr><td class=l>12. Three white soldiers / black crows</td><td>trade rule</td><td class=' flag'>99</td><td>53%</td><td>+0.65%</td><td>63</td><td class=''></td><td>81</td><td class='l flag'></td></tr>
-<tr><td class=l>13. Inside bar breakout</td><td>1d</td><td class=''>1438</td><td>45%</td><td>-0.20%</td><td>12</td><td class=''>1.000</td><td>28</td><td class='l flag'></td></tr>
-<tr><td class=l>13. Inside bar breakout</td><td>5d</td><td class=''>1438</td><td>48%</td><td>-0.44%</td><td>0</td><td class=''>1.000</td><td>0</td><td class='l flag'></td></tr>
-<tr><td class=l>13. Inside bar breakout</td><td>10d</td><td class=''>1438</td><td>50%</td><td>-0.24%</td><td>0</td><td class=''>1.000</td><td>0</td><td class='l flag'></td></tr>
-<tr><td class=l>13. Inside bar breakout</td><td>trade rule</td><td class=''>1428</td><td>39%</td><td>-0.14%</td><td>0</td><td class=''></td><td>1</td><td class='l flag'></td></tr>
-<tr><td class=l>14. 20-day high breakout on 1.5x volume</td><td>1d</td><td class=''>837</td><td>44%</td><td>-0.19%</td><td>21</td><td class=''>1.000</td><td>33</td><td class='l flag'></td></tr>
-<tr><td class=l>14. 20-day high breakout on 1.5x volume</td><td>5d</td><td class=''>837</td><td>50%</td><td>+0.40%</td><td>13</td><td class=''>1.000</td><td>41</td><td class='l flag'>T</td></tr>
-<tr><td class=l>14. 20-day high breakout on 1.5x volume</td><td>10d</td><td class=''>837</td><td>52%</td><td>+0.89%</td><td>2</td><td class=''>1.000</td><td>15</td><td class='l flag'>T</td></tr>
-<tr><td class=l>14. 20-day high breakout on 1.5x volume</td><td>trade rule</td><td class=''>798</td><td>40%</td><td>+0.15%</td><td>2</td><td class=''></td><td>7</td><td class='l flag'>2x</td></tr>
+<tr><td class=l>7. Evening star</td><td>1d</td><td class=''>132</td><td>48%</td><td>-0.11%</td><td>76</td><td class=''>0.941</td><td>66</td><td class='l flag'></td></tr>
+<tr><td class=l>7. Evening star</td><td>5d</td><td class=''>132</td><td>42%</td><td>-0.91%</td><td>29</td><td class=''>1.000</td><td>11</td><td class='l flag'></td></tr>
+<tr><td class=l>7. Evening star</td><td>10d</td><td class=''>132</td><td>38%</td><td>-1.40%</td><td>40</td><td class=''>1.000</td><td>29</td><td class='l flag'></td></tr>
+<tr><td class=l>7. Evening star</td><td>trade rule</td><td class=''>130</td><td>28%</td><td>-0.98%</td><td>22</td><td class=''></td><td>16</td><td class='l flag'></td></tr>
+<tr><td class=l>8. Bullish harami</td><td>1d</td><td class=''>303</td><td>49%</td><td>-0.11%</td><td>74</td><td class=''>0.941</td><td>64</td><td class='l flag'></td></tr>
+<tr><td class=l>8. Bullish harami</td><td>5d</td><td class=''>303</td><td>60%</td><td>+1.00%</td><td>100</td><td class=' PASS'>0.090</td><td>87</td><td class='l flag'></td></tr>
+<tr><td class=l>8. Bullish harami</td><td>10d</td><td class=''>303</td><td>62%</td><td>+1.84%</td><td>100</td><td class=' PASS'>0.090</td><td>90</td><td class='l flag'></td></tr>
+<tr><td class=l>8. Bullish harami</td><td>trade rule</td><td class=''>285</td><td>40%</td><td>+0.49%</td><td>98</td><td class=''></td><td>88</td><td class='l flag'></td></tr>
+<tr><td class=l>9. Bearish harami</td><td>1d</td><td class=''>389</td><td>38%</td><td>-0.35%</td><td>9</td><td class=''>1.000</td><td>5</td><td class='l flag'></td></tr>
+<tr><td class=l>9. Bearish harami</td><td>5d</td><td class=''>389</td><td>40%</td><td>-0.83%</td><td>38</td><td class=''>1.000</td><td>10</td><td class='l flag'></td></tr>
+<tr><td class=l>9. Bearish harami</td><td>10d</td><td class=''>389</td><td>40%</td><td>-1.30%</td><td>64</td><td class=''>1.000</td><td>24</td><td class='l flag'></td></tr>
+<tr><td class=l>9. Bearish harami</td><td>trade rule</td><td class=''>371</td><td>30%</td><td>-0.23%</td><td>86</td><td class=''></td><td>73</td><td class='l flag'></td></tr>
+<tr><td class=l>10. Piercing line</td><td>1d</td><td class=' flag'>82</td><td>43%</td><td>-0.28%</td><td>29</td><td class=''>1.000</td><td>30</td><td class='l flag'></td></tr>
+<tr><td class=l>10. Piercing line</td><td>5d</td><td class=' flag'>82</td><td>62%</td><td>+0.53%</td><td>76</td><td class=''>0.941</td><td>42</td><td class='l flag'>T</td></tr>
+<tr><td class=l>10. Piercing line</td><td>10d</td><td class=' flag'>82</td><td>65%</td><td>+1.82%</td><td>96</td><td class=''>0.438</td><td>76</td><td class='l flag'>T</td></tr>
+<tr><td class=l>10. Piercing line</td><td>trade rule</td><td class=' flag'>82</td><td>48%</td><td>+0.46%</td><td>72</td><td class=''></td><td>49</td><td class='l flag'></td></tr>
+<tr><td class=l>11. Dark cloud cover</td><td>1d</td><td class=''>185</td><td>43%</td><td>-0.17%</td><td>60</td><td class=''>1.000</td><td>57</td><td class='l flag'></td></tr>
+<tr><td class=l>11. Dark cloud cover</td><td>5d</td><td class=''>185</td><td>45%</td><td>-0.64%</td><td>73</td><td class=''>0.941</td><td>59</td><td class='l flag'></td></tr>
+<tr><td class=l>11. Dark cloud cover</td><td>10d</td><td class=''>185</td><td>38%</td><td>-1.83%</td><td>40</td><td class=''>1.000</td><td>33</td><td class='l flag'></td></tr>
+<tr><td class=l>11. Dark cloud cover</td><td>trade rule</td><td class=''>181</td><td>36%</td><td>-0.15%</td><td>97</td><td class=''></td><td>96</td><td class='l flag'></td></tr>
+<tr><td class=l>12. Three white soldiers / black crows</td><td>1d</td><td class=' flag'>99</td><td>45%</td><td>-0.36%</td><td>9</td><td class=''>1.000</td><td>8</td><td class='l flag'></td></tr>
+<tr><td class=l>12. Three white soldiers / black crows</td><td>5d</td><td class=' flag'>99</td><td>49%</td><td>+0.10%</td><td>39</td><td class=''>1.000</td><td>54</td><td class='l flag'>T Y 2x</td></tr>
+<tr><td class=l>12. Three white soldiers / black crows</td><td>10d</td><td class=' flag'>99</td><td>59%</td><td>+1.00%</td><td>65</td><td class=''>1.000</td><td>85</td><td class='l flag'>T</td></tr>
+<tr><td class=l>12. Three white soldiers / black crows</td><td>trade rule</td><td class=' flag'>99</td><td>54%</td><td>+0.80%</td><td>71</td><td class=''></td><td>86</td><td class='l flag'></td></tr>
+<tr><td class=l>13. Inside bar breakout</td><td>1d</td><td class=''>1435</td><td>45%</td><td>-0.20%</td><td>16</td><td class=''>1.000</td><td>32</td><td class='l flag'></td></tr>
+<tr><td class=l>13. Inside bar breakout</td><td>5d</td><td class=''>1435</td><td>48%</td><td>-0.44%</td><td>0</td><td class=''>1.000</td><td>0</td><td class='l flag'></td></tr>
+<tr><td class=l>13. Inside bar breakout</td><td>10d</td><td class=''>1435</td><td>50%</td><td>-0.24%</td><td>0</td><td class=''>1.000</td><td>0</td><td class='l flag'></td></tr>
+<tr><td class=l>13. Inside bar breakout</td><td>trade rule</td><td class=''>1425</td><td>39%</td><td>-0.15%</td><td>0</td><td class=''></td><td>1</td><td class='l flag'></td></tr>
+<tr><td class=l>14. 20-day high breakout on 1.5x volume</td><td>1d</td><td class=''>837</td><td>44%</td><td>-0.20%</td><td>19</td><td class=''>1.000</td><td>30</td><td class='l flag'></td></tr>
+<tr><td class=l>14. 20-day high breakout on 1.5x volume</td><td>5d</td><td class=''>837</td><td>50%</td><td>+0.38%</td><td>12</td><td class=''>1.000</td><td>38</td><td class='l flag'>T</td></tr>
+<tr><td class=l>14. 20-day high breakout on 1.5x volume</td><td>10d</td><td class=''>837</td><td>52%</td><td>+0.87%</td><td>2</td><td class=''>1.000</td><td>14</td><td class='l flag'>T</td></tr>
+<tr><td class=l>14. 20-day high breakout on 1.5x volume</td><td>trade rule</td><td class=''>798</td><td>40%</td><td>+0.13%</td><td>2</td><td class=''></td><td>6</td><td class='l flag'>Y 2x</td></tr>
 <tr><td class=l>15. Pullback to rising 8-day EMA</td><td>1d</td><td class=''>3531</td><td>43%</td><td>-0.20%</td><td>1</td><td class=''>1.000</td><td>8</td><td class='l flag'></td></tr>
 <tr><td class=l>15. Pullback to rising 8-day EMA</td><td>5d</td><td class=''>3531</td><td>53%</td><td>+0.23%</td><td>1</td><td class=''>1.000</td><td>58</td><td class='l flag'>T</td></tr>
 <tr><td class=l>15. Pullback to rising 8-day EMA</td><td>10d</td><td class=''>3531</td><td>56%</td><td>+0.86%</td><td>2</td><td class=''>1.000</td><td>84</td><td class='l flag'>T</td></tr>
