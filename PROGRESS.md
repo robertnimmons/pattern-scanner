@@ -63,12 +63,11 @@ the entry. Exit after 10 trading days if neither is hit.
 - **Which test counts**: the 45 tests are pattern x horizon (1, 5, 10 days) on forward returns.
   A pattern passes if at least one horizon passes in both periods (the same horizon). The 2x-stop
   trade rule is reported next to it and compared with random too, but is not one of the 45.
-- **Random baseline**: for every real signal, draw a random day from the same ticker and the same
-  calendar year, take the same direction, and apply the same exits (same horizons; for the trade
-  rule, the same stop distance as a % of entry). Repeat 1,000 times. p-value =
-  (1 + draws whose mean >= the pattern's mean) / 1,001. Random days do NOT have to satisfy the
-  context rule, so a pattern that "passes" may be riding its context (e.g. uptrend) rather than its
-  candle shape; the report also shows a context-only baseline to check this.
+- **Random baseline**: same ticker, same calendar year, same direction, same number of trades, same
+  exits (same horizons; for the trade rule, the same stop distance as a % of entry). Repeat 1,000
+  times. p-value = (1 + draws whose mean >= the pattern's mean) / 1,001. Random days do NOT have to
+  satisfy the context rule, so a pattern that "passes" may be riding its context (e.g. uptrend)
+  rather than its candle shape; the report also shows a context-only baseline to check this.
 - **Period edges**: a training signal only counts if its 10-day exit is also inside 2010-2020
   (no leaking into 2021). Same for the holdout ending today.
 - **Gaps through the stop**: if the next day's open is already beyond the stop, the trade-rule
@@ -78,3 +77,19 @@ the entry. Exit after 10 trading days if neither is hit.
 - **Bad bars**: bars with high < low, non-positive prices, or missing values are dropped and
   reported. Zero-volume bars are kept but reported (they only matter for pattern 14). Missing
   trading days are checked against the NYSE calendar and reported.
+
+### 2026-11-28 — random baseline uses a circular time-shift, not independent days
+- **What**: within each ticker x year x direction, every draw slides all of the pattern's signals
+  by the same random number of eligible trading days (wrapping around inside the year).
+- **Why**: patterns often fire on several days in a row, so their trades overlap and win or lose
+  together. Independent random days don't clump, which makes the random spread too narrow and the
+  pattern look better than it is. Checked on fake random-walk data (no real edge exists), 200
+  repeats of clumped random "signals": independent draws called 15% of them significant at 5% and
+  19.5% at 10%; the time-shift version 6% and 9.5% (about right). Locked in by
+  `tests/test_measure_stats.py::test_clumped_random_signals_are_not_significant`.
+- This was decided on synthetic data only, before any real-data result existed.
+
+### 2026-11-28 — dry run on synthetic data only
+- Ran the full pipeline on random-walk data to check plumbing, timing (~30 s for 17 tickers) and the
+  report. No real data has been analysed yet; Yahoo is blocked from Claude's cloud machine, so the
+  first real run is the `research-run` GitHub Action (training only).

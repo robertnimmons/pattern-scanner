@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs the full test suite before every push. Install once with:
+#   git config core.hooksPath scripts
+python -m pytest -q || { echo "Tests failed: push cancelled."; exit 1; }

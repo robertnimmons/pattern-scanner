@@ -1,0 +1,54 @@
+name: research-run
+# Full research run. Training is safe to repeat. The holdout runs ONCE (the code locks itself).
+on:
+  workflow_dispatch:
+    inputs:
+      period:
+        description: "training (repeatable) or holdout (ONE TIME ONLY)"
+        required: true
+        default: training
+        type: choice
+        options: [training, holdout]
+      confirm_final:
+        description: "For holdout only: type FINAL to confirm all code is final"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: research
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Tests must pass first
+        run: python -m pytest -q
+      - uses: actions/cache@v4
+        with:
+          path: data/cache
+          key: prices-${{ github.run_id }}
+          restore-keys: prices-
+      - name: Research run
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          PYTHONPATH: src
+        run: |
+          if [ "${{ inputs.period }}" = "holdout" ]; then
+            if [ "${{ inputs.confirm_final }}" != "FINAL" ]; then echo "Holdout needs confirm_final=FINAL"; exit 1; fi
+            python -m patternscan.run --period holdout --final --refresh
+          else
+            python -m patternscan.run --period training --refresh
+          fi
+      - name: Commit results and report
+        run: |
+          git config user.name "pattern-scanner-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results docs config/pass_list.json
+          git diff --cached --quiet || git commit -m "Research run (${{ inputs.period }}) $(date -u +%F)"
+          git push
