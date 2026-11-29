@@ -114,3 +114,12 @@ the entry. Exit after 10 trading days if neither is hit.
   year and dropping crash periods. Per-ticker samples are small (10-32 signals each), so per-ticker
   results are noise-level; 4-8 of 15 tickers individually clear the 90th percentile.
 - **Not done yet**: the holdout. It needs robbie's go-ahead because it can only be run once.
+
+### 2026-11-29 — save a data snapshot with every run
+- **Found**: re-running training on a fresh download (same end date) changed bullish engulfing from
+  255 to 258 signals and its adjusted p from 0.075 to 0.090. Yahoo recomputes adjusted prices on each
+  download, so candles sitting exactly on a rule's edge can flip.
+- **Decision**: prices are rounded to 8 significant digits and saved to `data/snapshot/` (committed),
+  with a hash in `results.json`. `--from-snapshot` reproduces a published run exactly.
+- **What it tells us**: the 3 training survivors are fragile. Tiny data changes move them across
+  most of the distance to the 0.10 line.

@@ -154,6 +154,8 @@ def main(argv=None):
     ap.add_argument("--tickers", nargs="*", help="override config/tickers.json (dry runs)")
     ap.add_argument("--n-random", type=int, help="override draws (dry runs only)")
     ap.add_argument("--no-post", action="store_true")
+    ap.add_argument("--from-snapshot", action="store_true",
+                    help="re-run on the exact data saved by the last real run (data/snapshot)")
     a = ap.parse_args(argv)
     settings = D.load_settings()
     if a.n_random:
@@ -177,7 +179,9 @@ def main(argv=None):
             data[t], rep = D.clean(data[t], t, settings["min_years_flag"], check_calendar=False)
             reports.append(rep)
     else:
-        data, kinds, reports = D.load_universe(a.refresh, a.tickers)
+        data, kinds, reports = D.load_universe(a.refresh, a.tickers, from_snapshot=a.from_snapshot)
+        if not a.from_snapshot:
+            D.save_snapshot(data)
     print("Data quality:")
     for rep in reports:
         print("  " + rep.summary())
@@ -203,7 +207,8 @@ def main(argv=None):
     # ---------------- save
     meta = {"generated_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
             "git_sha": git_sha(), "synthetic": a.synthetic, "data_through": today,
-            "tickers": kinds, "settings": settings, "holdout_run": hold is not None,
+            "tickers": kinds, "data_hash": ("synthetic" if a.synthetic else D.snapshot_hash()),
+            "settings": settings, "holdout_run": hold is not None,
             "n_tests": int((train.horizon != "trade").sum()),
             "expected_false_raw": expected_false_winners(int((train.horizon != "trade").sum()),
                                                          settings["fdr_q"])}

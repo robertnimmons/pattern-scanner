@@ -75,7 +75,7 @@ cd pattern-scanner
 py -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
-python -m pytest -q                      # 88 tests
+python -m pytest -q                      # 91 tests
 $env:PYTHONPATH="src"
 python -m patternscan.run --synthetic    # offline dry run on fake data
 python -m patternscan.run                # training period on real data (downloads + caches)

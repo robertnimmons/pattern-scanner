@@ -125,7 +125,34 @@ def clean(df: pd.DataFrame, ticker: str, min_years: float = 8,
     return df, rep
 
 
-def load_universe(refresh: bool = False, tickers: list[str] | None = None):
+SNAPSHOT = ROOT / "data" / "snapshot"
+
+
+def save_snapshot(data: dict[str, pd.DataFrame]) -> None:
+    """Save the exact prices a run used (gzip CSV, committed by the workflow).
+
+    Why: Yahoo re-computes adjusted prices on every download, so two downloads of the same
+    history differ in the last decimals, and a candle that is exactly on a rule's edge can
+    flip. The snapshot makes every published result reproducible with --from-snapshot.
+    """
+    SNAPSHOT.mkdir(parents=True, exist_ok=True)
+    for old in SNAPSHOT.glob("*.csv.gz"):
+        old.unlink()
+    for t, df in data.items():
+        df.to_csv(SNAPSHOT / f"{t}.csv.gz", float_format="%.8g", compression={"method": "gzip", "mtime": 0})
+
+
+def snapshot_hash() -> str:
+    import hashlib
+    h = hashlib.sha256()
+    for f in sorted(SNAPSHOT.glob("*.csv.gz")):
+        h.update(f.name.encode())
+        h.update(f.read_bytes())
+    return h.hexdigest()[:16]
+
+
+def load_universe(refresh: bool = False, tickers: list[str] | None = None,
+                  from_snapshot: bool = False):
     """Download/cache + clean every ticker. Returns (data dict, kinds dict, reports list)."""
     s = load_settings()
     kinds = load_tickers()
@@ -133,7 +160,13 @@ def load_universe(refresh: bool = False, tickers: list[str] | None = None):
         kinds = {t: kinds.get(t, "stock") for t in tickers}
     data, reports = {}, []
     for t in kinds:
-        df, rep = clean(get(t, s["data_start"], refresh), t, s["min_years_flag"])
+        if from_snapshot:
+            raw = pd.read_csv(SNAPSHOT / f"{t}.csv.gz", index_col="date", parse_dates=True)
+        else:
+            # round to 8 significant digits so the run matches its saved snapshot exactly
+            raw = get(t, s["data_start"], refresh).astype(float)
+            raw = raw.map(lambda x: float(f"{x:.8g}"))
+        df, rep = clean(raw, t, s["min_years_flag"])
         data[t] = df
         reports.append(rep)
     return data, kinds, reports
