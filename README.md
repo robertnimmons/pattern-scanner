@@ -6,9 +6,7 @@ better than trading random days, after costs, out of sample?**
 
 Research only. There is no broker connection and no order code.
 
-> **Status:** code, tests and the training-period (2010-2020) run are done. The 2021-today holdout has
-> **not** been run yet; it runs once, after the code is frozen. Until then, nothing here
-> is a finding.
+> **Status:** complete. The one-time 2021-today holdout ran on 2026-11-29. **No pattern passed.**
 
 ## What was tested
 
@@ -42,19 +40,26 @@ Research only. There is no broker connection and no order code.
 
 ## What was found
 
-**Training period only (2010-2020); not yet confirmed out of sample.**
+**No pattern passed.** None of the 15 patterns beat random entries after costs and the
+multiple-testing correction in both periods.
 
-- 3 of 45 pattern x horizon tests beat random entries after the multiple-testing correction:
-  bullish engulfing (10-day) and bullish harami (5- and 10-day). All three sit near the edge
-  (adjusted p = 0.09 against a 0.10 bar), and the raw number of "good-looking" tests (5) is
-  about what luck alone would produce (4.5).
-- Against random days that are also near a 20-day low, these patterns are unremarkable
-  (79th-90th percentile), so the edge appears to come mostly from buying dips in a rising
-  market rather than from the candle shape.
-- No bearish pattern beat random, and the breakout / momentum patterns (inside-bar breakout,
-  20-day high on volume, 8-day EMA pullback) did worse than random.
+- **Training (2010-2020):** 3 of 45 tests passed: bullish engulfing (10-day) and bullish
+  harami (5- and 10-day), each about +1 to +1.8% per trade after costs vs +0.2 to +0.6% for
+  random entries. But against random days that were also near a 20-day low they were only at the
+  79th-90th percentile, so the candle shape added little beyond "buy the dip".
+- **Holdout (2021 to Nov 2026, run once):** all three failed. Bullish engulfing at 10 days lost
+  0.06% per trade (random: +0.09%); bullish harami beat random only at the 68th and 78th
+  percentiles. Across all 45 holdout tests, the best adjusted p-value was 0.63, and 4 tests had raw
+  p < 0.10, which is what luck alone predicts (4.5).
+- **Breakout and momentum patterns** (inside-bar breakout, 20-day high on 1.5x volume, pullback to
+  a rising 8-day EMA) did no better than, and often worse than, random days on the same stocks
+  and years, in both periods.
+- **Takeaway:** on these 17 liquid US names, these patterns did not show a reliable edge
+  over random timing once costs, a fair random baseline and multiple testing were accounted for.
+  This does not prove they can never work (other markets, intraday data, combined filters were
+  not tested).
 
-See the [report](https://robertnimmons.github.io/pattern-scanner/) for the full table.
+Full table, charts and example candles: [report](https://robertnimmons.github.io/pattern-scanner/).
 
 ## Limits (read before quoting anything)
 

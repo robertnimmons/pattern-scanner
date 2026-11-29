@@ -135,3 +135,17 @@ These are the numbers of record for training; earlier runs are superseded (tiny 
 
 ### 2026-11-29 — holdout on hold
 - robbie chose to review the code before the one-time holdout run. Nothing runs until robbie says go.
+
+### 2026-11-29 — ONE-TIME HOLDOUT RUN: nothing passed
+- robbie: "Run it". Ran via `research-run` (period=holdout, FINAL) on commit 0e74dd7, data through
+  2026-11-27, snapshot bdd47ff8a32febb0. Lock written to `results/holdout_lock.json`.
+- **Verdict: 0 of 15 patterns PASS.** `config/pass_list.json` is empty, so the daily scanner posts
+  nothing (by design).
+- Training (re-computed in the same run on the fresh download): the same 3 tests passed, now at
+  adj p 0.045 (was 0.090 on the earlier download), which again shows how fragile they are.
+- Holdout for those 3: bullish engulfing 10d -0.06% vs random +0.09% (42nd pct); bullish harami
+  5d +0.23% vs +0.00% (68th), 10d +0.77% vs +0.21% (78th). None significant.
+- Across all 45 holdout tests: best adj p 0.63; 4 raw p < 0.10 vs 4.5 expected by luck.
+- Breakout/momentum patterns (13, 14, 15) were at or below random in both periods.
+- Per the rules, the holdout cannot be re-run. Any new idea needs a new holdout (e.g. future data
+  collected from today, or a different market) and a new PROGRESS entry before it is tested.
