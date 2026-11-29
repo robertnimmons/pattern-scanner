@@ -132,3 +132,6 @@ These are the numbers of record for training; earlier runs are superseded (tiny 
 | Bullish harami 5d | 303 | +1.00% | +0.19% | 99.6 | 0.090 | 86.9 | +0.82% |
 | Bullish harami 10d | 303 | +1.84% | +0.65% | 99.9 | 0.090 | 89.6 | +1.67% |
 5 tests had raw p < 0.10 (4.5 expected by luck). Everything else fails training.
+
+### 2026-11-29 — holdout on hold
+- robbie chose to review the code before the one-time holdout run. Nothing runs until robbie says go.
