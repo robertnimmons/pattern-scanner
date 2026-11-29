@@ -1,4 +1,6 @@
 {
-  "_comment": "Written ONLY by the holdout run. The daily scanner posts signals only for patterns listed here. Empty = post nothing.",
-  "passed": []
+ "_comment": "Written by the one-time holdout run.",
+ "generated_utc": "2026-11-29T00:36:19+00:00",
+ "git_sha": "0e74dd723d839b236c4baac3fffe8fe58adb1686",
+ "passed": []
 }
