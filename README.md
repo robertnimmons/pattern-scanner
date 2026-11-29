@@ -45,11 +45,11 @@ Research only. There is no broker connection and no order code.
 **Training period only (2010-2020); not yet confirmed out of sample.**
 
 - 3 of 45 pattern x horizon tests beat random entries after the multiple-testing correction:
-  bullish engulfing (10-day) and bullish harami (5- and 10-day). All three sit at the edge
-  (adjusted p = 0.075 against a 0.10 bar), and the raw number of "good-looking" tests (5) is
+  bullish engulfing (10-day) and bullish harami (5- and 10-day). All three sit near the edge
+  (adjusted p = 0.09 against a 0.10 bar), and the raw number of "good-looking" tests (5) is
   about what luck alone would produce (4.5).
 - Against random days that are also near a 20-day low, these patterns are unremarkable
-  (81st-86th percentile), so the edge appears to come mostly from buying dips in a rising
+  (79th-90th percentile), so the edge appears to come mostly from buying dips in a rising
   market rather than from the candle shape.
 - No bearish pattern beat random, and the breakout / momentum patterns (inside-bar breakout,
   20-day high on volume, 8-day EMA pullback) did worse than random.

@@ -123,3 +123,12 @@ the entry. Exit after 10 trading days if neither is hit.
   with a hash in `results.json`. `--from-snapshot` reproduces a published run exactly.
 - **What it tells us**: the 3 training survivors are fragile. Tiny data changes move them across
   most of the distance to the 0.10 line.
+
+### 2026-11-29 — reproducible training numbers (run on commit d3e13b3, data snapshot b73f52b7f14d97c0)
+These are the numbers of record for training; earlier runs are superseded (tiny data differences).
+| Test | n | Avg after costs | Random avg | Percentile | Adj p | Same-context pct | At 2x costs |
+|---|---|---|---|---|---|---|---|
+| Bullish engulfing 10d | 258 | +1.73% | +0.59% | 99.5 | 0.090 | 78.5 | +1.55% |
+| Bullish harami 5d | 303 | +1.00% | +0.19% | 99.6 | 0.090 | 86.9 | +0.82% |
+| Bullish harami 10d | 303 | +1.84% | +0.65% | 99.9 | 0.090 | 89.6 | +1.67% |
+5 tests had raw p < 0.10 (4.5 expected by luck). Everything else fails training.
