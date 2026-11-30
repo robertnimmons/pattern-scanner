@@ -6,3 +6,4 @@ data/cache/
 outbox/
 results/synthetic/
 .env
+web/data/

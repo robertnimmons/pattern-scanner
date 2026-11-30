@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Calibration scorecard (web/data/calibration.json)",
+  "type": "object",
+  "required": ["schema", "targets", "horizons", "data_through", "overall", "per_ticker", "series", "fail"],
+  "properties": {
+    "schema": {"const": 1},
+    "horizons": {"const": [5, 10, 20]},
+    "overall": {"type": "object", "required": ["all", "recent"],
+                "additionalProperties": {"$ref": "#/$defs/block"}},
+    "per_ticker": {"type": "object", "additionalProperties": {
+      "type": "object", "required": ["kind", "first", "all", "recent"],
+      "properties": {"all": {"$ref": "#/$defs/block"}, "recent": {"$ref": "#/$defs/block"}}}},
+    "series": {"type": "object", "required": ["5", "10", "20"], "additionalProperties": {
+      "type": "object", "required": ["t", "in68", "in95"],
+      "properties": {"in68": {"type": "array", "items": {"type": "number", "minimum": 0, "maximum": 1}},
+                     "in95": {"type": "array", "items": {"type": "number", "minimum": 0, "maximum": 1}}}}},
+    "fail": {"type": "object", "required": ["worst_months_10d", "by_kind", "by_regime", "jumps"]}
+  },
+  "$defs": {
+    "rate": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "block": {"type": "object", "required": ["5", "10", "20"], "additionalProperties": {
+      "type": "object", "required": ["n", "in68", "in95"],
+      "properties": {"n": {"type": "integer", "minimum": 0}, "in68": {"$ref": "#/$defs/rate"}, "in95": {"$ref": "#/$defs/rate"}}}}
+  }
+}

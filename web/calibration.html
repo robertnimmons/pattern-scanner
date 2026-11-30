@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cone Calibration Scorecard</title>
+<meta name="description" content="How often the volatility cone's 68% and 95% ranges actually held. Research only.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Cone Calibration</h1>
+    <nav><a href="./">Chart</a><a class="on" href="calibration.html">Calibration</a><a href="../">Research report</a></nav>
+  </header>
+  <div class="note" role="note"><b>Research tool. Ranges show uncertainty, not predictions. Not trade advice.</b></div>
+
+  <div class="panel">
+    <h3>What is calibration?</h3>
+    <p>A range is only honest if it is right about as often as it claims. For <b>every day in history</b> and every
+      ticker, we drew the volatility cone from that day's close (using only the 20 days before it) and checked where the
+      price actually was 5, 10 and 20 trading days later. If the dark band really covers 68% of outcomes, price should
+      have ended inside it about 68% of the time; the light band about 95%.</p>
+    <p class="small muted">Too high a hit rate means the bands are too wide (too cautious); too low means they are too narrow
+      (overconfident). Neighbouring days share most of their window, so the true sample is much smaller than the count
+      shown, and differences of a point or two are noise.</p>
+  </div>
+
+  <div class="panel" id="headline"></div>
+
+  <div class="grid2">
+    <div>
+      <div class="small"><b>68% band: share that held</b>, rolling 1 year, all tickers. Dashed = 68% target.</div>
+      <div class="sm-chart" id="c68"></div>
+    </div>
+    <div>
+      <div class="small"><b>95% band: share that held</b>, rolling 1 year, all tickers. Dashed = 95% target.</div>
+      <div class="sm-chart" id="c95"></div>
+    </div>
+  </div>
+  <div class="bar small" id="legend2"></div>
+
+  <div class="panel">
+    <h3>Per ticker</h3>
+    <div class="bar"><label class="chip"><input type="radio" name="span" value="all" checked> All history</label>
+      <label class="chip"><input type="radio" name="span" value="recent"> Last 12 months</label></div>
+    <div class="tablewrap"><table id="tickers"></table></div>
+    <div class="small muted">Green: within 3 points of the target. Red: more than 3 points off.</div>
+  </div>
+
+  <div class="panel" id="fail"></div>
+
+  <footer>
+    Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> Lightweight Charts™ v5.2.1,
+    Copyright (c) 2025 TradingView, Inc. (Apache License 2.0, <a href="vendor/lightweight-charts-5.2.1/NOTICE">NOTICE</a>,
+    <a href="vendor/lightweight-charts-5.2.1/LICENSE">LICENSE</a>). Data: Yahoo Finance. <span id="build"></span>
+  </footer>
+</div>
+<script src="vendor/lightweight-charts-5.2.1/lightweight-charts.standalone.production.js"></script>
+<script src="assets/calibration.js"></script>
+</body>
+</html>

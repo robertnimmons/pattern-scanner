@@ -149,3 +149,55 @@ These are the numbers of record for training; earlier runs are superseded (tiny 
 - Breakout/momentum patterns (13, 14, 15) were at or below random in both periods.
 - Per the rules, the holdout cannot be re-run. Any new idea needs a new holdout (e.g. future data
   collected from today, or a different market) and a new PROGRESS entry before it is tested.
+
+### 2026-11-30 — interactive charting site with uncertainty cones (research only)
+robbie asked for a simple TradingView-style site with honest ranges. Decisions:
+- **Reads only.** `web_export.py` reads results.json, signals_*.csv and pass_list.json and runs the
+  frozen detectors (`patterns.detect`) to place markers, like the daily scanner. No pattern
+  definition changed, the research and the holdout were not re-run.
+- **Stack.** Static site in `web/`, TradingView Lightweight Charts **v5.2.1 vendored** (pinned, with
+  its LICENSE and NOTICE; every page credits TradingView with a link and the chart keeps the TV
+  logo, as the license asks). Generated JSON (`web/data/`) is NOT committed (it would bloat git every
+  day); the `site` workflow builds it from fresh prices (falls back to the snapshot) and deploys
+  GitHub Pages: `/` = research report (docs/), `/chart/` = the charting site. `daily-scan` calls
+  `site` after each close.
+- **Volatility cone.** sigma = sample sd of the last 20 daily log returns ending at the start day;
+  band = close x exp(+/- z sigma sqrt(h)), zero drift, z = 0.9945 (68%) and 1.9600 (95%), h = 1..20.
+  Zero drift because any drift guess would be a direction call. No centre line is drawn.
+- **"Only data before its start date"** is read as: prices up to and including the start day's
+  close (the anchor itself is that close, which is known at that moment). Nothing later.
+- **Pattern cone.** Same pattern AND same direction; only earlier signals whose full 10-day outcome
+  was known by the start day's close; raw close-to-close moves from the signal day's close (not the
+  research's next-open entry, and before costs) because the cone is drawn from that close.
+  <30 on the ticker -> pool all tickers with the same date cut; still <30 -> hidden. 10 days long
+  (the research's max hold). The 50th percentile is a faint dotted edge between two shaded bands,
+  not a line on its own.
+- **Markers** are plain circles, never arrows. Grey + "failed test" for FAIL (currently all 15).
+  The info box shows the research's trade-rule win rate and n for 2010-2020 and 2021-today (all
+  tickers) and for this ticker. Note: in replay, the verdict and win rates come from the full
+  research, i.e. from after the replay date. They describe the test, not the cone, and are labelled.
+- **Calibration** uses every start day with a sigma, horizons 5/10/20, per ticker and pooled, plus
+  rolling 1-year hit rates. "Jump" = a one-day move > 4 sigma inside the window (proxy for earnings
+  gaps and news; there is no free earnings calendar). Volatility terciles use each ticker's whole
+  history: a diagnostic only, never used to draw a cone.
+- **Monthly Discord post** now always includes the calibration numbers, even with no live signals.
+- **Tests (19 new, 110 total)**: hand-calculated sigma and bands, z values, calibration on ideal
+  lognormal data, cones unchanged after scrambling all later prices (3 cut dates, 3 tickers,
+  pooled), pattern-cone sample counts, JSON schemas (and a bad file is rejected), the JS cone maths
+  equals the Python under Node, disclaimer/attribution on every page, no arrow markers in the code,
+  monthly post content.
+
+**Found (data through 2026-11-27, 17 tickers, ~65,000 windows per horizon):**
+| | 5d | 10d | 20d |
+|---|---|---|---|
+| 68% band held | 68.0% | 67.1% | 65.8% |
+| 95% band held | 91.8% | 91.6% | 90.8% |
+- 68% is about right on average; **95% is too narrow** (fat tails). ETFs 93.8% vs stocks 91.0% (10d).
+- After calm periods the 10d bands held only 56% / 85%; after jumpy ones 78% / 97%: the two errors
+  partly cancel in the average. Windows with a >4 sigma day are 8.5% of windows but 45% of 95% misses.
+- Worst month: Feb 2020 (10d 95% band held 68%). Misses are roughly balanced: 44% below, 56% above.
+- Windows overlap heavily, so the effective sample is far smaller than the count.
+
+**Phone load check** (Pixel 5 emulation, 9 Mbps / 60 ms network, 4x CPU slowdown, gzip like GitHub
+Pages): first page ~1.0 s; switching through all 17 tickers 0.23-0.58 s each (~150 KB gzipped per
+ticker); calibration page 0.4 s.

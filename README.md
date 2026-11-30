@@ -61,6 +61,82 @@ multiple-testing correction in both periods.
 
 Full table, charts and example candles: [report](https://robertnimmons.github.io/pattern-scanner/).
 
+## Interactive charts (research only)
+
+**Live site: <https://robertnimmons.github.io/pattern-scanner/chart/>** (rebuilt after every market close)
+
+> Research tool. Ranges show uncertainty, not predictions. Not trade advice.
+
+A small TradingView-style chart for every ticker, built only from data and results that already
+exist (it never re-runs the research or the holdout, and never changes a pattern definition).
+
+| | |
+|---|---|
+| Chart | Candles, volume, 8 EMA / 20 SMA / 50 SMA toggles |
+| Pattern markers | Every place one of the 15 frozen patterns fired. Grey = **failed test** (right now that is all of them). Tap a candle to see the pattern, direction, historical win rate, sample size and verdict |
+| Volatility cone | Shaded 68% and 95% ranges for 1-20 trading days ahead (blue) |
+| Pattern cone | When a pattern fired that day: 10th-90th and 25th-75th percentile of what price did after the same pattern earlier (purple), with the sample size |
+| Replay | Pick any past date: everything after it is hidden, both cones are drawn as of that date, then **Reveal** shows what happened. Step with the buttons or the arrow keys |
+| Calibration | How often the ranges actually held, per ticker and over time, and where they fail |
+
+There is deliberately **no single forecast line and no buy/sell arrow** anywhere.
+
+![Chart with volatility cone](docs/img/site/chart.png)
+
+Replay on a past date, before and after **Reveal** (NVDA, 7 May 2024, a bearish harami that had failed the research test):
+
+![Replay](docs/img/site/replay.png)
+![Reveal](docs/img/site/reveal.png)
+
+<img src="docs/img/site/phone.png" alt="Phone view" width="300">
+
+### How the cones work, in plain English
+
+- **Volatility cone.** Take how much the price wiggled over the last 20 days (the standard deviation
+  of daily % changes, "sigma"). If the next few weeks wiggle about as much, the price after *h* days
+  should land within close x e^(+/-1.0 x sigma x sqrt(h)) about 68% of the time and within
+  close x e^(+/-1.96 x sigma x sqrt(h)) about 95% of the time. It widens with time because
+  uncertainty adds up. It has no opinion about direction.
+- **Pattern cone.** "The last N times this pattern fired on this stock, where was the price 1-10
+  days later?" shown as percentiles. Fewer than 30 earlier cases on this stock: all 17 tickers are
+  pooled. Still fewer than 30: no cone.
+- **No peeking.** A cone that starts on a date uses only prices up to that date's close. Tests
+  scramble every later price and check nothing changes.
+
+### Calibration, in plain English
+
+A range that says "68%" should contain the outcome about 68 times out of 100: no more (too
+cautious), no less (overconfident). Checking that is called **calibration**. For every day since
+2010 on every ticker we drew the cone and checked where the price really was 5, 10 and 20 days
+later. On the data through 2026-11-27:
+
+| | 5 days | 10 days | 20 days |
+|---|---|---|---|
+| 68% band held | 68.0% | 67.1% | 65.8% |
+| 95% band held | 91.8% | 91.6% | 90.8% |
+
+- The **68% band is about right** on average; the **95% band is too narrow** (price escaped it ~8-9%
+  of the time, not 5%). Treat it as roughly a 90% band.
+- It fails most **after calm periods** (10-day 68% band held only 56%, because volatility comes back)
+  and around **jumps** such as earnings gaps and crashes (Feb 2020 was the worst month: the 95% band
+  held only 68% of the time). After jumpy periods it is too wide instead (78%).
+- Neighbouring days share most of their window, so the true sample is much smaller than the ~65,000
+  windows counted; differences of a point or two mean nothing.
+
+![Calibration page](docs/img/site/calibration.png)
+
+### Run the site yourself (Windows)
+
+```powershell
+$env:PYTHONPATH="src"
+python -m patternscan.web_export --from-snapshot   # builds web\data\ from the committed prices
+python -m http.server 8000 -d web                 # then open http://localhost:8000
+```
+
+The chart library is TradingView Lightweight Charts™ v5.2.1, Copyright (c) 2025 TradingView, Inc.,
+Apache License 2.0, vendored in `web/vendor/` with its LICENSE and NOTICE; every page links to
+[tradingview.com](https://www.tradingview.com/) and shows the TradingView logo on the chart.
+
 ## Limits (read before quoting anything)
 
 - 17 large, heavily traded US names; results may not carry over to other markets.
@@ -80,7 +156,7 @@ cd pattern-scanner
 py -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
-python -m pytest -q                      # 91 tests
+python -m pytest -q                      # 110 tests
 $env:PYTHONPATH="src"
 python -m patternscan.run --synthetic    # offline dry run on fake data
 python -m patternscan.run                # training period on real data (downloads + caches)
@@ -96,7 +172,10 @@ src/patternscan/measure.py    forward returns, trade rule, costs
 src/patternscan/baseline.py   random-entry distribution
 src/patternscan/stats.py      Benjamini-Hochberg, pass rule
 src/patternscan/run.py        full run -> results/, docs/ (report), Discord summary
-src/patternscan/scanner.py    daily scanner (PASS patterns only) + monthly follow-up
-.github/workflows/            tests, research-run, daily-scan, monthly-review
+src/patternscan/scanner.py    daily scanner (PASS patterns only) + monthly follow-up (+ cone calibration)
+src/patternscan/cones.py      volatility / pattern cones and their calibration (chart site only)
+src/patternscan/web_export.py writes web/data/*.json for the chart site
+web/                          static chart site (Lightweight Charts), JSON schemas in web/schema/
+.github/workflows/            tests, research-run, daily-scan (+ site deploy), site, monthly-review
 PROGRESS.md                   definitions and every decision with its reason
 ```

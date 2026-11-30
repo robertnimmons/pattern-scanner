@@ -11,7 +11,8 @@ scanner posts nothing. A failed pattern can never produce a post.
 
 Every posted signal is appended to results/live_signals.csv. Once a month we replay those
 signals with the same trade rule and compare the real outcome with the backtest, which
-is the honest way to see whether the research still holds up.
+is the honest way to see whether the research still holds up. The monthly post also carries
+the latest calibration numbers of the chart site's volatility cone (see cones.py).
 """
 from __future__ import annotations
 
@@ -127,11 +128,29 @@ def daily(force: bool = False) -> int:
     return len(new)
 
 
+def calibration_text() -> str:
+    """Latest volatility-cone calibration numbers (see cones.py), for the monthly post."""
+    from . import cones
+    try:
+        data, kinds, _ = D.load_universe()
+        return cones.calibration_message(cones.calibration(data, kinds))
+    except Exception as e:  # never let the chart scorecard block the signal review
+        return f"Volatility-cone calibration unavailable this month ({type(e).__name__})."
+
+
 def monthly() -> str | None:
+    cal = calibration_text()
+    review = signal_review()
+    msg = "\n\n".join(x for x in (review, cal) if x)
+    discord.post(msg)
+    return msg
+
+
+def signal_review() -> str | None:
     log = read_log()
     if log.empty:
         print("No live signals logged yet. Nothing to review.")
-        return None
+        return "Live signals: none logged (no pattern passed the research test, so the scanner posts nothing)."
     s = D.load_settings()
     kinds = D.load_tickers()
     H = s["max_hold_days"]
@@ -152,7 +171,7 @@ def monthly() -> str | None:
             out.append({"pattern": r.pattern, "ret": ret, "hist_win": r.hist_win_rate, "hist_avg": r.hist_avg})
     if not out:
         print("No logged signal has finished its 10-day window yet.")
-        return None
+        return "Live signals: none has finished its 10-day window yet."
     o = pd.DataFrame(out)
     lines = [f"Monthly check of live signals ({dt.date.today():%Y-%m}), trade rule after costs:"]
     for k, g in o.groupby("pattern"):
@@ -162,9 +181,7 @@ def monthly() -> str | None:
                      f"(backtest {g['hist_avg'].iloc[0] * 100:+.2f}%)")
     if len(o) < 30:
         lines.append(f"Only {len(o)} finished signals so far: too few to judge.")
-    msg = "\n".join(lines)
-    discord.post(msg)
-    return msg
+    return "\n".join(lines)
 
 
 def main(argv=None):
