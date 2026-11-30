@@ -106,6 +106,20 @@ def next_sessions(last: pd.Timestamp, n: int) -> list[str]:
     return [d.strftime("%Y-%m-%d") for d in days]
 
 
+def drop_unfinished_bar(data: dict[str, pd.DataFrame], now: dt.datetime | None = None) -> dict[str, pd.DataFrame]:
+    """Remove today's bar if the market has not closed yet (before 4:15 PM New York time).
+
+    Yahoo returns a half-finished candle during the trading day. Drawing a cone "from the close"
+    of a day that has not closed would be wrong, so the site only shows finished days.
+    """
+    from zoneinfo import ZoneInfo
+    now = (now or dt.datetime.now(dt.timezone.utc)).astimezone(ZoneInfo("America/New_York"))
+    if now.hour * 60 + now.minute >= 16 * 60 + 15:
+        return data
+    today = pd.Timestamp(now.date())
+    return {t: df[df.index < today] for t, df in data.items()}
+
+
 # ------------------------------------------------------------------ export
 def ticker_payload(t: str, kind: str, df: pd.DataFrame, ev: pd.DataFrame, pcones: list) -> dict:
     sig = C.realized_vol(df["close"].to_numpy())
@@ -176,6 +190,8 @@ def main(argv=None):
         data, kinds, _ = D.load_universe(refresh=a.refresh, from_snapshot=a.from_snapshot)
         source = "snapshot" if a.from_snapshot else "download"
         h = D.snapshot_hash() if a.from_snapshot else ""
+        if not a.from_snapshot:
+            data = drop_unfinished_bar(data)
     idx = export(data, kinds, Path(a.out), source=source, data_hash=h)
     print(f"Wrote {len(idx['tickers'])} tickers + calibration to {a.out} (data through {idx['data_through']}).")
 
