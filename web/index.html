@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern Scanner Charts</title>
+<meta name="description" content="Research charts with honest uncertainty ranges. Not trade advice.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Pattern Scanner Charts</h1>
+    <nav><a class="on" href="./">Chart</a><a href="calibration.html">Calibration</a><a href="../">Research report</a></nav>
+  </header>
+  <div class="note" role="note"><b>Research tool. Ranges show uncertainty, not predictions. Not trade advice.</b></div>
+
+  <div class="bar">
+    <select id="ticker" aria-label="Ticker"></select>
+    <button id="replayBtn" title="Pick a past date and hide everything after it">Replay a past date</button>
+    <span class="muted small" id="asof"></span>
+  </div>
+
+  <div class="bar" id="replayBar" hidden>
+    <input type="date" id="date" aria-label="Replay date">
+    <button id="prevDay" title="Previous day (left arrow)">◀ Day</button>
+    <button id="nextDay" title="Next day (right arrow)">Day ▶</button>
+    <button id="prevEv" title="Previous day a pattern fired (P)">◀ Pattern</button>
+    <button id="nextEv" title="Next day a pattern fired (N)">Pattern ▶</button>
+    <button id="reveal" class="primary" title="Show what price actually did (R)">Reveal</button>
+    <button id="exitReplay">Latest</button>
+  </div>
+
+  <div class="bar" id="toggles">
+    <label class="chip"><input type="checkbox" data-t="ema8" checked><span class="sw" style="background:var(--ema8)"></span>8 EMA</label>
+    <label class="chip"><input type="checkbox" data-t="sma20" checked><span class="sw" style="background:var(--sma20)"></span>20 SMA</label>
+    <label class="chip"><input type="checkbox" data-t="sma50" checked><span class="sw" style="background:var(--sma50)"></span>50 SMA</label>
+    <label class="chip"><input type="checkbox" data-t="vol" checked><span class="sw box" style="background:rgba(var(--cone),.35)"></span>Volatility cone</label>
+    <label class="chip"><input type="checkbox" data-t="pat" checked><span class="sw box" style="background:rgba(var(--pcone),.35)"></span>Pattern cone</label>
+    <label class="chip"><input type="checkbox" data-t="markers" checked><span class="sw box" style="background:var(--fail);width:10px;border-radius:50%"></span>Pattern markers</label>
+    <button class="info-btn" id="methodBtn" title="How the cones are calculated" aria-label="How the cones are calculated">i</button>
+  </div>
+
+  <div id="chart"><div class="legend" id="legend"></div></div>
+
+  <div class="panel" id="conePanel"></div>
+  <div class="panel" id="eventPanel" hidden></div>
+  <div class="panel" id="revealPanel" hidden></div>
+
+  <details class="panel method">
+    <summary>What am I looking at?</summary>
+    <p><b>Candles and volume</b> are daily, split- and dividend-adjusted (Yahoo Finance).</p>
+    <p><b>Markers</b> show where one of the scanner's 15 frozen patterns fired. Grey markers are patterns that
+      <b>failed</b> the research test (they did not beat random entry days after costs, in both the 2010-2020 and
+      2021-today periods). Coloured markers would be patterns that passed; right now none do. Tap a candle with a
+      marker to see the pattern's history.</p>
+    <p><b>Blue cone</b>: where price would end up 1 to 20 trading days later if the next weeks are about as jumpy as
+      the last 20 days. Dark = about 68% of outcomes, light = about 95%. It never says which way.</p>
+    <p><b>Purple cone</b>: when a pattern fired on the selected day, the spread of what price actually did over the
+      next 10 days the previous times that pattern fired (10th to 90th percentile of past outcomes).</p>
+    <p><b>Replay</b>: pick a past date, look at the ranges, guess, then press <b>Reveal</b>. Keyboard:
+      <span class="kbd">←</span> <span class="kbd">→</span> step a day, <span class="kbd">P</span>/<span class="kbd">N</span>
+      jump between patterns, <span class="kbd">R</span> reveal.</p>
+  </details>
+
+  <footer>
+    Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> Lightweight Charts™ v5.2.1,
+    Copyright (c) 2025 TradingView, Inc. (Apache License 2.0, <a href="vendor/lightweight-charts-5.2.1/NOTICE">NOTICE</a>,
+    <a href="vendor/lightweight-charts-5.2.1/LICENSE">LICENSE</a>). Data: Yahoo Finance, free, may contain errors.
+    <span id="build"></span>
+  </footer>
+</div>
+
+<div class="popover" id="method" hidden role="dialog" aria-label="Method">
+  <h3 style="margin-top:0">How the cones are calculated</h3>
+  <p><b>Volatility cone (lognormal model).</b> Take the last 20 daily log returns up to the close of the start day,
+    ln(close<sub>t</sub>/close<sub>t-1</sub>), and their standard deviation σ. For h trading days ahead the band is
+    close × exp(± z·σ·√h), with z = 0.994 for the 68% band and z = 1.960 for the 95% band. The model assumes no
+    drift, so it says nothing about up or down, and no centre line is drawn.</p>
+  <p><b>Pattern outcome cone.</b> For a pattern that fired on the start day, take every earlier time the same pattern
+    (same direction) fired on this ticker <i>and whose 10-day outcome was already known by the start day</i>. Shade the
+    10th-90th (light) and 25th-75th (dark) percentiles of close<sub>s+h</sub>/close<sub>s</sub> − 1, with a dotted
+    edge at the 50th. Under 30 past cases on this ticker: pool all tickers. Still under 30: no cone.
+    These are raw price moves, before trading costs.</p>
+  <p><b>No lookahead.</b> Every cone uses only prices up to and including the close of its start day.</p>
+  <p><b>Does it work?</b> See the <a href="calibration.html">calibration page</a>: the 68% band holds roughly 66-68%
+    of the time, but the 95% band only about 91%, because big jumps (earnings, crashes) happen more often than the
+    model assumes.</p>
+  <button id="methodClose">Close</button>
+</div>
+
+<script src="vendor/lightweight-charts-5.2.1/lightweight-charts.standalone.production.js"></script>
+<script src="assets/cone-math.js"></script>
+<script src="assets/chart.js"></script>
+</body>
+</html>

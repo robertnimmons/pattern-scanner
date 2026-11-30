@@ -1,0 +1,57 @@
+name: site
+# Builds the charting site's JSON from fresh prices and deploys GitHub Pages:
+#   /        = the research report (docs/)
+#   /chart/  = the interactive charting site (web/)
+# Runs after each market close (called by daily-scan), on pushes to the default branch, or by hand.
+# It only READS research results; it never runs the research or the holdout.
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-683ro2, main]
+    paths: ["web/**", "docs/**", "src/patternscan/cones.py", "src/patternscan/web_export.py", ".github/workflows/site.yml"]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: data/cache
+          key: site-prices-${{ github.run_id }}
+          restore-keys: |
+            site-prices-
+            prices-
+      - name: Export chart data (fresh prices; falls back to the committed snapshot)
+        env: { PYTHONPATH: src }
+        run: python -m patternscan.web_export --refresh || python -m patternscan.web_export --from-snapshot
+      - name: Check the export against the schema
+        run: python -m pytest -q tests/test_cones.py -k "schema or disclaimer"
+      - name: Assemble the site
+        run: |
+          mkdir -p _site/chart
+          cp -r docs/. _site/
+          cp -r web/. _site/chart/
+          rm -rf _site/chart/schema
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}chart/
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

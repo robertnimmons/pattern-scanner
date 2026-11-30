@@ -30,3 +30,12 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add results/live_signals.csv 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "Log daily signals $(date -u +%F)" && git push)
+  site:
+    # Rebuild the charting site's JSON and redeploy GitHub Pages after each close.
+    needs: scan
+    if: always()
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/site.yml
