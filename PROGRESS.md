@@ -201,3 +201,11 @@ robbie asked for a simple TradingView-style site with honest ranges. Decisions:
 **Phone load check** (Pixel 5 emulation, 9 Mbps / 60 ms network, 4x CPU slowdown, gzip like GitHub
 Pages): first page ~1.0 s; switching through all 17 tickers 0.23-0.58 s each (~150 KB gzipped per
 ticker); calibration page 0.4 s.
+
+### 2026-11-30 — site goes live; hide the unfinished day
+- PR #1 merged (robbie chose "Merge PR #1 now"); the `site` workflow deployed Pages:
+  report at /pattern-scanner/, charts at /pattern-scanner/chart/.
+- **Found**: the first deploy ran at 12:20 PM New York time, so Yahoo's half-finished candle for
+  today was shown and the cones were drawn "from the close" of a day that had not closed.
+- **Fix**: `web_export` drops today's bar when it runs before 4:15 PM New York time (fresh
+  downloads only). The after-close rebuild is unaffected.

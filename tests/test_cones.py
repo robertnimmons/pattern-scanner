@@ -250,3 +250,14 @@ def test_built_site_data_matches_schema():
     _validate(WEB / "data" / "calibration.json", "calibration.schema.json")
     for t in json.loads((WEB / "data" / "index.json").read_text())["tickers"]:
         _validate(WEB / "data" / f"{t['ticker']}.json", "ticker.schema.json")
+
+
+def test_unfinished_bar_is_dropped_during_the_trading_day():
+    import datetime as dt
+    df = synthetic(30, start="2026-10-19")           # last bar is 2026-11-27 (a Friday)
+    last = df.index[-1]
+    ny = dt.timezone(dt.timedelta(hours=-5))         # New York in winter
+    during = dt.datetime(last.year, last.month, last.day, 12, 20, tzinfo=ny)
+    after = dt.datetime(last.year, last.month, last.day, 16, 30, tzinfo=ny)
+    assert web_export.drop_unfinished_bar({"X": df}, during)["X"].index[-1] < last
+    assert web_export.drop_unfinished_bar({"X": df}, after)["X"].index[-1] == last
