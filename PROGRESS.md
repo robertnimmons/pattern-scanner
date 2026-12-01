@@ -209,3 +209,12 @@ ticker); calibration page 0.4 s.
   today was shown and the cones were drawn "from the close" of a day that had not closed.
 - **Fix**: `web_export` drops today's bar when it runs before 4:15 PM New York time (fresh
   downloads only). The after-close rebuild is unaffected.
+
+### 2026-12-01 — the after-close rebuild did not fire on Mon 2026-11-30
+- **Found**: no scheduled run of `daily-scan` at all (neither 20:35 nor 21:35 UTC). Workflows are
+  active, the file is on the default branch, so this looks like GitHub dropping/delaying a scheduled
+  run (it documents that schedules can be delayed or skipped under load; new schedules sometimes
+  take a day to register). Triggered `daily-scan` by hand: scan + site deploy succeeded, site now
+  shows data through 2026-11-30.
+- **Fix**: `site.yml` gets its own backup schedule (22:15 and 23:45 UTC weekdays, 02:30 UTC Tue-Sat),
+  so one dropped cron no longer leaves the site stale. Rebuilds are idempotent.
