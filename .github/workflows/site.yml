@@ -2,9 +2,17 @@ name: site
 # Builds the charting site's JSON from fresh prices and deploys GitHub Pages:
 #   /        = the research report (docs/)
 #   /chart/  = the interactive charting site (web/)
-# Runs after each market close (called by daily-scan), on pushes to the default branch, or by hand.
+# Runs after each market close (its own schedule and via daily-scan), on pushes to the default branch, or by hand.
 # It only READS research results; it never runs the research or the holdout.
 on:
+  # Backup schedule of its own (UTC, weekdays). GitHub sometimes delays or drops scheduled runs,
+  # so the site no longer depends only on daily-scan's two cron times. Rebuilding twice is harmless:
+  # the export only uses finished trading days. 22:15 / 23:45 UTC = 5:15 / 6:45 PM ET in winter
+  # (6:15 / 7:45 PM in summer); 02:30 UTC Tue-Sat = late evening ET as a last fallback.
+  schedule:
+    - cron: "15 22 * * 1-5"
+    - cron: "45 23 * * 1-5"
+    - cron: "30 2 * * 2-6"
   workflow_call:
   workflow_dispatch:
   push:
